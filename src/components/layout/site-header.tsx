@@ -7,6 +7,7 @@ const navItems = [
   { href: "/services", label: "Services" },
   { href: "/visa-types", label: "Visa Types" },
   { href: "/countries", label: "Countries" },
+  { href: "/embassies", label: "Embassies" },
   { href: "/contact", label: "Contact" },
 ];
 
