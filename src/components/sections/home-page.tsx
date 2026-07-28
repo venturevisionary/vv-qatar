@@ -1,34 +1,55 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import {
+  heroImages,
+  premiumFeatures,
+  processTimeline,
   destinations,
   faqs,
   reasons,
-  serviceSteps,
+  serviceHighlights,
   siteConfig,
   testimonials,
   trustStats,
   visaCategories,
 } from "@/data/site";
+import { Reveal } from "@/components/shared/reveal";
 
 function SectionTitle({
   eyebrow,
   title,
   description,
+  light = false,
 }: {
   eyebrow: string;
   title: string;
   description: string;
+  light?: boolean;
 }) {
   return (
     <div className="max-w-2xl space-y-3">
-      <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
+      <p
+        className={`text-sm font-semibold uppercase tracking-[0.3em] ${
+          light ? "text-[#d4af37]" : "text-[#087d8c]"
+        }`}
+      >
         {eyebrow}
       </p>
-      <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      <h2
+        className={`text-3xl font-semibold tracking-tight sm:text-4xl ${
+          light ? "text-white" : "text-[#073646]"
+        }`}
+      >
         {title}
       </h2>
-      <p className="text-base leading-7 text-slate-300">{description}</p>
+      <p
+        className={`text-base leading-7 ${
+          light ? "text-slate-200" : "text-slate-600"
+        }`}
+      >
+        {description}
+      </p>
     </div>
   );
 }
@@ -39,136 +60,160 @@ export function HomePage() {
   )}`;
 
   return (
-    <div className="bg-slate-950 text-white">
+    <div className="brand-surface text-[#073646]">
       <section className="hero-grid relative overflow-hidden">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 px-6 py-20 lg:flex-row lg:items-center lg:px-8 lg:py-24">
-          <div className="max-w-3xl space-y-8">
-            <div className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200">
-              Visa, Immigration, Education, and Destination Guidance
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="mesh-overlay absolute inset-0 opacity-20" />
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
+          <Reveal className="relative z-10 max-w-3xl space-y-8">
+            <div className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-white/10 px-4 py-2 text-sm text-[#f4e1a1]">
+              Qatar-based visa, immigration, and education consultancy
             </div>
 
             <div className="space-y-5">
               <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-6xl">
-                Professional visa consulting platform built for trust, leads, and growth.
+                Premium visa guidance with a trustworthy digital experience.
               </h1>
-              <p className="max-w-2xl text-lg leading-8 text-slate-300">
-                Senior-level product architecture for a Qatar-focused consultancy with
-                structured country pages, lead capture, admin content control, and future
-                AI eligibility support.
+              <p className="max-w-2xl text-lg leading-8 text-slate-100">
+                Venture Visionary is positioned as a modern consultancy brand with clear
+                calls-to-action, country-specific pathways, strong trust signals, and a
+                future-ready AI eligibility journey.
               </p>
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/eligibility"
-                className="rounded-full bg-cyan-400 px-6 py-3 text-center font-semibold text-slate-950 transition hover:bg-cyan-300"
+                className="rounded-full bg-[#087d8c] px-6 py-3 text-center font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]"
               >
                 Check Visa Eligibility
               </Link>
               <Link
                 href={whatsappLink}
-                className="rounded-full border border-white/15 px-6 py-3 text-center font-semibold text-white transition hover:border-cyan-300 hover:text-cyan-200"
+                className="rounded-full border border-white/20 px-6 py-3 text-center font-semibold text-white transition hover:border-[#d4af37] hover:bg-white/10 hover:text-[#f4e1a1]"
               >
                 Chat With Visa Expert
               </Link>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {trustStats.map((stat) => (
-                <div
+              {trustStats.map((stat, index) => (
+                <Reveal
                   key={stat.label}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur"
+                  delay={index * 0.08}
+                  className="rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur"
                 >
                   <p className="text-2xl font-semibold text-white">{stat.value}</p>
-                  <p className="mt-1 text-sm text-slate-400">{stat.label}</p>
-                </div>
+                  <p className="mt-1 text-sm text-slate-200">{stat.label}</p>
+                </Reveal>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="w-full max-w-xl rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-cyan-950/40 backdrop-blur">
-            <div className="space-y-5">
-              <div>
-                <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">
-                  Quick Intake
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold text-white">
-                  Start a free consultation
-                </h2>
-              </div>
+          <Reveal delay={0.15} className="relative z-10">
+            <div className="gold-glow teal-card overflow-hidden rounded-[2rem]">
+              <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
+                <div className="relative min-h-72">
+                  <Image
+                    src={heroImages[0]}
+                    alt="Traveler walking through airport terminal"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+                <div className="space-y-5 bg-white p-6">
+                  <div>
+                    <p className="text-sm uppercase tracking-[0.25em] text-[#087d8c]">
+                      Quick Intake
+                    </p>
+                    <h2 className="mt-2 text-3xl font-semibold text-[#073646]">
+                      Start your free consultation
+                    </h2>
+                  </div>
 
-              <div className="grid gap-4">
-                <input
-                  className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0 placeholder:text-slate-500"
-                  placeholder="Full name"
-                />
-                <input
-                  className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0 placeholder:text-slate-500"
-                  placeholder="Email address"
-                />
-                <input
-                  className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0 placeholder:text-slate-500"
-                  placeholder="Phone or WhatsApp number"
-                />
-                <button className="rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-100">
-                  Start Application
-                </button>
-              </div>
+                  <div className="grid gap-4">
+                    <input
+                      className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none placeholder:text-slate-500"
+                      placeholder="Full name"
+                    />
+                    <input
+                      className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none placeholder:text-slate-500"
+                      placeholder="Email address"
+                    />
+                    <input
+                      className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none placeholder:text-slate-500"
+                      placeholder="Phone or WhatsApp number"
+                    />
+                    <button className="rounded-2xl bg-[#073646] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]">
+                      Start Application
+                    </button>
+                  </div>
 
-              <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm text-cyan-100">
-                This section is ready to connect with `react-hook-form`, Zod validation,
-                lead APIs, GTM events, and the future CRM inbox.
+                  <div className="rounded-2xl border border-[#087d8c]/15 bg-[#087d8c]/8 p-4 text-sm text-[#073646]">
+                    Ready for `react-hook-form`, Zod validation, CRM storage, and GTM lead
+                    tracking in the next backend slice.
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
         <SectionTitle
           eyebrow="Core Scope"
-          title="Seven visa categories supported from the first release."
-          description="The content architecture is designed around high-intent destination and visa journeys so public SEO pages and admin-managed content stay aligned."
+          title="Seven visa categories mapped for high-intent conversion journeys."
+          description="The content structure is built around how clients actually search: country, purpose, document readiness, and consultation urgency."
         />
-        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {visaCategories.map((category) => (
-            <div
-              key={category}
-              className="rounded-3xl border border-white/10 bg-white/5 p-6 transition hover:-translate-y-1 hover:border-cyan-300/40 hover:bg-white/7"
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {visaCategories.map((category, index) => (
+            <Reveal
+              key={category.title}
+              delay={index * 0.06}
+              className="teal-card rounded-3xl p-6 transition hover:-translate-y-2 hover:border-[#d4af37]/40"
             >
-              <p className="text-xl font-semibold text-white">{category}</p>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
-                Structured landing pages, eligibility information, documents, and CTAs.
-              </p>
-            </div>
+              <p className="text-xl font-semibold text-[#073646]">{category.title}</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{category.summary}</p>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-slate-900/80">
+      <section className="border-y border-[#073646]/10 bg-white">
         <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
           <SectionTitle
             eyebrow="Destination Focus"
-            title="Popular countries displayed in a conversion-first layout."
-            description="Each destination can later map to a dedicated SEO page with requirements, embassy details, related visa types, and WhatsApp CTA variants."
+            title="Destination pages are designed for SEO, trust, and conversion."
+            description="Each country block can later grow into a detailed landing page with visa requirements, eligibility content, embassy info, document checklists, and CTA deep-links."
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {destinations.map((destination) => (
-              <article
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {destinations.map((destination, index) => (
+              <Reveal
                 key={destination.name}
-                className="rounded-3xl border border-white/10 bg-slate-950/70 p-6 shadow-lg shadow-black/20"
+                delay={index * 0.08}
+                className="teal-card overflow-hidden rounded-[2rem]"
               >
-                <p className="text-2xl font-semibold text-white">{destination.name}</p>
-                <p className="mt-3 text-sm leading-6 text-slate-400">
-                  {destination.summary}
-                </p>
-                <Link
-                  href="/countries"
-                  className="mt-6 inline-flex text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
-                >
-                  Explore country page
-                </Link>
-              </article>
+                <div className="relative h-64 overflow-hidden">
+                  <Image
+                    src={destination.image}
+                    alt={`${destination.name} travel destination`}
+                    fill
+                    className="object-cover transition duration-500 hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-4 p-6">
+                  <p className="text-2xl font-semibold text-[#073646]">{destination.name}</p>
+                  <p className="text-sm leading-6 text-slate-600">{destination.summary}</p>
+                  <Link
+                    href="/countries"
+                    className="inline-flex rounded-full bg-[#073646] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]"
+                  >
+                    Explore country page
+                  </Link>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -176,65 +221,106 @@ export function HomePage() {
 
       <section className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
+          <Reveal>
             <SectionTitle
               eyebrow="Why Choose Us"
-              title="Built around the exact conversion blocks a visa business needs."
-              description="This first milestone focuses on the high-value pieces that turn the current starter project into a scalable consultancy platform."
+              title="Built around what a premium consultancy must communicate clearly."
+              description="The visual system balances trust, speed, professionalism, and conversion-led messaging without looking generic."
             />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {reasons.map((reason) => (
+              {reasons.map((reason, index) => (
                 <div
-                  key={reason}
-                  className="rounded-3xl border border-white/10 bg-white/5 p-5 text-slate-200"
+                  key={`${reason}-${index}`}
+                  className="teal-card rounded-3xl p-5 text-[#073646]"
                 >
                   {reason}
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-cyan-400/15 to-transparent p-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
-              Build Status
+          <Reveal delay={0.12} className="rounded-[2rem] bg-[#073646] p-8 text-white">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#d4af37]">
+              Priority Services
             </p>
-            <ol className="mt-6 space-y-5 text-sm text-slate-200">
-              {serviceSteps.map((step, index) => (
-                <li key={step.title} className="rounded-3xl border border-white/10 bg-black/20 p-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-cyan-200">
-                    Step {index + 1}
+            <div className="mt-6 space-y-5 text-sm text-slate-200">
+              {serviceHighlights.map((service, index) => (
+                <div
+                  key={service.title}
+                  className="rounded-3xl border border-white/10 bg-white/5 p-5"
+                >
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#d4af37]">
+                    Service {index + 1}
                   </p>
-                  <p className="mt-2 text-lg font-semibold text-white">{step.title}</p>
-                  <p className="mt-2 leading-6 text-slate-300">{step.description}</p>
-                </li>
+                  <p className="mt-2 text-lg font-semibold text-white">{service.title}</p>
+                  <p className="mt-2 leading-6 text-slate-200">{service.description}</p>
+                </div>
               ))}
-            </ol>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-slate-900/70">
+      <section className="border-y border-[#073646]/10 bg-[#073646] text-white">
         <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
           <SectionTitle
-            eyebrow="Social Proof"
-            title="Trust blocks are already shaped for reviews and success stories."
-            description="The UI is prepared for client stories, Google review aggregates, and category-based testimonial filtering."
+            eyebrow="Premium Experience"
+            title="Priority service framing and process clarity lift trust instantly."
+            description="These blocks mirror how strong visa brands present expert support, premium handling, and end-to-end reassurance."
+            light
           />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {testimonials.map((testimonial) => (
-              <blockquote
-                key={testimonial.name}
-                className="rounded-3xl border border-white/10 bg-slate-950/80 p-6"
-              >
-                <p className="text-base leading-7 text-slate-200">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </p>
-                <footer className="mt-5">
-                  <p className="font-semibold text-white">{testimonial.name}</p>
-                  <p className="text-sm text-cyan-300">{testimonial.role}</p>
-                </footer>
-              </blockquote>
-            ))}
+          <div className="mt-10 grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+            <Reveal className="rounded-[2rem] border border-white/10 bg-white/5 p-8">
+              <p className="text-sm uppercase tracking-[0.25em] text-[#d4af37]">
+                Premium Features
+              </p>
+              <div className="mt-6 grid gap-4">
+                {premiumFeatures.map((feature) => (
+                  <div
+                    key={feature}
+                    className="rounded-2xl border border-white/10 bg-black/10 px-4 py-4"
+                  >
+                    {feature}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8 space-y-3">
+                {processTimeline.map((item) => (
+                  <div key={item.title} className="flex items-center justify-between gap-4">
+                    <span className="text-sm text-slate-200">{item.title}</span>
+                    <span className="rounded-full bg-[#d4af37] px-3 py-1 text-xs font-semibold text-[#073646]">
+                      {item.week}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            <div className="grid gap-5 lg:grid-cols-3">
+              {testimonials.map((testimonial, index) => (
+                <Reveal
+                  key={testimonial.name}
+                  delay={index * 0.08}
+                  className="rounded-3xl border border-white/10 bg-slate-950/80 p-6"
+                >
+                  <div className="relative mb-5 h-20 w-20 overflow-hidden rounded-full border border-white/10">
+                    <Image
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="text-base leading-7 text-slate-200">
+                    &ldquo;{testimonial.quote}&rdquo;
+                  </p>
+                  <footer className="mt-5">
+                    <p className="font-semibold text-white">{testimonial.name}</p>
+                    <p className="text-sm text-[#d4af37]">{testimonial.role}</p>
+                  </footer>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -242,20 +328,21 @@ export function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
         <SectionTitle
           eyebrow="FAQ Layer"
-          title="SEO-ready FAQs can evolve into schema-driven content later."
-          description="These blocks are intentionally kept reusable so they can feed a future FAQPage JSON-LD implementation and AI assistant knowledge layer."
+          title="FAQ content is already shaped for SEO and client reassurance."
+          description="These blocks can later power FAQPage schema, destination-specific help content, and chatbot knowledge prompts."
         />
         <div className="mt-10 space-y-4">
-          {faqs.map((faq) => (
-            <div
+          {faqs.map((faq, index) => (
+            <Reveal
               key={faq.question}
-              className="rounded-3xl border border-white/10 bg-white/5 p-6"
+              delay={index * 0.06}
+              className="teal-card rounded-3xl p-6"
             >
-              <p className="text-lg font-semibold text-white">{faq.question}</p>
-              <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-300">
+              <p className="text-lg font-semibold text-[#073646]">{faq.question}</p>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600">
                 {faq.answer}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

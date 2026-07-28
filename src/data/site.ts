@@ -1,36 +1,124 @@
 export const siteConfig = {
-  name: "NeonCode Visa & Immigration",
-  tagline: "From Qatar to top destinations, guided by experts.",
+  name: "Venture Visionary",
+  tagline: "Trusted visa and immigration consultancy from Qatar to the world.",
   description:
-    "A conversion-focused visa and immigration consultancy platform for study, work, visit, business, and permanent residency pathways.",
+    "A premium visa and immigration consultancy platform for study, work, visit, business, family, and permanent residency pathways.",
   whatsappNumber: "97450000000",
-  contactEmail: "hello@neoncode.co",
+  contactEmail: "info@venturevisionary.com",
+  phoneNumber: "+974 5000 0000",
+  officeHours: "Sat - Thu, 9:00 AM - 8:00 PM",
+  location: "Doha, Qatar",
+  colors: {
+    primary: "#073646",
+    secondary: "#087d8c",
+    neutral: "#c6cfd8",
+    accent: "#d4af37",
+  },
 };
 
+export const socialLinks = [
+  {
+    label: "Facebook",
+    handle: "venturevisionary50",
+    href: "https://www.facebook.com/venturevisionary50",
+  },
+  {
+    label: "Instagram",
+    handle: "venturevisionary_50",
+    href: "https://www.instagram.com/venturevisionary_50/",
+  },
+  {
+    label: "LinkedIn",
+    handle: "venture-visionary-50",
+    href: "https://www.linkedin.com/company/venture-visionary-50/",
+  },
+  {
+    label: "Pinterest",
+    handle: "venturevisionary_50",
+    href: "https://www.pinterest.com/venturevisionary_50/",
+  },
+  {
+    label: "YouTube",
+    handle: "@ventureVisionary_50",
+    href: "https://www.youtube.com/@VentureVisionary_50/",
+  },
+];
+
 export const trustStats = [
-  { label: "Applications Guided", value: "2,500+" },
+  { label: "Visa Files Guided", value: "2,500+" },
   { label: "Destination Countries", value: "35+" },
-  { label: "Success Rate Focus", value: "98%" },
+  { label: "Returning Client Referrals", value: "68%" },
   { label: "Average Response Time", value: "< 15 min" },
 ];
 
 export const visaCategories = [
-  "Student Visa",
-  "Work Visa",
-  "Tourist Visa",
-  "Visit Visa",
-  "Business Visa",
-  "Family Visa",
-  "Permanent Residency",
+  {
+    title: "Student Visa",
+    summary: "University admissions, offer support, and education consultancy.",
+  },
+  {
+    title: "Work Visa",
+    summary: "Skilled migration, employment documentation, and employer-aligned support.",
+  },
+  {
+    title: "Tourist Visa",
+    summary: "Travel-focused application support with document and itinerary guidance.",
+  },
+  {
+    title: "Visit Visa",
+    summary: "Family and short-stay visitor processes with document preparation.",
+  },
+  {
+    title: "Business Visa",
+    summary: "Purpose-driven business travel and conference visa support.",
+  },
+  {
+    title: "Family Visa",
+    summary: "Dependent and reunion pathways with structured filing guidance.",
+  },
+  {
+    title: "Permanent Residency",
+    summary: "Long-term migration planning, eligibility checks, and case strategy.",
+  },
 ];
 
 export const destinations = [
-  { name: "United Kingdom", summary: "Student, work, and visit pathways" },
-  { name: "Canada", summary: "PR, study, and visitor support" },
-  { name: "Australia", summary: "Migration, skilled work, and student visas" },
-  { name: "United States", summary: "Visitor, student, and business support" },
-  { name: "Schengen", summary: "Tourist and short-stay applications" },
-  { name: "New Zealand", summary: "Study and skilled migration guidance" },
+  {
+    name: "United Kingdom",
+    summary: "Student, work, and visit pathways with strong documentation support.",
+    image:
+      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Canada",
+    summary: "PR, study, and visitor support tailored to profile strength and intent.",
+    image:
+      "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Australia",
+    summary: "Migration, skilled work, and student visa planning from Qatar.",
+    image:
+      "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "United States",
+    summary: "Visitor, student, and business support with application readiness checks.",
+    image:
+      "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Schengen",
+    summary: "Tourist and short-stay applications with itinerary and reservation support.",
+    image:
+      "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "New Zealand",
+    summary: "Study and skilled migration guidance with profile-based consultation.",
+    image:
+      "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1200&q=80",
+  },
 ];
 
 export const serviceSteps = [
@@ -52,10 +140,46 @@ export const serviceSteps = [
 ];
 
 export const reasons = [
-  "Country-specific visa expertise",
-  "Fast lead handling through WhatsApp",
-  "Transparent process and document support",
-  "High-trust presentation for premium conversions",
+  "Country-specific visa expertise with document strategy",
+  "Fast lead handling through WhatsApp and callback support",
+  "Transparent process, timeline, and checklist communication",
+  "Premium trust design tailored for high-intent conversions",
+];
+
+export const serviceHighlights = [
+  {
+    title: "Student and Education Consultancy",
+    description:
+      "Course selection guidance, application preparation, financial document review, and country-fit planning.",
+  },
+  {
+    title: "Immigration and Migration Support",
+    description:
+      "Profile review, pathway consultation, and documentation strategy for long-term relocation goals.",
+  },
+  {
+    title: "Work and Business Visa Assistance",
+    description:
+      "Purpose-based filings, employer requirements alignment, and fast response consultations.",
+  },
+  {
+    title: "Tourist and Visit Visa Support",
+    description:
+      "Short-stay application preparation with itinerary, hotel, and embassy-readiness guidance.",
+  },
+];
+
+export const premiumFeatures = [
+  "Dedicated case handling",
+  "Priority WhatsApp consultation",
+  "Embassy-ready document checklist",
+  "Country-specific strategy sessions",
+];
+
+export const processTimeline = [
+  { week: "Week 1", title: "Consultation and Profile Review" },
+  { week: "Week 1 - 2", title: "Documentation and Eligibility Preparation" },
+  { week: "Week 2 - 4", title: "Submission Guidance and Follow-up" },
 ];
 
 export const testimonials = [
@@ -64,18 +188,24 @@ export const testimonials = [
     role: "UK Student Visa",
     quote:
       "The team simplified every step and kept me updated until my file was submitted confidently.",
+    image:
+      "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     name: "Afsana Noor",
     role: "Canada Visitor Visa",
     quote:
       "Their consultation felt practical, honest, and fast. I always knew what documents were still needed.",
+    image:
+      "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     name: "Tariq Hasan",
     role: "Australia Skilled Pathway",
     quote:
       "They turned a confusing process into a roadmap. The structured support is what made the difference.",
+    image:
+      "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
 ];
 
@@ -94,5 +224,31 @@ export const faqs = [
     question: "Will WhatsApp and AI eligibility checks be included?",
     answer:
       "Yes. The architecture includes click-to-chat deep links, AI-assisted eligibility intake, and lead capture through protected API routes.",
+  },
+];
+
+export const heroImages = [
+  "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1400&q=80",
+  "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=80",
+];
+
+export const aboutMetrics = [
+  { value: "8+", label: "Years of advisory experience" },
+  { value: "20+", label: "Industries served through visa pathways" },
+  { value: "100%", label: "Content-manageable architecture planned" },
+];
+
+export const officeLocations = [
+  {
+    city: "Doha",
+    country: "Qatar",
+    address: "West Bay business district, Doha",
+    phone: "+974 5000 0000",
+  },
+  {
+    city: "Dubai",
+    country: "UAE",
+    address: "Business Bay, Dubai",
+    phone: "+971 50 000 0000",
   },
 ];
