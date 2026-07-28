@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { siteConfig } from "@/data/site";
 import { CountriesNavMenu } from "@/components/layout/countries-nav-menu";
 import { menuCountries } from "@/lib/countries";
 
@@ -16,11 +15,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#073646]/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <Link href="/" className="flex flex-col">
-          <span className="text-sm font-medium uppercase tracking-[0.3em] text-[#d4af37]">
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/40 bg-white/5 text-sm font-semibold tracking-wide text-[#d4af37] transition group-hover:border-[#d4af37] group-hover:bg-[#d4af37]/10">
+            VV
+          </span>
+          <span className="text-xl font-semibold tracking-tight text-white transition group-hover:text-[#f5dfa1]">
             Venture Visionary
           </span>
-          <span className="text-lg font-semibold text-white">{siteConfig.tagline}</span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm text-slate-200 md:flex">
