@@ -1,5 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  BadgeCheck,
+  BriefcaseBusiness,
+  ChevronRight,
+  GraduationCap,
+  HeartHandshake,
+  Plane,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 import {
   heroImages,
@@ -15,6 +25,16 @@ import {
   visaCategories,
 } from "@/data/site";
 import { Reveal } from "@/components/shared/reveal";
+
+const visaCategoryIcons = {
+  GraduationCap,
+  BriefcaseBusiness,
+  Plane,
+  Users,
+  BadgeCheck,
+  HeartHandshake,
+  ShieldCheck,
+} as const;
 
 function SectionTitle({
   eyebrow,
@@ -172,10 +192,45 @@ export function HomePage() {
             <Reveal
               key={category.title}
               delay={index * 0.06}
-              className="teal-card rounded-3xl p-6 transition hover:-translate-y-2 hover:border-[#d4af37]/40"
+              className={`group visa-card-3d teal-card rounded-[2rem] border border-[#073646]/8 bg-gradient-to-br ${category.accent} p-6`}
             >
-              <p className="text-xl font-semibold text-[#073646]">{category.title}</p>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{category.summary}</p>
+              {(() => {
+                const Icon =
+                  visaCategoryIcons[
+                    category.icon as keyof typeof visaCategoryIcons
+                  ];
+
+                return (
+                  <>
+                    <div className="relative z-10 flex items-start justify-between gap-4">
+                      <div className="icon-orb flex h-14 w-14 items-center justify-center rounded-2xl border border-white/60 bg-white/75 text-[#087d8c] backdrop-blur">
+                        <Icon className="h-7 w-7" strokeWidth={2.1} />
+                      </div>
+                      <span className="rounded-full border border-[#d4af37]/35 bg-white/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
+                        Premium
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 mt-6">
+                      <p className="text-3xl font-semibold leading-tight text-[#073646]">
+                        {category.title}
+                      </p>
+                      <p className="mt-3 text-[15px] leading-7 text-slate-600">
+                        {category.summary}
+                      </p>
+                    </div>
+
+                    <div className="relative z-10 mt-6 flex items-center justify-between">
+                      <span className="text-sm font-semibold text-[#087d8c]">
+                        Explore pathway
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:bg-[#087d8c]">
+                        <ChevronRight className="h-5 w-5" />
+                      </span>
+                    </div>
+                  </>
+                );
+              })()}
             </Reveal>
           ))}
         </div>

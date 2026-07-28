@@ -2,6 +2,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
+import { SocialLink } from "@/components/shared/social-link";
 import { officeLocations, siteConfig, socialLinks } from "@/data/site";
 
 export default function ContactPage() {
@@ -30,15 +31,13 @@ export default function ContactPage() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               {socialLinks.map((link) => (
-                <a
+                <SocialLink
                   key={link.label}
+                  label={link.label}
                   href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full border border-[#073646]/15 bg-white px-4 py-3 text-xs uppercase tracking-[0.2em] text-[#073646] hover:border-[#d4af37] hover:text-[#d4af37]"
-                >
-                  {link.label}
-                </a>
+                  handle={link.handle}
+                  variant="light"
+                />
               ))}
             </div>
           </Reveal>

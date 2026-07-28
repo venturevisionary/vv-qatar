@@ -55,30 +55,44 @@ export const visaCategories = [
   {
     title: "Student Visa",
     summary: "University admissions, offer support, and education consultancy.",
+    icon: "GraduationCap",
+    accent: "from-sky-500/20 via-cyan-500/10 to-transparent",
   },
   {
     title: "Work Visa",
     summary: "Skilled migration, employment documentation, and employer-aligned support.",
+    icon: "BriefcaseBusiness",
+    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
   },
   {
     title: "Tourist Visa",
     summary: "Travel-focused application support with document and itinerary guidance.",
+    icon: "Plane",
+    accent: "from-amber-500/20 via-yellow-400/10 to-transparent",
   },
   {
     title: "Visit Visa",
     summary: "Family and short-stay visitor processes with document preparation.",
+    icon: "Users",
+    accent: "from-rose-500/20 via-pink-500/10 to-transparent",
   },
   {
     title: "Business Visa",
     summary: "Purpose-driven business travel and conference visa support.",
+    icon: "BadgeCheck",
+    accent: "from-violet-500/20 via-purple-500/10 to-transparent",
   },
   {
     title: "Family Visa",
     summary: "Dependent and reunion pathways with structured filing guidance.",
+    icon: "HeartHandshake",
+    accent: "from-orange-500/20 via-amber-500/10 to-transparent",
   },
   {
     title: "Permanent Residency",
     summary: "Long-term migration planning, eligibility checks, and case strategy.",
+    icon: "ShieldCheck",
+    accent: "from-cyan-500/20 via-blue-500/10 to-transparent",
   },
 ];
 

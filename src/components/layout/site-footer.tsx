@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SocialLink } from "@/components/shared/social-link";
 import { officeLocations, siteConfig, socialLinks } from "@/data/site";
 
 export function SiteFooter() {
@@ -11,16 +12,13 @@ export function SiteFooter() {
           <p className="max-w-md text-slate-200">{siteConfig.description}</p>
           <div className="flex flex-wrap gap-3 pt-2">
             {socialLinks.map((link) => (
-              <a
+              <SocialLink
                 key={link.label}
+                label={link.label}
                 href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/15 px-3 py-2 text-xs uppercase tracking-[0.2em] text-slate-100 hover:border-[#d4af37] hover:text-[#d4af37]"
-                aria-label={link.label}
-              >
-                {link.label}
-              </a>
+                handle={link.handle}
+                variant="dark"
+              />
             ))}
           </div>
         </div>
