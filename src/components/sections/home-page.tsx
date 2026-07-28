@@ -15,7 +15,6 @@ import {
   heroImages,
   premiumFeatures,
   processTimeline,
-  destinations,
   faqs,
   reasons,
   serviceHighlights,
@@ -24,7 +23,9 @@ import {
   trustStats,
   visaCategories,
 } from "@/data/site";
+import { CountryImageCard } from "@/components/shared/country-image-card";
 import { Reveal } from "@/components/shared/reveal";
+import { homePreviewCountries } from "@/lib/countries";
 
 const visaCategoryIcons = {
   GraduationCap,
@@ -240,36 +241,29 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
           <SectionTitle
             eyebrow="Destination Focus"
-            title="Destination pages are designed for SEO, trust, and conversion."
-            description="Each country block can later grow into a detailed landing page with visa requirements, eligibility content, embassy info, document checklists, and CTA deep-links."
+            title="A quick preview of popular visa destinations."
+            description="We show a small selection on the home page. Explore the full world gallery on the countries page — same beautiful card style for every country."
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {destinations.map((destination, index) => (
-              <Reveal
-                key={destination.name}
-                delay={index * 0.08}
-                className="teal-card overflow-hidden rounded-[2rem]"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <Image
-                    src={destination.image}
-                    alt={`${destination.name} travel destination`}
-                    fill
-                    className="object-cover transition duration-500 hover:scale-105"
-                  />
-                </div>
-                <div className="space-y-4 p-6">
-                  <p className="text-2xl font-semibold text-[#073646]">{destination.name}</p>
-                  <p className="text-sm leading-6 text-slate-600">{destination.summary}</p>
-                  <Link
-                    href="/countries"
-                    className="inline-flex rounded-full bg-[#073646] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]"
-                  >
-                    Explore country page
-                  </Link>
-                </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {homePreviewCountries.map((country, index) => (
+              <Reveal key={country.slug} delay={index * 0.06}>
+                <CountryImageCard
+                  name={country.name}
+                  image={country.image}
+                  subtitle={country.imageLabel}
+                  href={`/countries/${country.slug}`}
+                  heightClass="h-64"
+                />
               </Reveal>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/countries#explore-countries"
+              className="rounded-full bg-[#073646] px-8 py-4 text-center text-base font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]"
+            >
+              Explore Now — All Countries
+            </Link>
           </div>
         </div>
       </section>

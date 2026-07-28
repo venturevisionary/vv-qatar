@@ -1,12 +1,13 @@
 import Link from "next/link";
 
 import { siteConfig } from "@/data/site";
+import { CountriesNavMenu } from "@/components/layout/countries-nav-menu";
+import { menuCountries } from "@/lib/countries";
 
 const navItems = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/visa-types", label: "Visa Types" },
-  { href: "/countries", label: "Countries" },
   { href: "/embassies", label: "Embassies" },
   { href: "/contact", label: "Contact" },
 ];
@@ -23,7 +24,17 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-6 text-sm text-slate-200 md:flex">
-          {navItems.map((item) => (
+          {navItems.slice(0, 3).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="transition hover:text-[#d4af37]"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <CountriesNavMenu countries={menuCountries} />
+          {navItems.slice(3).map((item) => (
             <Link
               key={item.href}
               href={item.href}

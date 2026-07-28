@@ -10,10 +10,12 @@ export default function CountriesPage() {
       <SiteHeader />
       <PageShell
         eyebrow="Countries"
-        title="Explore every country through a searchable global visa directory."
-        description="This section is now prepared like a real consultancy directory, with world-wide country coverage that can later connect to detailed SEO landing pages, embassy records, requirements, and application guidance."
+        title="Every country in the same premium destination gallery style."
+        description="Browse famous-place style cards for the full world directory. Twenty countries appear per page with search, filters, and pagination — just like a professional visa consultancy site."
       >
-        <CountryDirectory countries={allCountries} mode="countries" />
+        <div id="explore-countries">
+          <CountryDirectory countries={allCountries} mode="countries" />
+        </div>
       </PageShell>
       <SiteFooter />
     </>

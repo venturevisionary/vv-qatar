@@ -1,25 +1,30 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { MapPinned, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPinned, Search } from "lucide-react";
 
+import { CountryImageCard } from "@/components/shared/country-image-card";
 import type { DirectoryCountry } from "@/lib/countries";
+
+const PAGE_SIZE = 20;
 
 type CountryDirectoryProps = {
   countries: DirectoryCountry[];
   mode: "countries" | "embassies";
 };
 
-export function CountryDirectory({
-  countries,
-  mode,
-}: CountryDirectoryProps) {
+export function CountryDirectory({ countries, mode }: CountryDirectoryProps) {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("All");
+  const [page, setPage] = useState(1);
 
   const regions = useMemo(
-    () => ["All", ...Array.from(new Set(countries.map((country) => country.region))).sort()],
+    () => [
+      "All",
+      ...Array.from(new Set(countries.map((country) => country.region))).sort(),
+    ],
     [countries]
   );
 
@@ -37,6 +42,11 @@ export function CountryDirectory({
     });
   }, [countries, query, region]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredCountries.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageStart = (safePage - 1) * PAGE_SIZE;
+  const pageItems = filteredCountries.slice(pageStart, pageStart + PAGE_SIZE);
+
   return (
     <div className="space-y-8">
       <div className="teal-card rounded-[2rem] p-6">
@@ -45,7 +55,10 @@ export function CountryDirectory({
             <Search className="h-5 w-5 text-[#087d8c]" />
             <input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPage(1);
+              }}
               placeholder={
                 mode === "countries"
                   ? "Search any country, capital, or region"
@@ -57,7 +70,10 @@ export function CountryDirectory({
 
           <select
             value={region}
-            onChange={(event) => setRegion(event.target.value)}
+            onChange={(event) => {
+              setRegion(event.target.value);
+              setPage(1);
+            }}
             className="rounded-2xl border border-[#073646]/10 bg-white px-4 py-3 text-sm text-[#073646] outline-none"
           >
             {regions.map((item) => (
@@ -70,56 +86,133 @@ export function CountryDirectory({
 
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-600">
           <span className="rounded-full bg-[#073646] px-4 py-2 font-semibold text-white">
-            {filteredCountries.length} results
+            {filteredCountries.length} countries
           </span>
           <span>
+            Showing {pageItems.length} of {filteredCountries.length} results
             {mode === "countries"
-              ? "Full world country directory for visa landing pages"
-              : "Country-wise embassy discovery layout for future embassy records"}
+              ? " — destination-style cards for every country"
+              : " — embassy directory with country flags"}
           </span>
         </div>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {filteredCountries.map((country, index) => (
-          <div
-            key={`${mode}-${country.code}-${country.slug}`}
-            className="group visa-card-3d teal-card rounded-[2rem] p-6"
-            style={{ animationDelay: `${index * 20}ms` }}
-          >
-            <div className="relative z-10 flex items-start justify-between gap-4">
-              <div className="icon-orb flex h-14 w-14 items-center justify-center rounded-2xl border border-white/60 bg-white/80 text-2xl backdrop-blur">
-                <span aria-hidden>{country.flag}</span>
+      {mode === "countries" ? (
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {pageItems.map((country) => (
+            <CountryImageCard
+              key={country.slug}
+              name={country.name}
+              image={country.image}
+              subtitle={country.imageLabel}
+              href={`/countries/${country.slug}`}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {pageItems.map((country) => (
+            <div
+              key={country.slug}
+              className="group visa-card-3d teal-card rounded-[2rem] p-6"
+            >
+              <div className="relative z-10 flex items-start justify-between gap-4">
+                <div className="icon-orb relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/60 bg-white/80 backdrop-blur">
+                  <Image
+                    src={country.flagImage}
+                    alt={`${country.name} flag`}
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </div>
+                <span className="rounded-full border border-[#d4af37]/35 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
+                  {country.region}
+                </span>
               </div>
-              <span className="rounded-full border border-[#d4af37]/35 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
-                {country.region}
-              </span>
-            </div>
 
-            <div className="relative z-10 mt-6 space-y-3">
-              <h2 className="text-3xl font-semibold leading-tight text-[#073646]">
-                {country.name}
-              </h2>
-              <p className="text-sm leading-7 text-slate-600">
-                Capital: <span className="font-semibold text-[#087d8c]">{country.capital}</span>
-              </p>
-              <p className="text-sm leading-7 text-slate-500">{country.subregion}</p>
-            </div>
+              <div className="relative z-10 mt-6 space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#087d8c]">
+                  Embassy of {country.name}
+                </p>
+                <h2 className="text-3xl font-semibold leading-tight text-[#073646]">
+                  {country.name}
+                </h2>
+                <p className="text-sm leading-7 text-slate-600">
+                  Capital:{" "}
+                  <span className="font-semibold text-[#087d8c]">{country.capital}</span>
+                </p>
+              </div>
 
-            <div className="relative z-10 mt-6 flex items-center justify-between">
-              <span className="text-sm font-semibold text-[#087d8c]">
-                {mode === "countries" ? "Open country details" : "Open embassy details"}
-              </span>
-              <Link
-                href={mode === "countries" ? `/countries/${country.slug}` : `/embassies/${country.slug}`}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition hover:bg-[#087d8c]"
-              >
-                <MapPinned className="h-5 w-5" />
-              </Link>
+              <div className="relative z-10 mt-6 flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#087d8c]">
+                  Open embassy details
+                </span>
+                <Link
+                  href={`/embassies/${country.slug}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition hover:bg-[#087d8c]"
+                >
+                  <MapPinned className="h-5 w-5" />
+                </Link>
+              </div>
             </div>
+          ))}
+        </div>
+      )}
+
+      {totalPages > 1 ? (
+        <div className="flex flex-col items-center justify-between gap-4 rounded-full border border-[#073646]/10 bg-white px-4 py-3 sm:flex-row">
+          <button
+            type="button"
+            disabled={safePage <= 1}
+            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#073646] disabled:opacity-40"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Previous
+          </button>
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {Array.from({ length: Math.min(totalPages, 7) }, (_, index) => {
+              let pageNumber = index + 1;
+              if (totalPages > 7) {
+                if (safePage <= 4) {
+                  pageNumber = index + 1;
+                } else if (safePage >= totalPages - 3) {
+                  pageNumber = totalPages - 6 + index;
+                } else {
+                  pageNumber = safePage - 3 + index;
+                }
+              }
+
+              return (
+                <button
+                  key={pageNumber}
+                  type="button"
+                  onClick={() => setPage(pageNumber)}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold ${
+                    safePage === pageNumber
+                      ? "bg-[#073646] text-white"
+                      : "text-[#073646] hover:bg-[#c6cfd8]/40"
+                  }`}
+                >
+                  {pageNumber}
+                </button>
+              );
+            })}
           </div>
-        ))}
-      </div>
+
+          <button
+            type="button"
+            disabled={safePage >= totalPages}
+            onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
+            className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#073646] disabled:opacity-40"
+          >
+            Next
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

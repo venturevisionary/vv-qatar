@@ -1,5 +1,7 @@
 import rawCountries from "world-countries";
 
+import { getCountryHeroImage } from "@/lib/country-images";
+
 type RawCountry = {
   cca2?: string;
   cca3?: string;
@@ -19,9 +21,12 @@ export type DirectoryCountry = {
   region: string;
   subregion: string;
   flag: string;
+  flagImage: string;
+  image: string;
+  imageLabel: string;
 };
 
-function toSlug(value: string) {
+export function toSlug(value: string) {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -40,18 +45,58 @@ export const allCountries: DirectoryCountry[] = (rawCountries as RawCountry[])
   .map((country) => {
     const name = country.name?.common ?? "Unknown";
     const code = country.cca2 ?? country.cca3 ?? "XX";
+    const slug = toSlug(name);
+    const capital = country.capital?.[0] ?? "Not listed";
+    const region = country.region ?? "Other";
+    const hero = getCountryHeroImage(name, slug, region, capital);
 
     return {
       name,
-      slug: toSlug(name),
+      slug,
       code,
-      capital: country.capital?.[0] ?? "Not listed",
-      region: country.region ?? "Other",
+      capital,
+      region,
       subregion: country.subregion ?? "Global",
       flag: code.length === 2 ? flagFromCode(code) : "🌍",
+      flagImage:
+        code.length === 2
+          ? `https://flagcdn.com/w80/${code.toLowerCase()}.png`
+          : "https://flagcdn.com/w80/un.png",
+      image: hero.image,
+      imageLabel: hero.label,
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
+
+/** Popular destinations for header menu and home preview (order preserved). */
+export const MENU_COUNTRY_SLUGS = [
+  "united-arab-emirates",
+  "qatar",
+  "saudi-arabia",
+  "bahrain",
+  "oman",
+  "kuwait",
+  "egypt",
+  "united-kingdom",
+  "canada",
+  "united-states",
+  "australia",
+  "germany",
+  "france",
+  "italy",
+  "india",
+  "pakistan",
+  "turkey",
+  "malaysia",
+  "philippines",
+  "czechia",
+] as const;
+
+export const menuCountries = MENU_COUNTRY_SLUGS.map((slug) =>
+  allCountries.find((country) => country.slug === slug)
+).filter((country): country is DirectoryCountry => Boolean(country));
+
+export const homePreviewCountries = menuCountries.slice(0, 8);
 
 export const countryRegions = Array.from(
   new Set(allCountries.map((country) => country.region))

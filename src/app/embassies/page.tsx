@@ -10,8 +10,8 @@ export default function EmbassiesPage() {
       <SiteHeader />
       <PageShell
         eyebrow="Embassies"
-        title="Browse embassy access country by country in a searchable world directory."
-        description="This page is structured like a premium visa consultancy embassy directory, so each country can later expose embassy address, contact details, map link, office hours, and related visa information."
+        title="Embassies stay separate, clear, and country-wise for quick access."
+        description="Unlike the visual destination gallery on the countries page, this embassy page is kept as a focused directory so users can quickly jump to the right country and view embassy-specific details."
       >
         <CountryDirectory countries={allCountries} mode="embassies" />
       </PageShell>

@@ -135,6 +135,57 @@ export const destinations = [
   },
 ];
 
+export const featuredCountryShowcase = [
+  {
+    name: "Czech Republic",
+    place: "Prague Skyline",
+    image:
+      "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "UAE",
+    place: "Dubai Skyline",
+    image:
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Egypt",
+    place: "Pyramids of Giza",
+    image:
+      "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Bahrain",
+    place: "Manama Waterfront",
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Oman",
+    place: "Sultan Qaboos Mosque",
+    image:
+      "https://images.unsplash.com/photo-1577083552431-6e5fd75fcfb1?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Kyrgyzstan",
+    place: "Ala-Too Mountains",
+    image:
+      "https://images.unsplash.com/photo-1566054757965-8c4085344c96?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Antigua and Barbuda",
+    place: "Caribbean Marina",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    name: "Uzbekistan",
+    place: "Registan Square",
+    image:
+      "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=1200&q=80",
+  },
+];
+
 export const serviceSteps = [
   {
     title: "Discover Eligibility",
