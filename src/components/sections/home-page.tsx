@@ -17,7 +17,6 @@ import {
   processTimeline,
   faqs,
   reasons,
-  serviceHighlights,
   siteConfig,
   testimonials,
   trustStats,
@@ -25,6 +24,10 @@ import {
 } from "@/data/site";
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import { Reveal } from "@/components/shared/reveal";
+import {
+  StackingCards,
+  stackingServiceCardsExample,
+} from "@/components/shared/StackingCards";
 import { homePreviewCountries } from "@/lib/countries";
 
 const visaCategoryIcons = {
@@ -269,46 +272,31 @@ export function HomePage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Why Choose Us"
-              title="Built around what a premium consultancy must communicate clearly."
-              description="The visual system balances trust, speed, professionalism, and conversion-led messaging without looking generic."
-            />
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {reasons.map((reason, index) => (
-                <div
-                  key={`${reason}-${index}`}
-                  className="teal-card rounded-3xl p-5 text-[#073646]"
-                >
-                  {reason}
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.12} className="rounded-[2rem] bg-[#073646] p-8 text-white">
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#d4af37]">
-              Priority Services
-            </p>
-            <div className="mt-6 space-y-5 text-sm text-slate-200">
-              {serviceHighlights.map((service, index) => (
-                <div
-                  key={service.title}
-                  className="rounded-3xl border border-white/10 bg-white/5 p-5"
-                >
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#d4af37]">
-                    Service {index + 1}
-                  </p>
-                  <p className="mt-2 text-lg font-semibold text-white">{service.title}</p>
-                  <p className="mt-2 leading-6 text-slate-200">{service.description}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
+        <Reveal>
+          <SectionTitle
+            eyebrow="Why Choose Us"
+            title="Built around what a premium consultancy must communicate clearly."
+            description="The visual system balances trust, speed, professionalism, and conversion-led messaging without looking generic."
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {reasons.map((reason, index) => (
+              <div
+                key={`${reason}-${index}`}
+                className="teal-card rounded-3xl p-5 text-[#073646]"
+              >
+                {reason}
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
+
+      {/* GSAP scroll-pinned stacking cards — visaguy.qa style services */}
+      <StackingCards
+        cards={stackingServiceCardsExample}
+        eyebrow="Premium Services"
+        title="Scroll through our stacked service experience"
+      />
 
       <section className="border-y border-[#073646]/10 bg-[#073646] text-white">
         <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">

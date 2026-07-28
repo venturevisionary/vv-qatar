@@ -115,7 +115,7 @@ export function EmbassyDetailView({ country }: EmbassyDetailViewProps) {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 py-20 text-white lg:px-8 lg:py-28">
-          <Reveal>
+          <Reveal eager>
             <div className="flex items-center gap-2 text-xs text-slate-200">
               <Link href="/" className="hover:text-white">
                 Home

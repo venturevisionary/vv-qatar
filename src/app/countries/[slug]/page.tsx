@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { PageShell } from "@/components/shared/page-shell";
+import { CountryDetailView } from "@/components/shared/country-detail-view";
 import { allCountries } from "@/lib/countries";
 
 export default async function CountryDetailPage({
@@ -20,23 +21,7 @@ export default async function CountryDetailPage({
   return (
     <>
       <SiteHeader />
-      <PageShell
-        eyebrow="Country Detail"
-        title={`${country.name} visa page foundation`}
-        description="This SEO detail route is ready for visa requirements, document checklist, process guidance, embassy information, and related visa categories."
-      >
-        <div className="teal-card rounded-[2rem] p-8">
-          <div className="flex items-center gap-4">
-            <span className="text-4xl">{country.flag}</span>
-            <div>
-              <h2 className="text-3xl font-semibold text-[#073646]">{country.name}</h2>
-              <p className="mt-2 text-slate-600">
-                Capital: {country.capital} | Region: {country.region}
-              </p>
-            </div>
-          </div>
-        </div>
-      </PageShell>
+      <CountryDetailView country={country} />
       <SiteFooter />
     </>
   );
@@ -44,4 +29,22 @@ export default async function CountryDetailPage({
 
 export function generateStaticParams() {
   return allCountries.map((country) => ({ slug: country.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const country = allCountries.find((item) => item.slug === slug);
+
+  if (!country) {
+    return { title: "Country not found" };
+  }
+
+  return {
+    title: `${country.name} Visa from Qatar`,
+    description: `Apply for a ${country.name} visa from Qatar with Venture Visionary — documents, processing guidance, and expert support.`,
+  };
 }
