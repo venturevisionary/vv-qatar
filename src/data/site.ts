@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "Trusted visa and immigration consultancy from Qatar to the world.",
   description:
     "A premium visa and immigration consultancy platform for study, work, visit, business, family, and permanent residency pathways.",
-  whatsappNumber: "97450000000",
+  whatsappNumber: "97433101998",
   contactEmail: "info@venturevisionary.com",
   phoneNumber: "+974 5000 0000",
   officeHours: "Sat - Thu, 9:00 AM - 8:00 PM",
