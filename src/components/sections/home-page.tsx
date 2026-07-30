@@ -18,6 +18,7 @@ import {
   reasons as fallbackReasons,
   trustStats as fallbackTrustStats,
 } from "@/data/site";
+import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import { HomeHeroBackground } from "@/components/shared/home-hero-background";
 import { Reveal } from "@/components/shared/reveal";
@@ -31,6 +32,7 @@ import {
   getPageContent,
   getServices,
   getSiteSetting,
+  getSuccessStories,
   getTestimonials,
   getVisaTypes,
 } from "@/lib/content";
@@ -94,6 +96,7 @@ export async function HomePage() {
     premiumFeatures,
     processTimeline,
     testimonials,
+    successStories,
     faqs,
     homeHero,
     homePage,
@@ -107,6 +110,7 @@ export async function HomePage() {
     getSiteSetting("premiumFeatures", fallbackPremiumFeatures),
     getSiteSetting("processTimeline", fallbackProcessTimeline),
     getTestimonials(),
+    getSuccessStories(),
     getSiteSetting("faqs", fallbackFaqs),
     getSiteSetting("homeHero", {
       image:
@@ -314,6 +318,8 @@ export async function HomePage() {
           </div>
         </div>
       </section>
+
+      <SuccessStoriesGallery stories={successStories} />
 
       <section className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
         <Reveal>

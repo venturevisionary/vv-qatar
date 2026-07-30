@@ -19,6 +19,10 @@ import {
   testimonials,
 } from "@/data/site";
 import {
+  successStories as staticSuccessStories,
+  type SuccessStory as SuccessStoryContent,
+} from "@/data/success-stories";
+import {
   getVisaCategory as getStaticVisaCategory,
   visaCategories as staticVisaCategories,
   type VisaCategory,
@@ -375,6 +379,50 @@ export async function getTestimonials() {
         : testimonials;
     },
     testimonials
+  );
+}
+
+export async function getSuccessStories(): Promise<SuccessStoryContent[]> {
+  return databaseOrFallback(
+    async () => {
+      const records = await prisma.successStory.findMany({
+        where: { isPublished: true },
+        include: {
+          country: {
+            select: {
+              name: true,
+              slug: true,
+              isoCode: true,
+            },
+          },
+        },
+        orderBy: { createdAt: "desc" },
+      });
+
+      if (records.length === 0) {
+        return staticSuccessStories;
+      }
+
+      return records.map((story) => {
+        const fallback = staticSuccessStories.find(
+          (item) => item.countrySlug === story.country.slug
+        );
+
+        return {
+          name: story.clientName,
+          destination: story.country.name,
+          countrySlug: story.country.slug,
+          flag: story.country.isoCode
+            ? flagFromCode(story.country.isoCode)
+            : (fallback?.flag ?? "🌍"),
+          visaType: story.visaType,
+          title: story.title,
+          story: story.story,
+          image: story.image ?? fallback?.image ?? "",
+        };
+      });
+    },
+    staticSuccessStories
   );
 }
 
