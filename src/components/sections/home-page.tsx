@@ -12,24 +12,28 @@ import {
 } from "lucide-react";
 
 import {
-  premiumFeatures,
-  processTimeline,
-  faqs,
-  reasons,
-  siteConfig,
-  testimonials,
-  trustStats,
+  premiumFeatures as fallbackPremiumFeatures,
+  processTimeline as fallbackProcessTimeline,
+  faqs as fallbackFaqs,
+  reasons as fallbackReasons,
+  trustStats as fallbackTrustStats,
 } from "@/data/site";
-import { visaCategories } from "@/data/visa-types";
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import { HomeHeroBackground } from "@/components/shared/home-hero-background";
 import { Reveal } from "@/components/shared/reveal";
 import { RotatingEarth } from "@/components/shared/rotating-earth";
 import {
   StackingCards,
-  stackingServiceCardsExample,
 } from "@/components/shared/StackingCards";
-import { homePreviewCountries } from "@/lib/countries";
+import {
+  getGlobalContent,
+  getHomeCountries,
+  getPageContent,
+  getServices,
+  getSiteSetting,
+  getTestimonials,
+  getVisaTypes,
+} from "@/lib/content";
 
 const visaCategoryIcons = {
   GraduationCap,
@@ -79,7 +83,54 @@ function SectionTitle({
   );
 }
 
-export function HomePage() {
+export async function HomePage() {
+  const [
+    globalContent,
+    trustStats,
+    visaCategories,
+    homePreviewCountries,
+    reasons,
+    services,
+    premiumFeatures,
+    processTimeline,
+    testimonials,
+    faqs,
+    homeHero,
+    homePage,
+  ] = await Promise.all([
+    getGlobalContent(),
+    getSiteSetting("trustStats", fallbackTrustStats),
+    getVisaTypes(),
+    getHomeCountries(),
+    getSiteSetting("reasons", fallbackReasons),
+    getServices(),
+    getSiteSetting("premiumFeatures", fallbackPremiumFeatures),
+    getSiteSetting("processTimeline", fallbackProcessTimeline),
+    getTestimonials(),
+    getSiteSetting("faqs", fallbackFaqs),
+    getSiteSetting("homeHero", {
+      image:
+        "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
+      alt: "Golden desert dunes representing premium travel from Qatar",
+    }),
+    getPageContent("home", {
+      eyebrow: "Qatar-based visa, immigration, and education consultancy",
+      title: "Premium visa guidance with a trustworthy digital experience.",
+      description:
+        "Venture Visionary combines clear visa pathways, professional document support, strong trust signals, and a future-ready eligibility journey.",
+      heroImage:
+        "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
+      heroAlt: "Golden desert dunes representing premium travel from Qatar",
+    }),
+  ]);
+  const { siteConfig } = globalContent;
+  const stackingServiceCards = services.map((service, index) => ({
+    title: service.title,
+    description: service.description,
+    number: String(index + 1).padStart(2, "0"),
+    image: service.image,
+  }));
+
   const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
     "Hello, I want to discuss my visa eligibility."
   )}`;
@@ -87,22 +138,20 @@ export function HomePage() {
   return (
     <div className="brand-surface text-[#073646]">
       <section className="hero-grid relative overflow-hidden">
-        <HomeHeroBackground />
+        <HomeHeroBackground image={homeHero.image} alt={homeHero.alt} />
         <div className="mesh-overlay absolute inset-0 opacity-15" />
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <Reveal className="relative z-10 max-w-3xl space-y-8">
             <div className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-white/10 px-4 py-2 text-sm text-[#f4e1a1]">
-              Qatar-based visa, immigration, and education consultancy
+              {homePage.eyebrow}
             </div>
 
             <div className="space-y-5">
               <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-6xl">
-                Premium visa guidance with a trustworthy digital experience.
+                {homePage.title}
               </h1>
               <p className="max-w-2xl text-lg leading-8 text-slate-100">
-                Venture Visionary is positioned as a modern consultancy brand with clear
-                calls-to-action, country-specific pathways, strong trust signals, and a
-                future-ready AI eligibility journey.
+                {homePage.description}
               </p>
             </div>
 
@@ -288,7 +337,7 @@ export function HomePage() {
 
       {/* GSAP scroll-pinned stacking cards — visaguy.qa style services */}
       <StackingCards
-        cards={stackingServiceCardsExample}
+        cards={stackingServiceCards}
         eyebrow="Premium Services"
         title="Scroll through our stacked service experience"
       />

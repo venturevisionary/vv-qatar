@@ -3,20 +3,32 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { CountryDirectory } from "@/components/shared/country-directory";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
-import { allCountries } from "@/lib/countries";
+import { getCountries, getPageContent } from "@/lib/content";
 
-export default function EmbassiesPage() {
+export default async function EmbassiesPage() {
+  const [countries, page] = await Promise.all([
+    getCountries(),
+    getPageContent("embassies", {
+      eyebrow: "Embassies",
+      title: "Find embassy information country by country.",
+      description:
+        "Search the embassy directory and open available mission, contact, and consular details.",
+      heroImage: pageHeroes.embassies.image,
+      heroAlt: pageHeroes.embassies.alt,
+    }),
+  ]);
+
   return (
     <>
       <SiteHeader />
       <PageShell
-        eyebrow="Embassies"
-        title="Embassies stay separate, clear, and country-wise for quick access."
-        description="Unlike the visual destination gallery on the countries page, this embassy page is kept as a focused directory so users can quickly jump to the right country and view embassy-specific details."
-        heroImage={pageHeroes.embassies.image}
-        heroImageAlt={pageHeroes.embassies.alt}
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
+        heroImage={page.heroImage}
+        heroImageAlt={page.heroAlt}
       >
-        <CountryDirectory countries={allCountries} mode="embassies" />
+        <CountryDirectory countries={countries} mode="embassies" />
       </PageShell>
       <SiteFooter />
     </>

@@ -14,8 +14,11 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { PageShell } from "@/components/shared/page-shell";
 import { Reveal } from "@/components/shared/reveal";
-import { siteConfig } from "@/data/site";
-import { getVisaCategory, visaCategories } from "@/data/visa-types";
+import {
+  getGlobalContent,
+  getVisaType,
+  getVisaTypes,
+} from "@/lib/content";
 
 type VisaTypeDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -25,12 +28,16 @@ export default async function VisaTypeDetailPage({
   params,
 }: VisaTypeDetailPageProps) {
   const { slug } = await params;
-  const category = getVisaCategory(slug);
+  const [category, globalContent] = await Promise.all([
+    getVisaType(slug),
+    getGlobalContent(),
+  ]);
 
   if (!category) {
     notFound();
   }
 
+  const { siteConfig } = globalContent;
   const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
     `Hello, I would like consultation for a ${category.title}.`
   )}`;
@@ -175,15 +182,16 @@ export default async function VisaTypeDetailPage({
   );
 }
 
-export function generateStaticParams() {
-  return visaCategories.map((category) => ({ slug: category.slug }));
+export async function generateStaticParams() {
+  const categories = await getVisaTypes();
+  return categories.map((category) => ({ slug: category.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: VisaTypeDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const category = getVisaCategory(slug);
+  const category = await getVisaType(slug);
 
   if (!category) {
     return { title: "Visa category not found" };

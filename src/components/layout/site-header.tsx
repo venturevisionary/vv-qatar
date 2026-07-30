@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { CountriesNavMenu } from "@/components/layout/countries-nav-menu";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
-import { menuCountries } from "@/lib/countries";
+import { getGlobalContent, getPopularCountries } from "@/lib/content";
 
 const navItems = [
   { href: "/about", label: "About" },
@@ -12,7 +12,12 @@ const navItems = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const [menuCountries, globalContent] = await Promise.all([
+    getPopularCountries(),
+    getGlobalContent(),
+  ]);
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#073646]/90 backdrop-blur">
@@ -22,7 +27,7 @@ export function SiteHeader() {
               VV
             </span>
             <span className="hidden text-xl font-semibold tracking-tight text-white transition group-hover:text-[#f5dfa1] min-[390px]:inline">
-              Venture Visionary
+              {globalContent.siteConfig.name}
             </span>
           </Link>
 

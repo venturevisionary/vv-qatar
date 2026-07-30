@@ -13,21 +13,93 @@ import {
 } from "lucide-react";
 
 import type { DirectoryCountry } from "@/lib/countries";
-import { siteConfig } from "@/data/site";
 import { Reveal } from "@/components/shared/reveal";
 
 type CountryDetailViewProps = {
   country: DirectoryCountry;
+  contact: {
+    whatsappNumber: string;
+    phoneNumber: string;
+  };
 };
 
 function getCountryVisaContent(country: DirectoryCountry) {
+  const defaultSubmissionDocs = [
+    "Passport (valid 6+ months from travel)",
+    "Filled application form",
+    "Appointment letter",
+    "6-month bank statement showing salary transfer",
+    "Valid Qatar ID",
+    "Passport-size photo (white background)",
+    "NOC from employer mentioning salary",
+    "Company computer card",
+    "Trade license (if business owner)",
+    "Marriage / birth certificate (if applicable)",
+    "Sponsorship letter (if applicable)",
+    "Previous rejection letters (if any)",
+  ];
+  const defaultSteps = [
+    {
+      title: "Complete the Application Form",
+      description:
+        "Fill the destination application accurately with your travel purpose and personal details.",
+    },
+    {
+      title: "Gather Required Documents",
+      description:
+        "Collect passport, ID, bank statements, photos, and supporting papers from our checklist.",
+    },
+    {
+      title: "Submit Your Application",
+      description:
+        "Submit the completed file to the relevant visa application center or embassy channel.",
+    },
+    {
+      title: "Attend Appointment / Biometrics",
+      description:
+        "Attend your scheduled appointment when required for biometrics or document verification.",
+    },
+    {
+      title: "Wait for Processing",
+      description:
+        "Allow the embassy or VAC to process your case while we help you track updates.",
+    },
+    {
+      title: "Collect Your Visa",
+      description: "Once approved, collect your passport or receive delivery confirmation.",
+    },
+  ];
+  const defaultFaqs = [
+    {
+      question: `Who needs a visa to travel to ${country.name} from Qatar?`,
+      answer: `It depends on your nationality. Most Qatar residents need a visa or ETA for ${country.name}, while a few nationalities may be exempt.`,
+    },
+    {
+      question: `How long does it take to get a ${country.name} visa from Qatar?`,
+      answer:
+        "Typical processing is around 3–4 weeks, but peak seasons and incomplete documents can extend the timeline.",
+    },
+    {
+      question: "What documents are required?",
+      answer:
+        "Core documents usually include passport, Qatar ID, application form, photos, bank statements, and travel-purpose supporting papers.",
+    },
+    {
+      question: "Can I track my application?",
+      answer:
+        "Yes. Most destinations allow online tracking through the embassy or visa application center portal.",
+    },
+  ];
+
   return {
     badge: "Most Popular",
     heroTitle: `Get ${country.name} Visa from Qatar Effortlessly`,
-    intro: `Are you planning to apply for a ${country.name} visa from Qatar? Get expert guidance, document support, and appointment help with Venture Visionary.`,
+    intro:
+      country.overview ??
+      `Are you planning to apply for a ${country.name} visa from Qatar? Get expert guidance, document support, and appointment help with Venture Visionary.`,
     visaType: "Multiple Entry",
     stayDuration: "Up to 180 Days",
-    processingTime: "3 - 4 Weeks",
+    processingTime: country.processingTime ?? "3 - 4 Weeks",
     whoNeeds: {
       resident: `If you are a Qatar resident, visa requirements for ${country.name} depend on your nationality and passport. Contact our consultants to confirm whether you need a visa, ETA, or visa-on-arrival support.`,
       citizen: `Qatar citizens may have different entry rules for ${country.name}. Always verify current passport privileges, ETA requirements, and stay limits before booking travel.`,
@@ -42,82 +114,32 @@ function getCountryVisaContent(country: DirectoryCountry) {
         description: `Purpose-driven short stays for meetings, conferences, and commercial travel. Supporting documents typically include invitation letters and company papers.`,
       },
     ],
-    processingNote: `Processing time for a ${country.name} visa from Qatar varies by category, season, and embassy workload. Most standard files take about 3–4 weeks after submission and biometrics (where required).`,
+    processingNote:
+      country.visaRequirements ??
+      `Processing time for a ${country.name} visa from Qatar varies by category, season, and embassy workload. Most standard files take about 3–4 weeks after submission and biometrics (where required).`,
     processingDocs: [
       "Passport Copy",
       "Qatar ID Copy",
       "Filled Questionnaire",
     ],
-    submissionDocs: [
-      "Passport (valid 6+ months from travel)",
-      "Filled application form",
-      "Appointment letter",
-      "6-month bank statement showing salary transfer",
-      "Valid Qatar ID",
-      "Passport-size photo (white background)",
-      "NOC from employer mentioning salary",
-      "Company computer card",
-      "Trade license (if business owner)",
-      "Marriage / birth certificate (if applicable)",
-      "Sponsorship letter (if applicable)",
-      "Previous rejection letters (if any)",
-    ],
-    steps: [
-      {
-        title: "Complete the Application Form",
-        description: "Fill the destination application accurately with your travel purpose and personal details.",
-      },
-      {
-        title: "Gather Required Documents",
-        description: "Collect passport, ID, bank statements, photos, and supporting papers from our checklist.",
-      },
-      {
-        title: "Submit Your Application",
-        description: "Submit the completed file to the relevant visa application center or embassy channel.",
-      },
-      {
-        title: "Attend Appointment / Biometrics",
-        description: "Attend your scheduled appointment when required for biometrics or document verification.",
-      },
-      {
-        title: "Wait for Processing",
-        description: "Allow the embassy or VAC to process your case while we help you track updates.",
-      },
-      {
-        title: "Collect Your Visa",
-        description: "Once approved, collect your passport or receive delivery confirmation.",
-      },
-    ],
-    faqs: [
-      {
-        question: `Who needs a visa to travel to ${country.name} from Qatar?`,
-        answer: `It depends on your nationality. Most Qatar residents need a visa or ETA for ${country.name}, while a few nationalities may be exempt.`,
-      },
-      {
-        question: `How long does it take to get a ${country.name} visa from Qatar?`,
-        answer:
-          "Typical processing is around 3–4 weeks, but peak seasons and incomplete documents can extend the timeline.",
-      },
-      {
-        question: "What documents are required?",
-        answer:
-          "Core documents usually include passport, Qatar ID, application form, photos, bank statements, and travel-purpose supporting papers.",
-      },
-      {
-        question: "Can I track my application?",
-        answer:
-          "Yes. Most destinations allow online tracking through the embassy or visa application center portal.",
-      },
-    ],
+    submissionDocs:
+      country.documentsRequired && country.documentsRequired.length > 0
+        ? country.documentsRequired
+        : defaultSubmissionDocs,
+    steps:
+      country.processSteps && country.processSteps.length > 0
+        ? country.processSteps
+        : defaultSteps,
+    faqs: country.faqs && country.faqs.length > 0 ? country.faqs : defaultFaqs,
   };
 }
 
-export function CountryDetailView({ country }: CountryDetailViewProps) {
+export function CountryDetailView({ country, contact }: CountryDetailViewProps) {
   const content = getCountryVisaContent(country);
   const [audience, setAudience] = useState<"resident" | "citizen">("resident");
   const [openFaq, setOpenFaq] = useState(0);
 
-  const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+  const whatsappLink = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     `Hello, I want help with a ${country.name} visa from Qatar.`
   )}`;
 
@@ -196,7 +218,7 @@ export function CountryDetailView({ country }: CountryDetailViewProps) {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
-                href={`tel:${siteConfig.phoneNumber}`}
+                href={`tel:${contact.phoneNumber}`}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#073646] transition hover:bg-[#d4af37]"
               >
                 <Phone className="h-4 w-4" />

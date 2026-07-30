@@ -16,7 +16,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
-import { visaCategories } from "@/data/visa-types";
+import { getPageContent, getVisaTypes } from "@/lib/content";
 
 const categoryIcons = {
   GraduationCap,
@@ -28,16 +28,28 @@ const categoryIcons = {
   ShieldCheck,
 } as const;
 
-export default function VisaTypesPage() {
+export default async function VisaTypesPage() {
+  const [visaCategories, page] = await Promise.all([
+    getVisaTypes(),
+    getPageContent("visa-types", {
+      eyebrow: "Visa Types",
+      title: "Explore the right visa pathway for your next chapter.",
+      description:
+        "Choose a category to view its benefits, document checklist, application process, and expert support options from Qatar.",
+      heroImage: pageHeroes.visaTypes.image,
+      heroAlt: pageHeroes.visaTypes.alt,
+    }),
+  ]);
+
   return (
     <>
       <SiteHeader />
       <PageShell
-        eyebrow="Visa Types"
-        title="Explore the right visa pathway for your next chapter."
-        description="Choose a visa category to view its benefits, document checklist, application process, and expert support options from Qatar."
-        heroImage={pageHeroes.visaTypes.image}
-        heroImageAlt={pageHeroes.visaTypes.alt}
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
+        heroImage={page.heroImage}
+        heroImageAlt={page.heroAlt}
       >
         <div className="mb-10 max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#087d8c]">

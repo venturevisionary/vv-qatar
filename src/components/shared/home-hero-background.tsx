@@ -3,10 +3,15 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
-const HOME_HERO_IMAGE =
-  "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88";
+type HomeHeroBackgroundProps = {
+  image: string;
+  alt: string;
+};
 
-export function HomeHeroBackground() {
+export function HomeHeroBackground({
+  image,
+  alt,
+}: HomeHeroBackgroundProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -31,8 +36,8 @@ export function HomeHeroBackground() {
           className="absolute inset-0"
         >
           <Image
-            src={HOME_HERO_IMAGE}
-            alt="Golden desert dunes representing premium travel from Qatar"
+            src={image}
+            alt={alt}
             fill
             priority
             sizes="100vw"

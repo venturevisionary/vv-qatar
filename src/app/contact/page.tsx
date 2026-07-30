@@ -4,23 +4,32 @@ import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { SocialLink } from "@/components/shared/social-link";
 import { pageHeroes } from "@/data/page-heroes";
-import {
-  businessHours,
-  officeLocations,
-  siteConfig,
-  socialLinks,
-} from "@/data/site";
+import { getGlobalContent, getPageContent } from "@/lib/content";
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [globalContent, page] = await Promise.all([
+    getGlobalContent(),
+    getPageContent("contact", {
+      eyebrow: "Contact",
+      title: "Visit us in Rawdat Al Khail or reach our visa experts anytime.",
+      description:
+        "Call, WhatsApp, or visit our Doha office for consultation support across study, work, visit, business, and migration pathways.",
+      heroImage: pageHeroes.contact.image,
+      heroAlt: pageHeroes.contact.alt,
+    }),
+  ]);
+  const { businessHours, officeLocations, siteConfig, socialLinks } =
+    globalContent;
+
   return (
     <>
       <SiteHeader />
       <PageShell
-        eyebrow="Contact"
-        title="Visit us in Rawdat Al Khail or reach our visa experts anytime."
-        description="Call, WhatsApp, or visit our Doha office for consultation support across study, work, visit, business, and migration pathways."
-        heroImage={pageHeroes.contact.image}
-        heroImageAlt={pageHeroes.contact.alt}
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
+        heroImage={page.heroImage}
+        heroImageAlt={page.heroAlt}
       >
         <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
           <Reveal className="teal-card rounded-[2rem] p-8">

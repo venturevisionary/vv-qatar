@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CountryDetailView } from "@/components/shared/country-detail-view";
-import { allCountries } from "@/lib/countries";
+import { getCountries, getCountry, getGlobalContent } from "@/lib/content";
 
 export default async function CountryDetailPage({
   params,
@@ -12,7 +12,10 @@ export default async function CountryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const country = allCountries.find((item) => item.slug === slug);
+  const [country, globalContent] = await Promise.all([
+    getCountry(slug),
+    getGlobalContent(),
+  ]);
 
   if (!country) {
     notFound();
@@ -21,14 +24,21 @@ export default async function CountryDetailPage({
   return (
     <>
       <SiteHeader />
-      <CountryDetailView country={country} />
+      <CountryDetailView
+        country={country}
+        contact={{
+          whatsappNumber: globalContent.siteConfig.whatsappNumber,
+          phoneNumber: globalContent.siteConfig.phoneNumber,
+        }}
+      />
       <SiteFooter />
     </>
   );
 }
 
-export function generateStaticParams() {
-  return allCountries.map((country) => ({ slug: country.slug }));
+export async function generateStaticParams() {
+  const countries = await getCountries();
+  return countries.map((country) => ({ slug: country.slug }));
 }
 
 export async function generateMetadata({
@@ -37,7 +47,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const country = allCountries.find((item) => item.slug === slug);
+  const country = await getCountry(slug);
 
   if (!country) {
     return { title: "Country not found" };

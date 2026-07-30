@@ -16,6 +16,9 @@ const bodyFont = Alice({
   subsets: ["latin"],
 });
 
+// Refresh database-backed public content without requiring a full redeploy.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: {
     default: siteConfig.name,

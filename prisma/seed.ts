@@ -1,0 +1,460 @@
+import "dotenv/config";
+
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient, type Prisma } from "@prisma/client";
+import { hash } from "bcryptjs";
+import { Pool } from "pg";
+
+import { pageHeroes } from "../src/data/page-heroes";
+import {
+  aboutMetrics,
+  businessHours,
+  destinations,
+  faqs,
+  heroImages,
+  officeLocations,
+  premiumFeatures,
+  processTimeline,
+  reasons,
+  serviceHighlights,
+  siteConfig,
+  socialLinks,
+  testimonials,
+  trustStats,
+} from "../src/data/site";
+import { visaCategories } from "../src/data/visa-types";
+import {
+  allCountries,
+  MENU_COUNTRY_SLUGS,
+  toSlug,
+} from "../src/lib/countries";
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL is required to seed the database.");
+}
+
+const pool = new Pool({ connectionString });
+const prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
+
+function json(value: unknown): Prisma.InputJsonValue {
+  return JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
+}
+
+async function inBatches<T>(
+  items: T[],
+  batchSize: number,
+  operation: (item: T, index: number) => Promise<unknown>
+) {
+  for (let start = 0; start < items.length; start += batchSize) {
+    const batch = items.slice(start, start + batchSize);
+    await Promise.all(batch.map((item, index) => operation(item, start + index)));
+  }
+}
+
+const pageContent = [
+  {
+    slug: "home",
+    eyebrow: "Qatar-based visa, immigration, and education consultancy",
+    title: "Premium visa guidance with a trustworthy digital experience.",
+    description:
+      "Venture Visionary combines clear visa pathways, professional document support, strong trust signals, and a future-ready eligibility journey.",
+    image:
+      "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
+    alt: "Golden desert dunes representing premium travel from Qatar",
+  },
+  {
+    slug: "about",
+    eyebrow: "About Us",
+    title: "A professional consultancy brand built on trust, clarity, and premium support.",
+    description:
+      "Venture Visionary supports study, work, visitor, migration, and family pathways with a clear and reassuring client journey.",
+    ...pageHeroes.about,
+  },
+  {
+    slug: "services",
+    eyebrow: "Services",
+    title: "Professional visa services built around every stage of your journey.",
+    description:
+      "Explore profile assessment, document preparation, appointment support, and destination-specific visa guidance.",
+    ...pageHeroes.services,
+  },
+  {
+    slug: "visa-types",
+    eyebrow: "Visa Types",
+    title: "Explore the right visa pathway for your next chapter.",
+    description:
+      "Choose a category to view benefits, document requirements, application steps, and consultation options.",
+    ...pageHeroes.visaTypes,
+  },
+  {
+    slug: "countries",
+    eyebrow: "Countries",
+    title: "Explore visa destinations around the world.",
+    description:
+      "Search the complete destination directory and open country-specific visa guidance.",
+    ...pageHeroes.countries,
+  },
+  {
+    slug: "embassies",
+    eyebrow: "Embassies",
+    title: "Find embassy information country by country.",
+    description:
+      "Search the embassy directory and open available mission, contact, and consular details.",
+    ...pageHeroes.embassies,
+  },
+  {
+    slug: "contact",
+    eyebrow: "Contact",
+    title: "Visit us in Rawdat Al Khail or reach our visa experts anytime.",
+    description:
+      "Call, WhatsApp, email, or visit our Doha office for professional visa consultation.",
+    ...pageHeroes.contact,
+  },
+  {
+    slug: "blog",
+    eyebrow: "Blog",
+    title: "Practical visa guidance and immigration insights.",
+    description:
+      "Read application tips, destination updates, and document guidance from our consultants.",
+    ...pageHeroes.blog,
+  },
+  {
+    slug: "eligibility",
+    eyebrow: "Eligibility Check",
+    title: "Discover the visa pathways that fit your profile.",
+    description:
+      "Share your travel or migration goals to begin a structured eligibility assessment.",
+    ...pageHeroes.eligibility,
+  },
+];
+
+async function main() {
+  const adminEmail = process.env.ADMIN_SEED_EMAIL;
+  const adminPassword = process.env.ADMIN_SEED_PASSWORD;
+
+  if (adminEmail && adminPassword) {
+    await prisma.adminUser.upsert({
+      where: { email: adminEmail },
+      update: {
+        name: "Venture Visionary Admin",
+        passwordHash: await hash(adminPassword, 12),
+        role: "SUPER_ADMIN",
+      },
+      create: {
+        name: "Venture Visionary Admin",
+        email: adminEmail,
+        passwordHash: await hash(adminPassword, 12),
+        role: "SUPER_ADMIN",
+      },
+    });
+  }
+
+  const settings = {
+    siteConfig,
+    businessHours,
+    socialLinks,
+    trustStats,
+    reasons,
+    premiumFeatures,
+    processTimeline,
+    faqs,
+    aboutMetrics,
+    heroImages,
+    homeHero: {
+      image:
+        "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
+      alt: "Golden desert dunes representing premium travel from Qatar",
+    },
+  };
+
+  await Promise.all(
+    Object.entries(settings).map(([key, value]) =>
+      prisma.siteSetting.upsert({
+        where: { key },
+        update: { value: json(value) },
+        create: { key, value: json(value) },
+      })
+    )
+  );
+
+  await Promise.all(
+    pageContent.map((page) =>
+      prisma.pageContent.upsert({
+        where: { slug: page.slug },
+        update: {
+          eyebrow: page.eyebrow,
+          title: page.title,
+          description: page.description,
+          heroImage: page.image,
+          heroAlt: page.alt,
+          isPublished: true,
+        },
+        create: {
+          slug: page.slug,
+          eyebrow: page.eyebrow,
+          title: page.title,
+          description: page.description,
+          heroImage: page.image,
+          heroAlt: page.alt,
+          isPublished: true,
+        },
+      })
+    )
+  );
+
+  await Promise.all(
+    visaCategories.map((category, index) =>
+      prisma.visaType.upsert({
+        where: { slug: category.slug },
+        update: {
+          name: category.title,
+          icon: category.icon,
+          summary: category.summary,
+          image: category.image,
+          description: category.description,
+          requirements: json({ documents: category.documents }),
+          highlights: json(category.highlights),
+          documents: json(category.documents),
+          process: json(category.process),
+          order: index,
+          isActive: true,
+        },
+        create: {
+          name: category.title,
+          slug: category.slug,
+          icon: category.icon,
+          summary: category.summary,
+          image: category.image,
+          description: category.description,
+          requirements: json({ documents: category.documents }),
+          highlights: json(category.highlights),
+          documents: json(category.documents),
+          process: json(category.process),
+          order: index,
+          isActive: true,
+        },
+      })
+    )
+  );
+
+  await Promise.all(
+    serviceHighlights.map((service, index) => {
+      const slug = toSlug(service.title);
+      const image = destinations[index % destinations.length]?.image;
+
+      return prisma.service.upsert({
+        where: { slug },
+        update: {
+          title: service.title,
+          icon: "BadgeCheck",
+          shortDesc: service.description,
+          content: service.description,
+          image,
+          order: index,
+          isActive: true,
+        },
+        create: {
+          title: service.title,
+          slug,
+          icon: "BadgeCheck",
+          shortDesc: service.description,
+          content: service.description,
+          image,
+          order: index,
+          isActive: true,
+        },
+      });
+    })
+  );
+
+  await inBatches(allCountries, 20, (country, index) =>
+    prisma.country.upsert({
+      where: { slug: country.slug },
+      update: {
+        name: country.name,
+        isoCode: country.code.length === 2 ? country.code : null,
+        capital: country.capital,
+        region: country.region,
+        subregion: country.subregion,
+        flagImage: country.flagImage,
+        heroImage: country.image,
+        imageLabel: country.imageLabel,
+        isPopular: MENU_COUNTRY_SLUGS.includes(
+          country.slug as (typeof MENU_COUNTRY_SLUGS)[number]
+        ),
+        order: index,
+      },
+      create: {
+        name: country.name,
+        slug: country.slug,
+        isoCode: country.code.length === 2 ? country.code : null,
+        capital: country.capital,
+        region: country.region,
+        subregion: country.subregion,
+        flagImage: country.flagImage,
+        heroImage: country.image,
+        imageLabel: country.imageLabel,
+        overview: `${country.name} visa and travel guidance for applicants based in Qatar.`,
+        visaRequirements:
+          "Visa requirements depend on nationality, travel purpose, and current embassy policy.",
+        documentsRequired: json([
+          "Valid passport",
+          "Qatar ID",
+          "Application form",
+          "Financial and travel supporting documents",
+        ]),
+        isPopular: MENU_COUNTRY_SLUGS.includes(
+          country.slug as (typeof MENU_COUNTRY_SLUGS)[number]
+        ),
+        order: index,
+      },
+    })
+  );
+
+  const countries = await prisma.country.findMany({
+    select: { id: true, name: true, slug: true },
+  });
+
+  await inBatches(countries, 20, (country) =>
+    prisma.embassy.upsert({
+      where: { countryId: country.id },
+      update: { name: `Embassy of ${country.name} in Qatar` },
+      create: {
+        countryId: country.id,
+        name: `Embassy of ${country.name} in Qatar`,
+        address: "Official address pending verification",
+        workingHours: "Confirm appointment and opening hours before visiting",
+        services: json([
+          "Visa and visitor document guidance",
+          "Passport and consular support",
+          "Document legalization information",
+        ]),
+        consularInfo: json([
+          "Contact the mission before visiting.",
+          "Carry valid identification and appointment confirmation.",
+        ]),
+      },
+    })
+  );
+
+  await Promise.all(
+    testimonials.map((testimonial) =>
+      prisma.testimonial.upsert({
+        where: { id: `seed-${toSlug(testimonial.name)}` },
+        update: {
+          clientName: testimonial.name,
+          clientImage: testimonial.image,
+          role: testimonial.role,
+          rating: 5,
+          message: testimonial.quote,
+          isPublished: true,
+        },
+        create: {
+          id: `seed-${toSlug(testimonial.name)}`,
+          clientName: testimonial.name,
+          clientImage: testimonial.image,
+          role: testimonial.role,
+          rating: 5,
+          message: testimonial.quote,
+          isPublished: true,
+        },
+      })
+    )
+  );
+
+  await Promise.all(
+    officeLocations.map((office, index) =>
+      prisma.officeLocation.upsert({
+        where: { id: `seed-office-${index + 1}` },
+        update: {
+          city: office.city,
+          country: office.country,
+          area: office.area,
+          address: office.address,
+          mapUrl: office.mapsUrl,
+          phone: office.phone,
+          email: siteConfig.contactEmail,
+          hours: json(businessHours),
+          order: index,
+        },
+        create: {
+          id: `seed-office-${index + 1}`,
+          city: office.city,
+          country: office.country,
+          area: office.area,
+          address: office.address,
+          mapUrl: office.mapsUrl,
+          phone: office.phone,
+          email: siteConfig.contactEmail,
+          hours: json(businessHours),
+          order: index,
+        },
+      })
+    )
+  );
+
+  const blogCategory = await prisma.blogCategory.upsert({
+    where: { slug: "visa-guides" },
+    update: { name: "Visa Guides" },
+    create: { name: "Visa Guides", slug: "visa-guides" },
+  });
+
+  const articles = [
+    {
+      slug: "stronger-student-visa-file-from-qatar",
+      title: "How to prepare a stronger student visa file from Qatar",
+      coverImage: destinations[0]?.image,
+    },
+    {
+      slug: "visitor-visa-mistakes-that-delay-approvals",
+      title: "Visitor visa mistakes that delay approvals",
+      coverImage: destinations[1]?.image,
+    },
+    {
+      slug: "skilled-migration-documents-to-prepare-early",
+      title: "What skilled migration applicants should prepare early",
+      coverImage: destinations[2]?.image,
+    },
+  ];
+
+  await Promise.all(
+    articles.map((article, index) =>
+      prisma.blogPost.upsert({
+        where: { slug: article.slug },
+        update: {
+          title: article.title,
+          categoryId: blogCategory.id,
+          content: article.title,
+          coverImage: article.coverImage,
+          tags: ["visa", "qatar", "guidance"],
+          isPublished: true,
+          publishedAt: new Date(),
+        },
+        create: {
+          title: article.title,
+          slug: article.slug,
+          categoryId: blogCategory.id,
+          content: article.title,
+          coverImage: article.coverImage,
+          tags: ["visa", "qatar", "guidance"],
+          isPublished: true,
+          publishedAt: new Date(Date.now() - index * 86_400_000),
+        },
+      })
+    )
+  );
+}
+
+main()
+  .then(async () => {
+    await prisma.$disconnect();
+    await pool.end();
+  })
+  .catch(async (error) => {
+    console.error(error);
+    await prisma.$disconnect();
+    await pool.end();
+    process.exit(1);
+  });

@@ -10,16 +10,20 @@ import {
   Phone,
 } from "lucide-react";
 
+import { CalBookingEmbed } from "@/components/shared/cal-booking-embed";
 import { SocialLink } from "@/components/shared/social-link";
-import {
-  businessHours,
-  officeLocations,
-  siteConfig,
-  socialLinks,
-} from "@/data/site";
+import { getGlobalContent } from "@/lib/content";
+import { getCalComBookingUrl } from "@/lib/env";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const {
+    businessHours,
+    officeLocations,
+    siteConfig,
+    socialLinks,
+  } = await getGlobalContent();
   const office = officeLocations[0];
+  const calBookingUrl = getCalComBookingUrl();
 
   return (
     <footer
@@ -181,48 +185,52 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <div
-              className="overflow-hidden rounded-[2rem] border border-white/15 p-6 shadow-[0_22px_60px_rgba(0,0,0,0.38)] backdrop-blur"
-              style={{ backgroundColor: "rgba(18, 27, 29, 0.96)" }}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f5dfa1]">
-                    Doha Office
-                  </p>
-                  <h3 className="mt-2 text-2xl font-semibold text-white">Business Hours</h3>
-                </div>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#087d8c]/30 text-[#f5dfa1]">
-                  <Clock3 className="h-6 w-6" />
-                </span>
-              </div>
-
-              <div className="mt-6 space-y-1.5">
-                {businessHours.map((item) => (
-                  <div
-                    key={item.day}
-                    className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-sm ${
-                      item.day === "Friday"
-                        ? "bg-[#d4af37] font-semibold text-[#073646]"
-                        : "border border-white/[0.06] bg-black/25 text-slate-200"
-                    }`}
-                  >
-                    <span>{item.day}</span>
-                    <span>{item.hours}</span>
-                  </div>
-                ))}
-              </div>
-
-              <a
-                href={`https://wa.me/${siteConfig.whatsappNumber}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-[#073646] hover:bg-[#d4af37]"
+            {calBookingUrl ? (
+              <CalBookingEmbed bookingUrl={calBookingUrl} />
+            ) : (
+              <div
+                className="overflow-hidden rounded-[2rem] border border-white/15 p-6 shadow-[0_22px_60px_rgba(0,0,0,0.38)] backdrop-blur"
+                style={{ backgroundColor: "rgba(18, 27, 29, 0.96)" }}
               >
-                <MessageCircle className="h-5 w-5 text-[#087d8c]" />
-                Get Free Consultation
-              </a>
-            </div>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f5dfa1]">
+                      Doha Office
+                    </p>
+                    <h3 className="mt-2 text-2xl font-semibold text-white">Business Hours</h3>
+                  </div>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#087d8c]/30 text-[#f5dfa1]">
+                    <Clock3 className="h-6 w-6" />
+                  </span>
+                </div>
+
+                <div className="mt-6 space-y-1.5">
+                  {businessHours.map((item) => (
+                    <div
+                      key={item.day}
+                      className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-sm ${
+                        item.day === "Friday"
+                          ? "bg-[#d4af37] font-semibold text-[#073646]"
+                          : "border border-white/[0.06] bg-black/25 text-slate-200"
+                      }`}
+                    >
+                      <span>{item.day}</span>
+                      <span>{item.hours}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-[#073646] hover:bg-[#d4af37]"
+                >
+                  <MessageCircle className="h-5 w-5 text-[#087d8c]" />
+                  Get Free Consultation
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
