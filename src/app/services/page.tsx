@@ -4,19 +4,34 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
-import { destinations, serviceHighlights } from "@/data/site";
+import { pageHeroes } from "@/data/page-heroes";
+import { getPageContent, getServices } from "@/lib/content";
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [services, page] = await Promise.all([
+    getServices(),
+    getPageContent("services", {
+      eyebrow: "Services",
+      title: "Professional visa services built around every stage of your journey.",
+      description:
+        "Explore profile assessment, document preparation, appointment support, and destination-specific visa guidance.",
+      heroImage: pageHeroes.services.image,
+      heroAlt: pageHeroes.services.alt,
+    }),
+  ]);
+
   return (
     <>
       <SiteHeader />
       <PageShell
-        eyebrow="Services"
-        title="Service architecture designed for both standard and premium consultancy offers."
-        description="Each service can grow into its own landing page with process, eligibility, FAQs, country matches, and direct WhatsApp conversion paths."
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
+        heroImage={page.heroImage}
+        heroImageAlt={page.heroAlt}
       >
         <div className="grid gap-6 lg:grid-cols-2">
-          {serviceHighlights.map((service, index) => (
+          {services.map((service, index) => (
             <Reveal
               key={service.title}
               delay={index * 0.08}
@@ -25,7 +40,7 @@ export default function ServicesPage() {
               <div className="grid h-full md:grid-cols-[0.9fr_1.1fr]">
                 <div className="relative min-h-72">
                   <Image
-                    src={destinations[index % destinations.length].image}
+                    src={service.image}
                     alt={service.title}
                     fill
                     className="object-cover"

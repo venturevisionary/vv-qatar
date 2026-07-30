@@ -68,21 +68,22 @@ export function StackingCards({
 
     const ctx = gsap.context(() => {
       if (isMobile) {
-        // Mobile: no pin — soft reveal only (transform + opacity).
-        cardElements.forEach((card) => {
+        // Mobile: reveal each card independently to keep touch scrolling fluid.
+        cardElements.forEach((card, index) => {
           gsap.fromTo(
             card,
-            { opacity: 0, y: 40 },
+            { opacity: 0, y: 64, scale: 0.96 },
             {
               opacity: 1,
               y: 0,
-              ease: "power2.out",
+              scale: 1,
+              duration: 0.8,
+              delay: Math.min(index * 0.04, 0.16),
+              ease: "power3.out",
               scrollTrigger: {
-                // start: when card enters the lower portion of the viewport
                 trigger: card,
-                start: "top 85%",
-                // scrub: false → time-based tween on enter (feels natural on touch)
-                toggleActions: "play none none reverse",
+                start: "top 88%",
+                toggleActions: "play none none none",
               },
             }
           );
@@ -90,57 +91,49 @@ export function StackingCards({
         return;
       }
 
-      // Desktop stacking: pin each card and scrub next card over previous.
+      // Desktop: each card gets its own scroll chapter before the next one
+      // rises over it, creating a deliberate one-at-a-time experience.
       cardElements.forEach((card, index) => {
         const isLast = index === cardElements.length - 1;
 
         ScrollTrigger.create({
-          // trigger: element whose scroll position drives this animation
           trigger: card,
-          // start: pin begins when the card's top hits the viewport top
-          start: "top top",
-          // end: how long the pin lasts — longer = slower stack feel while scrolling
-          // Last card gets a shorter pin so the section can release cleanly.
-          end: isLast ? "+=40%" : "+=100%",
-          // pin: keep this card fixed in the viewport while scrolling through `end`
+          start: "top 104px",
+          end: isLast ? "+=35%" : "+=85%",
           pin: true,
-          // pinSpacing: leave scroll space equal to pin duration so layout doesn't jump
           pinSpacing: true,
-          // scrub: tie animation progress to scrollbar position (true = 1:1 with scroll)
-          scrub: true,
-          // anticipatePin: reduces pin jump on some browsers when entering pin
+          scrub: 0.6,
           anticipatePin: 1,
-          // markers: true, // uncomment while tweaking start/end
+          invalidateOnRefresh: true,
           onUpdate: (self) => {
-            // Scale + fade the *current* card as the next one begins covering it.
-            // Skip the last card — nothing stacks on top of it.
             if (isLast) {
               return;
             }
 
             const progress = self.progress;
-            // Only transform + opacity (GPU-friendly; no layout reflow).
             gsap.set(card, {
-              scale: 1 - progress * 0.08,
-              opacity: 1 - progress * 0.45,
+              scale: 1 - progress * 0.055,
+              y: progress * -12,
+              opacity: 1 - progress * 0.38,
             });
           },
         });
 
-        // Incoming card slides up into the stack (except the first, already visible).
         if (index > 0) {
           gsap.fromTo(
             card,
-            { y: 80, opacity: 0.85 },
+            { y: 140, scale: 0.94, opacity: 0 },
             {
               y: 0,
+              scale: 1,
               opacity: 1,
-              ease: "none",
+              ease: "power1.out",
               scrollTrigger: {
                 trigger: card,
-                start: "top bottom",
-                end: "top top",
-                scrub: true,
+                start: "top 92%",
+                end: "top 58%",
+                scrub: 0.7,
+                invalidateOnRefresh: true,
               },
             }
           );
@@ -169,23 +162,23 @@ export function StackingCards({
       className={`relative bg-[#f7fbfc] ${className}`}
       aria-label={title}
     >
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 lg:px-8">
+      <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 sm:pb-16 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#087d8c]">
           {eyebrow}
         </p>
-        <h2 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-[#073646] sm:text-5xl">
+        <h2 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-[#073646] sm:text-5xl">
           {title}
         </h2>
       </div>
 
-      <div className="relative mx-auto max-w-5xl px-6 pb-24 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-6 pb-32 lg:px-8">
         {cards.map((card, index) => (
           <article
             key={`${card.title}-${index}`}
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
-            className="stacking-card relative mb-8 min-h-[70vh] overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-white shadow-2xl shadow-[#073646]/10 md:mb-0 md:min-h-[75vh]"
+            className="stacking-card relative mb-10 min-h-[680px] overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] md:mb-20 md:min-h-[calc(100vh-9rem)]"
             style={
               {
                 // Promote to its own layer for smoother pin/scale/opacity work.
@@ -207,7 +200,7 @@ export function StackingCards({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#073646]/50 to-transparent md:bg-gradient-to-r" />
               </div>
 
-              <div className="flex flex-col justify-center gap-6 p-8 md:p-12">
+              <div className="flex flex-col justify-center gap-8 p-8 sm:p-10 md:p-14 lg:p-16">
                 <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#073646] text-lg font-semibold text-white">
                   {typeof card.number === "number"
                     ? String(card.number).padStart(2, "0")
@@ -219,6 +212,12 @@ export function StackingCards({
                 <p className="max-w-xl text-base leading-8 text-slate-600 md:text-lg">
                   {card.description}
                 </p>
+                <div className="flex items-center gap-4 pt-2">
+                  <span className="h-px w-12 bg-[#d4af37]" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#087d8c]">
+                    Tailored visa support
+                  </span>
+                </div>
               </div>
             </div>
           </article>

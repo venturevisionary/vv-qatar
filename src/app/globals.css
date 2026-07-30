@@ -132,6 +132,41 @@ button {
   background-size: 32px 32px;
 }
 
+.rotating-earth-sphere {
+  background-image: url("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
+  background-position: 0% 50%;
+  background-repeat: repeat-x;
+  background-size: 200% 100%;
+  animation: earth-texture-spin 28s linear infinite;
+  box-shadow:
+    inset 28px 8px 38px rgba(255, 255, 255, 0.16),
+    inset -48px -18px 62px rgba(1, 14, 20, 0.82),
+    0 0 0 2px rgba(142, 220, 229, 0.16),
+    0 0 34px rgba(8, 125, 140, 0.52),
+    0 28px 70px rgba(1, 14, 20, 0.58);
+}
+
+.rotating-earth-sphere::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.22), transparent 23%),
+    radial-gradient(circle at 68% 70%, transparent 30%, rgba(1, 14, 20, 0.5) 82%);
+  content: "";
+  pointer-events: none;
+}
+
+.rotating-earth-sphere::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(142, 220, 229, 0.42);
+  border-radius: inherit;
+  box-shadow: inset 0 0 18px rgba(142, 220, 229, 0.24);
+  content: "";
+  pointer-events: none;
+}
+
 .float-slow {
   animation: float-slow 8s ease-in-out infinite;
 }
@@ -173,5 +208,21 @@ button {
   50% {
     transform: scale(1.03);
     opacity: 1;
+  }
+}
+
+@keyframes earth-texture-spin {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-earth-sphere {
+    animation: none;
   }
 }

@@ -112,9 +112,10 @@ export function CountryDirectory({ countries, mode }: CountryDirectoryProps) {
       ) : (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {pageItems.map((country) => (
-            <div
+            <Link
               key={country.slug}
-              className="group visa-card-3d teal-card rounded-[2rem] p-6"
+              href={`/embassies/${country.slug}`}
+              className="group visa-card-3d teal-card block rounded-[2rem] p-6"
             >
               <div className="relative z-10 flex items-start justify-between gap-4">
                 <div className="icon-orb relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/60 bg-white/80 backdrop-blur">
@@ -145,17 +146,14 @@ export function CountryDirectory({ countries, mode }: CountryDirectoryProps) {
               </div>
 
               <div className="relative z-10 mt-6 flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#087d8c]">
+                <span className="text-sm font-semibold text-[#087d8c] transition group-hover:text-[#073646]">
                   Open embassy details
                 </span>
-                <Link
-                  href={`/embassies/${country.slug}`}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition hover:bg-[#087d8c]"
-                >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:bg-[#087d8c]">
                   <MapPinned className="h-5 w-5" />
-                </Link>
+                </span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

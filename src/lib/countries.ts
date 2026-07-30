@@ -24,6 +24,12 @@ export type DirectoryCountry = {
   flagImage: string;
   image: string;
   imageLabel: string;
+  overview?: string;
+  visaRequirements?: string;
+  documentsRequired?: string[];
+  processingTime?: string;
+  faqs?: Array<{ question: string; answer: string }>;
+  processSteps?: Array<{ title: string; description: string }>;
 };
 
 export function toSlug(value: string) {

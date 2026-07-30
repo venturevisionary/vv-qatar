@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { EmbassyDetailView } from "@/components/shared/embassy-detail-view";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { allCountries } from "@/lib/countries";
+import { getCountries, getCountry, getEmbassy } from "@/lib/content";
 
 export default async function EmbassyDetailPage({
   params,
@@ -11,7 +11,10 @@ export default async function EmbassyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const country = allCountries.find((item) => item.slug === slug);
+  const [country, embassy] = await Promise.all([
+    getCountry(slug),
+    getEmbassy(slug),
+  ]);
 
   if (!country) {
     notFound();
@@ -20,12 +23,13 @@ export default async function EmbassyDetailPage({
   return (
     <>
       <SiteHeader />
-      <EmbassyDetailView country={country} />
+      <EmbassyDetailView country={country} embassy={embassy} />
       <SiteFooter />
     </>
   );
 }
 
-export function generateStaticParams() {
-  return allCountries.map((country) => ({ slug: country.slug }));
+export async function generateStaticParams() {
+  const countries = await getCountries();
+  return countries.map((country) => ({ slug: country.slug }));
 }

@@ -1,67 +1,302 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUp,
+  Clock3,
+  Globe2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 
+import { CalBookingEmbed } from "@/components/shared/cal-booking-embed";
 import { SocialLink } from "@/components/shared/social-link";
-import { officeLocations, siteConfig, socialLinks } from "@/data/site";
+import { getGlobalContent } from "@/lib/content";
+import { getCalComBookingUrl } from "@/lib/env";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const {
+    businessHours,
+    officeLocations,
+    siteConfig,
+    socialLinks,
+  } = await getGlobalContent();
+  const office = officeLocations[0];
+  const calBookingUrl = getCalComBookingUrl();
+
   return (
-    <footer className="border-t border-[#073646]/10 bg-[#073646] text-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 text-sm lg:grid-cols-4 lg:px-8">
-        <div className="space-y-3">
-          <p className="text-2xl font-semibold text-white">{siteConfig.name}</p>
-          <p className="max-w-md text-slate-200">{siteConfig.description}</p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            {socialLinks.map((link) => (
-              <SocialLink
-                key={link.label}
-                label={link.label}
-                href={link.href}
-                handle={link.handle}
-                variant="dark"
-              />
-            ))}
+    <footer
+      className="relative isolate overflow-hidden border-t border-[#d4af37]/20 text-white"
+      style={{ backgroundColor: "#050807", color: "#ffffff" }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "linear-gradient(145deg, #050807 0%, #07171b 48%, #041014 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_12%_15%,rgba(8,125,140,0.22),transparent_30%),radial-gradient(circle_at_88%_10%,rgba(212,175,55,0.12),transparent_26%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="mesh-overlay pointer-events-none absolute inset-0 z-0 opacity-[0.07]"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-8 pt-16 lg:px-8 lg:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-16">
+          <div>
+            <p className="text-lg font-semibold tracking-wide text-white">
+              {siteConfig.name}
+            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="h-px w-10 bg-[#d4af37]" />
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#f5dfa1]">
+                Visa guidance simplified
+              </p>
+            </div>
+            <h2 className="mt-6 max-w-md text-4xl font-semibold leading-tight sm:text-5xl">
+              Visa assistance tailored for you.
+            </h2>
+            <p className="mt-5 max-w-md leading-7 text-slate-300">
+              Qatar-based support for visa applications, appointments, documents, and
+              destination planning—from first consultation to final submission.
+            </p>
+
+            <Link
+              href="/eligibility"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#073646] transition hover:bg-[#d4af37]"
+            >
+              Book a Free Consultation
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              {socialLinks.map((link) => (
+                <SocialLink
+                  key={link.label}
+                  label={link.label}
+                  href={link.href}
+                  handle={link.handle}
+                  variant="dark"
+                />
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="space-y-3">
-          <p className="font-semibold text-white">Quick Access</p>
-          <div className="flex flex-col gap-2">
-            <Link href="/services" className="transition hover:text-[#d4af37]">
-              Services
-            </Link>
-            <Link href="/countries" className="transition hover:text-[#d4af37]">
-              Countries
-            </Link>
-            <Link href="/visa-types" className="transition hover:text-[#d4af37]">
-              Visa Types
-            </Link>
-            <Link href="/blog" className="transition hover:text-[#d4af37]">
-              Blog
-            </Link>
-          </div>
-        </div>
+          <div>
+            <p className="text-lg font-semibold text-white">Contact Us</p>
+            <div className="mt-6 space-y-5">
+              <a
+                href={`tel:${siteConfig.phoneNumber}`}
+                className="group flex items-start gap-4"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f5dfa1] transition group-hover:border-[#d4af37]/50 group-hover:bg-[#087d8c]/30">
+                  <Phone className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-slate-500">
+                    Call or WhatsApp
+                  </span>
+                  <span className="mt-1 block font-semibold text-white">
+                    {siteConfig.phoneNumber}
+                  </span>
+                </span>
+              </a>
 
-        <div className="space-y-3">
-          <p className="font-semibold text-white">Contact</p>
-          <p>{siteConfig.location}</p>
-          <p>{siteConfig.contactEmail}</p>
-          <p>{siteConfig.phoneNumber}</p>
-          <p>WhatsApp: +{siteConfig.whatsappNumber}</p>
-          <p className="text-slate-300">{siteConfig.officeHours}</p>
-        </div>
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="group flex items-start gap-4"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f5dfa1] transition group-hover:border-[#d4af37]/50 group-hover:bg-[#087d8c]/30">
+                  <Mail className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-slate-500">
+                    Email Us
+                  </span>
+                  <span className="mt-1 block font-semibold text-white">
+                    {siteConfig.contactEmail}
+                  </span>
+                </span>
+              </a>
 
-        <div className="space-y-3">
-          <p className="font-semibold text-white">Office Network</p>
-          <div className="space-y-3">
-            {officeLocations.map((office) => (
-              <div key={office.city} className="rounded-2xl border border-white/10 p-3">
-                <p className="font-semibold text-white">
-                  {office.city}, {office.country}
-                </p>
-                <p className="text-slate-200">{office.address}</p>
-                <p className="text-slate-300">{office.phone}</p>
+              <a
+                href={siteConfig.website}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-start gap-4"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f5dfa1] transition group-hover:border-[#d4af37]/50 group-hover:bg-[#087d8c]/30">
+                  <Globe2 className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-slate-500">
+                    Visit Website
+                  </span>
+                  <span className="mt-1 block font-semibold text-white">
+                    {siteConfig.websiteLabel}
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={siteConfig.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex items-start gap-4"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f5dfa1] transition group-hover:border-[#d4af37]/50 group-hover:bg-[#087d8c]/30">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-[0.2em] text-slate-500">
+                    Visit Our Office
+                  </span>
+                  <span className="mt-1 block max-w-sm leading-6 text-white">
+                    {office.address}
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div className="mt-8">
+              <p className="font-semibold text-white">Subscribe to our newsletter</p>
+              <div className="mt-3 flex rounded-2xl border border-white/10 bg-white/5 p-1.5">
+                <input
+                  type="email"
+                  aria-label="Email address for newsletter"
+                  placeholder="Enter your email"
+                  className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+                />
+                <button
+                  type="button"
+                  aria-label="Subscribe to newsletter"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d4af37] text-[#073646] hover:bg-white"
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </button>
               </div>
-            ))}
+            </div>
+          </div>
+
+          <div>
+            {calBookingUrl ? (
+              <CalBookingEmbed bookingUrl={calBookingUrl} />
+            ) : (
+              <div
+                className="overflow-hidden rounded-[2rem] border border-white/15 p-6 shadow-[0_22px_60px_rgba(0,0,0,0.38)] backdrop-blur"
+                style={{ backgroundColor: "rgba(18, 27, 29, 0.96)" }}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f5dfa1]">
+                      Doha Office
+                    </p>
+                    <h3 className="mt-2 text-2xl font-semibold text-white">Business Hours</h3>
+                  </div>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#087d8c]/30 text-[#f5dfa1]">
+                    <Clock3 className="h-6 w-6" />
+                  </span>
+                </div>
+
+                <div className="mt-6 space-y-1.5">
+                  {businessHours.map((item) => (
+                    <div
+                      key={item.day}
+                      className={`flex items-center justify-between gap-4 rounded-xl px-3 py-2.5 text-sm ${
+                        item.day === "Friday"
+                          ? "bg-[#d4af37] font-semibold text-[#073646]"
+                          : "border border-white/[0.06] bg-black/25 text-slate-200"
+                      }`}
+                    >
+                      <span>{item.day}</span>
+                      <span>{item.hours}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-semibold text-[#073646] hover:bg-[#d4af37]"
+                >
+                  <MessageCircle className="h-5 w-5 text-[#087d8c]" />
+                  Get Free Consultation
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-14 border-y border-white/10 py-8">
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]">
+                Our Qatar Office
+              </p>
+              <div className="mt-4 flex items-start gap-4">
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#d4af37]" />
+                <div>
+                  <p className="text-lg font-semibold text-white">
+                    {office.area}, {office.city}, {office.country}
+                  </p>
+                  <p className="mt-2 max-w-3xl leading-7 text-slate-400">
+                    {office.address}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <Link
+                href="/services"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Services
+              </Link>
+              <Link
+                href="/countries"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Countries
+              </Link>
+              <Link
+                href="/visa-types"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Visa Types
+              </Link>
+              <Link
+                href="/contact"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Contact
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 {siteConfig.name}. All rights reserved.</p>
+          <div className="flex items-center gap-5">
+            <Link href="/contact" className="hover:text-[#f5dfa1]">
+              Privacy Policy
+            </Link>
+            <Link href="/contact" className="hover:text-[#f5dfa1]">
+              Terms & Conditions
+            </Link>
+            <a
+              href="#"
+              aria-label="Back to top"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-[#073646]"
+            >
+              <ArrowUp className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </div>

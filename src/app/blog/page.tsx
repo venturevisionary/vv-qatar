@@ -4,34 +4,56 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
+import { pageHeroes } from "@/data/page-heroes";
 import { destinations } from "@/data/site";
+import { getBlogPosts, getPageContent } from "@/lib/content";
 
 const articles = [
   {
     title: "How to prepare a stronger student visa file from Qatar",
     category: "Student Visa",
+    slug: "stronger-student-visa-file-from-qatar",
+    image: destinations[0].image,
   },
   {
     title: "Visitor visa mistakes that delay approvals",
     category: "Visit Visa",
+    slug: "visitor-visa-mistakes-that-delay-approvals",
+    image: destinations[1].image,
   },
   {
     title: "What skilled migration applicants should prepare early",
     category: "Migration",
+    slug: "skilled-migration-documents-to-prepare-early",
+    image: destinations[2].image,
   },
 ];
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const [blogPosts, page] = await Promise.all([
+    getBlogPosts(articles),
+    getPageContent("blog", {
+      eyebrow: "Blog",
+      title: "Practical visa guidance and immigration insights.",
+      description:
+        "Read application tips, destination updates, and document guidance from our consultants.",
+      heroImage: pageHeroes.blog.image,
+      heroAlt: pageHeroes.blog.alt,
+    }),
+  ]);
+
   return (
     <>
       <SiteHeader />
       <PageShell
-        eyebrow="Blog"
-        title="This blog structure is ready for SEO-focused immigration content publishing."
-        description="The final version will support categories, featured stories, article metadata, and related-post recommendations for organic growth."
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
+        heroImage={page.heroImage}
+        heroImageAlt={page.heroAlt}
       >
         <div className="grid gap-6 lg:grid-cols-3">
-          {articles.map((article, index) => (
+          {blogPosts.map((article, index) => (
             <Reveal
               key={article.title}
               delay={index * 0.08}
@@ -39,7 +61,7 @@ export default function BlogPage() {
             >
               <div className="relative h-56">
                 <Image
-                  src={destinations[index].image}
+                  src={article.image}
                   alt={article.title}
                   fill
                   className="object-cover"

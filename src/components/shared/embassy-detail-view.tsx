@@ -13,10 +13,12 @@ import {
 } from "lucide-react";
 
 import type { DirectoryCountry } from "@/lib/countries";
+import type { EmbassyContent } from "@/lib/content";
 import { Reveal } from "@/components/shared/reveal";
 
 type EmbassyDetailViewProps = {
   country: DirectoryCountry;
+  embassy?: EmbassyContent | null;
 };
 
 const tabItems = [
@@ -32,36 +34,50 @@ function toPrettyOfficialName(countryName: string) {
   return `Embassy of ${countryName} in the State of Qatar`;
 }
 
-function getEmbassyMockData(country: DirectoryCountry) {
+function getEmbassyData(
+  country: DirectoryCountry,
+  embassy?: EmbassyContent | null
+) {
   return {
     heroTitle: `${country.name} Embassy in Qatar`,
-    officialName: toPrettyOfficialName(country.name),
+    officialName: embassy?.name ?? toPrettyOfficialName(country.name),
     city: "Doha",
     missionType: "Embassy Presence",
-    address: `Diplomatic Area, West Bay, Doha, Qatar`,
-    phone: `+974 44${country.code.charCodeAt(0) || 10} ${country.code.charCodeAt(1) || 20}80`,
-    email: `${country.slug.replace(/-/g, "")}.embassy.qatar@example.com`,
-    website: `https://www.${country.slug}.embassy.example`,
+    address: embassy?.address ?? "Official address pending verification",
+    phone: embassy?.phone ?? "Contact the mission for current phone details",
+    email: embassy?.email ?? "Contact the mission for current email details",
+    website: embassy?.website ?? "Official website not listed",
+    websiteHref: embassy?.website,
     presence:
       `${country.name} and Qatar maintain diplomatic and consular engagement through embassy-level coordination, helping travelers, residents, and official visitors with mission-related assistance.`,
-    services: [
-      "Visa support and visitor document guidance",
-      "Passport issuance or renewal guidance for nationals",
-      "Document attestation and legalization assistance",
-      "Civil and consular support for residents abroad",
-      "Emergency assistance information for nationals in Qatar",
-    ],
-    consularInfo: [
-      "Applicants should verify appointment or walk-in policy before visiting.",
-      "Original ID and passport copies are typically required for most requests.",
-      "Processing time varies depending on document type and embassy policy.",
-      "Holiday schedules may differ from normal working days in Qatar.",
-    ],
-    workingHours: [
-      "Sunday - Thursday: 09:00 AM - 05:00 PM",
-      "Friday - Saturday: Closed",
-    ],
+    services:
+      embassy?.services && embassy.services.length > 0
+        ? embassy.services
+        : [
+            "Visa support and visitor document guidance",
+            "Passport issuance or renewal guidance for nationals",
+            "Document attestation and legalization assistance",
+            "Civil and consular support for residents abroad",
+            "Emergency assistance information for nationals in Qatar",
+          ],
+    consularInfo:
+      embassy?.consularInfo && embassy.consularInfo.length > 0
+        ? embassy.consularInfo
+        : [
+            "Applicants should verify appointment or walk-in policy before visiting.",
+            "Original ID and passport copies are typically required for most requests.",
+            "Processing time varies depending on document type and embassy policy.",
+            "Holiday schedules may differ from normal working days in Qatar.",
+          ],
+    workingHours:
+      embassy?.hours && embassy.hours.length > 0
+        ? embassy.hours
+        : [
+            embassy?.workingHours ??
+              "Confirm appointment policy and opening hours before visiting.",
+          ],
     mapLabel: `${country.name} Embassy Location in Doha`,
+    mapUrl: embassy?.mapUrl,
   };
 }
 
@@ -96,8 +112,11 @@ function DetailRow({
   );
 }
 
-export function EmbassyDetailView({ country }: EmbassyDetailViewProps) {
-  const details = getEmbassyMockData(country);
+export function EmbassyDetailView({
+  country,
+  embassy,
+}: EmbassyDetailViewProps) {
+  const details = getEmbassyData(country, embassy);
 
   return (
     <div className="brand-surface text-[#073646]">
@@ -221,7 +240,11 @@ export function EmbassyDetailView({ country }: EmbassyDetailViewProps) {
             <DetailRow label="Address" value={details.address} />
             <DetailRow label="Contact Number" value={details.phone} />
             <DetailRow label="Email" value={details.email} href={`mailto:${details.email}`} />
-            <DetailRow label="Official Website" value={details.website} href={details.website} />
+            <DetailRow
+              label="Official Website"
+              value={details.website}
+              href={details.websiteHref}
+            />
           </div>
         </Reveal>
 

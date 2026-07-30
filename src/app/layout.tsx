@@ -16,6 +16,9 @@ const bodyFont = Alice({
   subsets: ["latin"],
 });
 
+// Refresh database-backed public content without requiring a full redeploy.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: {
     default: siteConfig.name,
@@ -34,7 +37,7 @@ export default function RootLayout({
       lang="en"
       className={`${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-950 text-white flex flex-col">
+      <body className="flex min-h-full flex-col bg-slate-950 pb-24 text-white md:pb-0">
         {children}
       </body>
     </html>

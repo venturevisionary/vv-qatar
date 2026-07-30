@@ -20,30 +20,37 @@ enum LeadStatus {
 }
 
 model Service {
-  id          String     @id @default(cuid())
-  title       String
-  slug        String     @unique
-  icon        String?
-  shortDesc   String
-  content     String
-  order       Int        @default(0)
-  isActive    Boolean    @default(true)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  visaTypes   VisaType[]
+  id        String     @id @default(cuid())
+  title     String
+  slug      String     @unique
+  icon      String?
+  shortDesc String
+  content   String
+  image     String?
+  order     Int        @default(0)
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  visaTypes VisaType[]
 }
 
 model VisaType {
-  id             String      @id @default(cuid())
+  id             String    @id @default(cuid())
   name           String
-  slug           String      @unique
+  slug           String    @unique
   icon           String?
+  summary        String?
+  image          String?
   description    String
   requirements   Json?
+  highlights     Json?
+  documents      Json?
+  process        Json?
   processingTime String?
-  order          Int         @default(0)
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
+  order          Int       @default(0)
+  isActive       Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
   services       Service[]
   countries      Country[]
 }
@@ -53,11 +60,18 @@ model Country {
   name              String
   slug              String                  @unique
   isoCode           String?                 @unique
+  capital           String?
+  region            String?
+  subregion         String?
   flagImage         String?
   heroImage         String?
+  imageLabel        String?
   overview          String
   visaRequirements  String
   documentsRequired Json?
+  processingTime    String?
+  faqs              Json?
+  processSteps      Json?
   isPopular         Boolean                 @default(false)
   order             Int                     @default(0)
   createdAt         DateTime                @default(now())
@@ -71,13 +85,17 @@ model Country {
 
 model Embassy {
   id           String   @id @default(cuid())
-  countryId     String   @unique
+  countryId    String   @unique
   name         String
   address      String
   phone        String?
   email        String?
+  website      String?
   mapUrl       String?
   workingHours String?
+  hours        Json?
+  services     Json?
+  consularInfo Json?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   country      Country  @relation(fields: [countryId], references: [id], onDelete: Cascade)
@@ -110,9 +128,9 @@ model BlogCategory {
 }
 
 model BlogPost {
-  id          String       @id @default(cuid())
+  id          String        @id @default(cuid())
   title       String
-  slug        String       @unique
+  slug        String        @unique
   categoryId  String?
   authorId    String?
   content     String
@@ -120,33 +138,34 @@ model BlogPost {
   tags        String[]
   metaTitle   String?
   metaDesc    String?
-  isFeatured  Boolean      @default(false)
-  isPublished Boolean      @default(false)
+  isFeatured  Boolean       @default(false)
+  isPublished Boolean       @default(false)
   publishedAt DateTime?
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
   category    BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   author      AdminUser?    @relation("BlogPostsByAuthor", fields: [authorId], references: [id], onDelete: SetNull)
 }
 
 model SuccessStory {
-  id         String   @id @default(cuid())
-  clientName String
-  countryId  String
-  visaType   String
-  title      String
-  story      String
-  image      String?
-  isPublished Boolean @default(false)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  country    Country  @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  id          String   @id @default(cuid())
+  clientName  String
+  countryId   String
+  visaType    String
+  title       String
+  story       String
+  image       String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  country     Country  @relation(fields: [countryId], references: [id], onDelete: Cascade)
 }
 
 model Testimonial {
   id          String   @id @default(cuid())
   clientName  String
   clientImage String?
+  role        String?
   rating      Int
   message     String
   source      String   @default("manual")
@@ -169,9 +188,12 @@ model OfficeLocation {
   id        String   @id @default(cuid())
   city      String
   country   String
+  area      String?
   address   String
   mapUrl    String?
   phone     String?
+  email     String?
+  hours     Json?
   order     Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -223,19 +245,19 @@ model EligibilitySubmission {
 }
 
 model AdminUser {
-  id            String       @id @default(cuid())
-  name          String
-  email         String       @unique
-  passwordHash  String
-  role          AdminRole    @default(EDITOR)
-  image         String?
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  blogPosts     BlogPost[]   @relation("BlogPostsByAuthor")
-  newsPosts     NewsPost[]   @relation("NewsPostsByAuthor")
-  mediaAssets   MediaAsset[]
-  accounts      Account[]
-  sessions      Session[]
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         AdminRole    @default(EDITOR)
+  image        String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  blogPosts    BlogPost[]   @relation("BlogPostsByAuthor")
+  newsPosts    NewsPost[]   @relation("NewsPostsByAuthor")
+  mediaAssets  MediaAsset[]
+  accounts     Account[]
+  sessions     Session[]
 }
 
 model SiteSetting {
@@ -246,37 +268,51 @@ model SiteSetting {
   updatedAt DateTime @updatedAt
 }
 
+model PageContent {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  eyebrow     String
+  title       String
+  description String
+  heroImage   String?
+  heroAlt     String?
+  content     Json?
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 model MediaAsset {
-  id           String    @id @default(cuid())
+  id           String     @id @default(cuid())
   url          String
   altText      String?
   uploadedById String?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
   uploadedBy   AdminUser? @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
 }
 
 model Account {
-  id                 String  @id @default(cuid())
-  userId             String
-  type               String
-  provider           String
-  providerAccountId  String
-  refresh_token      String? @db.Text
-  access_token       String? @db.Text
-  expires_at         Int?
-  token_type         String?
-  scope              String?
-  id_token           String? @db.Text
-  session_state      String?
-  user               AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String    @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?   @db.Text
+  access_token      String?   @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?   @db.Text
+  session_state     String?
+  user              AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
 }
 
 model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
+  id           String    @id @default(cuid())
+  sessionToken String    @unique
   userId       String
   expires      DateTime
   user         AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
