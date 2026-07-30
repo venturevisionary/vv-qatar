@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { destinations, serviceHighlights } from "@/data/site";
+import { pageHeroes } from "@/data/page-heroes";
 
 export default function ServicesPage() {
   return (
@@ -14,6 +15,8 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Service architecture designed for both standard and premium consultancy offers."
         description="Each service can grow into its own landing page with process, eligibility, FAQs, country matches, and direct WhatsApp conversion paths."
+        heroImage={pageHeroes.services.image}
+        heroImageAlt={pageHeroes.services.alt}
       >
         <div className="grid gap-6 lg:grid-cols-2">
           {serviceHighlights.map((service, index) => (

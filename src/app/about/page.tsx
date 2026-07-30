@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { aboutMetrics, heroImages, reasons } from "@/data/site";
+import { pageHeroes } from "@/data/page-heroes";
 
 export default function AboutPage() {
   return (
@@ -14,6 +15,8 @@ export default function AboutPage() {
         eyebrow="About Us"
         title="A professional consultancy brand built on trust, clarity, and premium support."
         description="Venture Visionary is positioned to communicate expertise across study, work, visitor, migration, and family pathways while keeping the client journey simple and reassuring."
+        heroImage={pageHeroes.about.image}
+        heroImageAlt={pageHeroes.about.alt}
       >
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <Reveal className="relative min-h-[420px] overflow-hidden rounded-[2rem]">

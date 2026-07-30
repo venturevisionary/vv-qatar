@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
+import { pageHeroes } from "@/data/page-heroes";
 import { destinations } from "@/data/site";
 
 const articles = [
@@ -29,6 +30,8 @@ export default function BlogPage() {
         eyebrow="Blog"
         title="This blog structure is ready for SEO-focused immigration content publishing."
         description="The final version will support categories, featured stories, article metadata, and related-post recommendations for organic growth."
+        heroImage={pageHeroes.blog.image}
+        heroImageAlt={pageHeroes.blog.alt}
       >
         <div className="grid gap-6 lg:grid-cols-3">
           {articles.map((article, index) => (

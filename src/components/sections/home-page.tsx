@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 
 import {
-  heroImages,
   premiumFeatures,
   processTimeline,
   faqs,
@@ -20,10 +19,12 @@ import {
   siteConfig,
   testimonials,
   trustStats,
-  visaCategories,
 } from "@/data/site";
+import { visaCategories } from "@/data/visa-types";
 import { CountryImageCard } from "@/components/shared/country-image-card";
+import { HomeHeroBackground } from "@/components/shared/home-hero-background";
 import { Reveal } from "@/components/shared/reveal";
+import { RotatingEarth } from "@/components/shared/rotating-earth";
 import {
   StackingCards,
   stackingServiceCardsExample,
@@ -86,8 +87,8 @@ export function HomePage() {
   return (
     <div className="brand-surface text-[#073646]">
       <section className="hero-grid relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/25" />
-        <div className="mesh-overlay absolute inset-0 opacity-20" />
+        <HomeHeroBackground />
+        <div className="mesh-overlay absolute inset-0 opacity-15" />
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <Reveal className="relative z-10 max-w-3xl space-y-8">
             <div className="inline-flex items-center rounded-full border border-[#d4af37]/40 bg-white/10 px-4 py-2 text-sm text-[#f4e1a1]">
@@ -138,13 +139,7 @@ export function HomePage() {
             <div className="gold-glow teal-card overflow-hidden rounded-[2rem]">
               <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
                 <div className="relative min-h-72">
-                  <Image
-                    src={heroImages[0]}
-                    alt="Traveler walking through airport terminal"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
+                  <RotatingEarth />
                 </div>
                 <div className="space-y-5 bg-white p-6">
                   <div>
@@ -196,7 +191,7 @@ export function HomePage() {
             <Reveal
               key={category.title}
               delay={index * 0.06}
-              className={`group visa-card-3d teal-card rounded-[2rem] border border-[#073646]/8 bg-gradient-to-br ${category.accent} p-6`}
+              className="group visa-card-3d teal-card rounded-[2rem] border border-[#073646]/8 bg-gradient-to-br from-white via-[#edf6f7] to-[#f8f2df] p-6"
             >
               {(() => {
                 const Icon =

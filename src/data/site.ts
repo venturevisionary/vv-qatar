@@ -4,10 +4,13 @@ export const siteConfig = {
   description:
     "A premium visa and immigration consultancy platform for study, work, visit, business, family, and permanent residency pathways.",
   whatsappNumber: "97433101998",
-  contactEmail: "info@venturevisionary.com",
-  phoneNumber: "+974 5000 0000",
-  officeHours: "Sat - Thu, 9:00 AM - 8:00 PM",
-  location: "Doha, Qatar",
+  contactEmail: "info@vvqatar.com",
+  phoneNumber: "+974 3310 1998",
+  website: "https://www.vvqatar.com",
+  websiteLabel: "www.vvqatar.com",
+  mapsUrl: "https://maps.app.goo.gl/GBfPVp2aBY3VQ2gY8",
+  officeHours: "Sat - Thu, 8:00 AM - 8:00 PM | Fri, 5:00 PM - 11:00 PM",
+  location: "Rawdat Al Khail, Doha, Qatar",
   colors: {
     primary: "#073646",
     secondary: "#087d8c",
@@ -15,6 +18,16 @@ export const siteConfig = {
     accent: "#d4af37",
   },
 };
+
+export const businessHours = [
+  { day: "Saturday", hours: "8:00 AM – 8:00 PM" },
+  { day: "Sunday", hours: "8:00 AM – 8:00 PM" },
+  { day: "Monday", hours: "8:00 AM – 8:00 PM" },
+  { day: "Tuesday", hours: "8:00 AM – 8:00 PM" },
+  { day: "Wednesday", hours: "8:00 AM – 8:00 PM" },
+  { day: "Thursday", hours: "8:00 AM – 8:00 PM" },
+  { day: "Friday", hours: "5:00 PM – 11:00 PM" },
+];
 
 export const socialLinks = [
   {
@@ -49,51 +62,6 @@ export const trustStats = [
   { label: "Destination Countries", value: "35+" },
   { label: "Returning Client Referrals", value: "68%" },
   { label: "Average Response Time", value: "< 15 min" },
-];
-
-export const visaCategories = [
-  {
-    title: "Student Visa",
-    summary: "University admissions, offer support, and education consultancy.",
-    icon: "GraduationCap",
-    accent: "from-sky-500/20 via-cyan-500/10 to-transparent",
-  },
-  {
-    title: "Work Visa",
-    summary: "Skilled migration, employment documentation, and employer-aligned support.",
-    icon: "BriefcaseBusiness",
-    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
-  },
-  {
-    title: "Tourist Visa",
-    summary: "Travel-focused application support with document and itinerary guidance.",
-    icon: "Plane",
-    accent: "from-amber-500/20 via-yellow-400/10 to-transparent",
-  },
-  {
-    title: "Visit Visa",
-    summary: "Family and short-stay visitor processes with document preparation.",
-    icon: "Users",
-    accent: "from-rose-500/20 via-pink-500/10 to-transparent",
-  },
-  {
-    title: "Business Visa",
-    summary: "Purpose-driven business travel and conference visa support.",
-    icon: "BadgeCheck",
-    accent: "from-violet-500/20 via-purple-500/10 to-transparent",
-  },
-  {
-    title: "Family Visa",
-    summary: "Dependent and reunion pathways with structured filing guidance.",
-    icon: "HeartHandshake",
-    accent: "from-orange-500/20 via-amber-500/10 to-transparent",
-  },
-  {
-    title: "Permanent Residency",
-    summary: "Long-term migration planning, eligibility checks, and case strategy.",
-    icon: "ShieldCheck",
-    accent: "from-cyan-500/20 via-blue-500/10 to-transparent",
-  },
 ];
 
 export const destinations = [
@@ -307,13 +275,10 @@ export const officeLocations = [
   {
     city: "Doha",
     country: "Qatar",
-    address: "West Bay business district, Doha",
-    phone: "+974 5000 0000",
-  },
-  {
-    city: "Dubai",
-    country: "UAE",
-    address: "Business Bay, Dubai",
-    phone: "+971 50 000 0000",
+    area: "Rawdat Al Khail",
+    address:
+      "Rawdat Al Khail Zone: 24, Street: 220, Building: 185, Floor No: 07, Office No: 706",
+    phone: "+974 3310 1998",
+    mapsUrl: "https://maps.app.goo.gl/GBfPVp2aBY3VQ2gY8",
   },
 ];

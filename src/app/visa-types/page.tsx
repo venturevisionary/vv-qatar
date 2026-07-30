@@ -1,8 +1,32 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  BriefcaseBusiness,
+  GraduationCap,
+  HeartHandshake,
+  Plane,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
-import { visaCategories } from "@/data/site";
+import { pageHeroes } from "@/data/page-heroes";
+import { visaCategories } from "@/data/visa-types";
+
+const categoryIcons = {
+  GraduationCap,
+  BriefcaseBusiness,
+  Plane,
+  Users,
+  BadgeCheck,
+  HeartHandshake,
+  ShieldCheck,
+} as const;
 
 export default function VisaTypesPage() {
   return (
@@ -10,20 +34,69 @@ export default function VisaTypesPage() {
       <SiteHeader />
       <PageShell
         eyebrow="Visa Types"
-        title="Each visa category is structured to become a dedicated authority page."
-        description="From student and work visas to permanent residency pathways, these category routes are ready for detailed requirements and country-specific internal linking."
+        title="Explore the right visa pathway for your next chapter."
+        description="Choose a visa category to view its benefits, document checklist, application process, and expert support options from Qatar."
+        heroImage={pageHeroes.visaTypes.image}
+        heroImageAlt={pageHeroes.visaTypes.alt}
       >
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {visaCategories.map((category, index) => (
-            <Reveal
-              key={category.title}
-              delay={index * 0.07}
-              className="teal-card rounded-[2rem] p-6"
-            >
-              <p className="text-3xl font-semibold text-[#073646]">{category.title}</p>
-              <p className="mt-4 leading-8 text-slate-600">{category.summary}</p>
-            </Reveal>
-          ))}
+        <div className="mb-10 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#087d8c]">
+            Visa Solutions
+          </p>
+          <h2 className="mt-3 text-4xl font-semibold text-[#073646]">
+            Select a category to see full details
+          </h2>
+        </div>
+
+        <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+          {visaCategories.map((category, index) => {
+            const Icon = categoryIcons[category.icon as keyof typeof categoryIcons];
+
+            return (
+              <Reveal key={category.slug} delay={index * 0.06} className="h-full">
+                <Link
+                  href={`/visa-types/${category.slug}`}
+                  className="group block h-full overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-white shadow-[0_18px_50px_rgba(7,54,70,0.09)] transition duration-300 hover:-translate-y-2 hover:border-[#d4af37]/45 hover:shadow-[0_28px_70px_rgba(7,54,70,0.17)]"
+                >
+                  <div className="relative h-60 overflow-hidden">
+                    <Image
+                      src={category.image}
+                      alt={category.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover transition duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#073646]/80 via-[#073646]/10 to-transparent" />
+                    <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white backdrop-blur-md">
+                        <Icon className="h-7 w-7" strokeWidth={1.8} />
+                      </span>
+                      <span className="text-sm font-semibold tracking-[0.2em] text-white/80">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-br from-white via-[#edf6f7] to-[#f8f2df] p-7">
+                    <h3 className="text-3xl font-semibold text-[#073646]">
+                      {category.title}
+                    </h3>
+                    <p className="mt-4 min-h-16 leading-7 text-slate-600">
+                      {category.summary}
+                    </p>
+                    <div className="mt-7 flex items-center justify-between border-t border-[#073646]/10 pt-5">
+                      <span className="text-sm font-semibold text-[#087d8c]">
+                        View visa details
+                      </span>
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:rotate-45 group-hover:bg-[#d4af37] group-hover:text-[#073646]">
+                        <ArrowUpRight className="h-5 w-5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            );
+          })}
         </div>
       </PageShell>
       <SiteFooter />

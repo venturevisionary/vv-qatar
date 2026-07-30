@@ -34,7 +34,7 @@ export default function RootLayout({
       lang="en"
       className={`${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-950 text-white flex flex-col">
+      <body className="flex min-h-full flex-col bg-slate-950 pb-24 text-white md:pb-0">
         {children}
       </body>
     </html>
