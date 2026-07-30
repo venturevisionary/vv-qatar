@@ -6,6 +6,7 @@ import { hash } from "bcryptjs";
 import { Pool } from "pg";
 
 import { pageHeroes } from "../src/data/page-heroes";
+import { successStories } from "../src/data/success-stories";
 import {
   aboutMetrics,
   businessHours,
@@ -362,6 +363,41 @@ async function main() {
         },
       })
     )
+  );
+
+  const countriesBySlug = new Map(countries.map((country) => [country.slug, country]));
+
+  await Promise.all(
+    successStories.map((story) => {
+      const country = countriesBySlug.get(story.countrySlug);
+
+      if (!country) {
+        return Promise.resolve();
+      }
+
+      return prisma.successStory.upsert({
+        where: { id: `seed-story-${toSlug(story.name)}` },
+        update: {
+          clientName: story.name,
+          countryId: country.id,
+          visaType: story.visaType,
+          title: story.title,
+          story: story.story,
+          image: story.image,
+          isPublished: true,
+        },
+        create: {
+          id: `seed-story-${toSlug(story.name)}`,
+          clientName: story.name,
+          countryId: country.id,
+          visaType: story.visaType,
+          title: story.title,
+          story: story.story,
+          image: story.image,
+          isPublished: true,
+        },
+      });
+    })
   );
 
   await Promise.all(

@@ -175,6 +175,43 @@ button {
   animation: pulse-soft 5s ease-in-out infinite;
 }
 
+.success-story-track {
+  animation: success-story-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.success-story-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+.success-story-marquee:hover .success-story-track {
+  animation-play-state: paused;
+}
+
+.success-story-fade {
+  background: linear-gradient(90deg, #041f29, transparent);
+}
+
+.success-story-fade-right {
+  background: linear-gradient(270deg, #041f29, transparent);
+}
+
+.success-story-card {
+  transition:
+    transform 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.success-story-card:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(212, 175, 55, 0.12);
+  transform: translateY(-6px);
+}
+
 @keyframes float-in {
   from {
     opacity: 0;
@@ -221,8 +258,19 @@ button {
   }
 }
 
+@keyframes success-story-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rotating-earth-sphere {
+  .rotating-earth-sphere,
+  .success-story-track {
     animation: none;
   }
 }
