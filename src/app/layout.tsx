@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
-import { Alice, Berkshire_Swash } from "next/font/google";
+import { Alice, Berkshire_Swash, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
+import { FloatingWhatsAppButton } from "@/components/shared/floating-whatsapp-button";
 import { siteConfig } from "@/data/site";
 
-const headingFont = Berkshire_Swash({
-  variable: "--font-heading",
+/** Brand moments only — logo, hero brand name, short accent marks */
+const displayFont = Berkshire_Swash({
+  variable: "--font-display",
   weight: "400",
   subsets: ["latin"],
 });
 
+/** Section & page titles — readable premium serif */
+const headingFont = Cormorant_Garamond({
+  variable: "--font-heading",
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+});
+
+/** Body copy & UI text */
 const bodyFont = Alice({
   variable: "--font-body",
   weight: "400",
@@ -35,10 +45,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-slate-950 pb-24 text-white md:pb-0">
+      <body className="flex min-h-full flex-col bg-[var(--background)] pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">
         {children}
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );

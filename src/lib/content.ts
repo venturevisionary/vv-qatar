@@ -11,6 +11,10 @@ import {
   menuCountries,
 } from "@/lib/countries";
 import {
+  blogArticles as staticBlogArticles,
+  type BlogArticle,
+} from "@/data/blog";
+import {
   businessHours,
   officeLocations,
   serviceHighlights,
@@ -172,14 +176,24 @@ export async function getGlobalContent() {
         socialLinks: (values.get("socialLinks") ?? socialLinks) as typeof socialLinks,
         officeLocations:
           offices.length > 0
-            ? offices.map((office) => ({
-                city: office.city,
-                country: office.country,
-                area: office.area ?? "",
-                address: office.address,
-                phone: office.phone ?? "",
-                mapsUrl: office.mapUrl ?? "",
-              }))
+            ? offices.map((office) => {
+                const fallbackOffice =
+                  officeLocations.find(
+                    (item) =>
+                      item.city.toLowerCase() === office.city.toLowerCase()
+                  ) ?? officeLocations[0];
+
+                return {
+                  city: office.city,
+                  country: office.country,
+                  area: office.area ?? "",
+                  address: office.address,
+                  phone: office.phone ?? "",
+                  mapsUrl: office.mapUrl ?? fallbackOffice?.mapsUrl ?? "",
+                  mapsEmbedUrl:
+                    fallbackOffice?.mapsEmbedUrl ?? siteConfig.mapsEmbedUrl,
+                };
+              })
             : officeLocations,
       };
     },
@@ -426,16 +440,53 @@ export async function getSuccessStories(): Promise<SuccessStoryContent[]> {
   );
 }
 
-export type BlogCardContent = {
-  title: string;
-  slug: string;
-  category: string;
-  image: string;
-};
+export type BlogCardContent = BlogArticle;
+
+function estimateReadTime(content: string) {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  return `${Math.max(3, Math.ceil(words / 180))} min`;
+}
+
+function mapBlogPost(
+  post: {
+    title: string;
+    slug: string;
+    content: string;
+    coverImage: string | null;
+    tags: string[];
+    publishedAt: Date | null;
+    category: { name: string } | null;
+  },
+  fallback: BlogArticle[]
+): BlogArticle {
+  const matched = fallback.find((article) => article.slug === post.slug);
+  const regionTag = post.tags.find(
+    (tag) =>
+      !["visa", "qatar", "guidance", "news", "blog"].includes(tag.toLowerCase())
+  );
+
+  return {
+    title: post.title,
+    slug: post.slug,
+    category: post.category?.name ?? matched?.category ?? "Visa Guide",
+    excerpt:
+      matched?.excerpt ??
+      (post.content.length > 140
+        ? `${post.content.slice(0, 140).trim()}…`
+        : post.content),
+    image: post.coverImage ?? matched?.image ?? fallback[0]?.image ?? "",
+    region: regionTag ?? matched?.region ?? "Global",
+    readTime: matched?.readTime ?? estimateReadTime(post.content),
+    publishedAt:
+      (post.publishedAt ?? new Date()).toISOString().slice(0, 10) ||
+      matched?.publishedAt ||
+      new Date().toISOString().slice(0, 10),
+  };
+}
 
 export async function getBlogPosts(
-  fallback: BlogCardContent[]
-): Promise<BlogCardContent[]> {
+  fallback: BlogArticle[] = staticBlogArticles
+): Promise<BlogArticle[]> {
   return databaseOrFallback(
     async () => {
       const posts = await prisma.blogPost.findMany({
@@ -444,12 +495,7 @@ export async function getBlogPosts(
         orderBy: { publishedAt: "desc" },
       });
       return posts.length > 0
-        ? posts.map((post) => ({
-            title: post.title,
-            slug: post.slug,
-            category: post.category?.name ?? "Visa Guide",
-            image: post.coverImage ?? fallback[0]?.image ?? "",
-          }))
+        ? posts.map((post) => mapBlogPost(post, fallback))
         : fallback;
     },
     fallback

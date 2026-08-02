@@ -6,6 +6,7 @@ import { hash } from "bcryptjs";
 import { Pool } from "pg";
 
 import { pageHeroes } from "../src/data/page-heroes";
+import { blogArticles } from "../src/data/blog";
 import { successStories } from "../src/data/success-stories";
 import {
   aboutMetrics,
@@ -115,10 +116,10 @@ const pageContent = [
   },
   {
     slug: "blog",
-    eyebrow: "Blog",
-    title: "Practical visa guidance and immigration insights.",
+    eyebrow: "News & Insights",
+    title: "International visa briefings for modern travelers.",
     description:
-      "Read application tips, destination updates, and document guidance from our consultants.",
+      "Destination strategy, application guidance, and immigration notes from Venture Visionary in Qatar.",
     ...pageHeroes.blog,
   },
   {
@@ -431,58 +432,55 @@ async function main() {
     )
   );
 
-  const blogCategory = await prisma.blogCategory.upsert({
-    where: { slug: "visa-guides" },
-    update: { name: "Visa Guides" },
-    create: { name: "Visa Guides", slug: "visa-guides" },
-  });
-
-  const articles = [
-    {
-      slug: "stronger-student-visa-file-from-qatar",
-      title: "How to prepare a stronger student visa file from Qatar",
-      coverImage: destinations[0]?.image,
-    },
-    {
-      slug: "visitor-visa-mistakes-that-delay-approvals",
-      title: "Visitor visa mistakes that delay approvals",
-      coverImage: destinations[1]?.image,
-    },
-    {
-      slug: "skilled-migration-documents-to-prepare-early",
-      title: "What skilled migration applicants should prepare early",
-      coverImage: destinations[2]?.image,
-    },
+  const blogCategoriesSeed = [
+    { name: "Study Abroad", slug: "study-abroad" },
+    { name: "Visit Visa", slug: "visit-visa" },
+    { name: "Migration", slug: "migration" },
+    { name: "Travel Briefing", slug: "travel-briefing" },
+    { name: "Business Visa", slug: "business-visa" },
   ];
 
+  const categories = await Promise.all(
+    blogCategoriesSeed.map((category) =>
+      prisma.blogCategory.upsert({
+        where: { slug: category.slug },
+        update: { name: category.name },
+        create: category,
+      })
+    )
+  );
+
+  const categoryByName = new Map(
+    categories.map((category) => [category.name, category.id])
+  );
+
   await Promise.all(
-    articles.map((article, index) =>
+    blogArticles.map((article) =>
       prisma.blogPost.upsert({
         where: { slug: article.slug },
         update: {
           title: article.title,
-          categoryId: blogCategory.id,
-          content: article.title,
-          coverImage: article.coverImage,
-          tags: ["visa", "qatar", "guidance"],
+          categoryId: categoryByName.get(article.category),
+          content: `${article.excerpt}\n\n${article.title}`,
+          coverImage: article.image,
+          tags: ["visa", "qatar", "guidance", article.region],
           isPublished: true,
-          publishedAt: new Date(),
+          publishedAt: new Date(article.publishedAt),
         },
         create: {
           title: article.title,
           slug: article.slug,
-          categoryId: blogCategory.id,
-          content: article.title,
-          coverImage: article.coverImage,
-          tags: ["visa", "qatar", "guidance"],
+          categoryId: categoryByName.get(article.category),
+          content: `${article.excerpt}\n\n${article.title}`,
+          coverImage: article.image,
+          tags: ["visa", "qatar", "guidance", article.region],
           isPublished: true,
-          publishedAt: new Date(Date.now() - index * 86_400_000),
+          publishedAt: new Date(article.publishedAt),
         },
       })
     )
   );
 }
-
 main()
   .then(async () => {
     await prisma.$disconnect();

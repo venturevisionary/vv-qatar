@@ -1,19 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7fbfc;
+  --background: #edf4f6;
   --foreground: #073646;
   --primary: #073646;
   --secondary: #087d8c;
   --neutral: #c6cfd8;
   --accent: #d4af37;
+  --site-header-height: 4.75rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-header-height: 5.25rem;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
+  --font-display: var(--font-display);
   --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
 * {
@@ -27,38 +36,212 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), Alice, Georgia, serif;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .visa-card-3d:hover {
+    transform: none;
+    box-shadow:
+      0 12px 30px rgba(7, 54, 70, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .success-story-card {
+    width: min(78vw, 280px);
+    height: 360px;
+  }
+
+  .success-story-fade {
+    width: 2.5rem;
+  }
 }
 
 a,
 button {
   transition:
-    color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease,
-    opacity 180ms ease;
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.teal-card,
+.visa-card-3d,
+.success-story-card {
+  will-change: transform;
+}
+
+/* ——— Typography system ———
+   display  → brand / short signature moments (Berkshire Swash)
+   heading  → page & section titles (Cormorant Garamond)
+   body     → paragraphs, UI, forms (Alice)
+*/
+.font-display {
+  font-family: var(--font-display), "Berkshire Swash", cursive;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.font-heading {
+  font-family: var(--font-heading), "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.font-body {
+  font-family: var(--font-body), Alice, Georgia, serif;
+  font-weight: 400;
 }
 
 h1,
 h2,
 h3,
-.font-heading {
-  font-family: var(--font-heading), serif;
+h4 {
+  font-family: var(--font-heading), "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 p,
 li,
-span,
 label,
 input,
 textarea,
-button {
-  font-family: var(--font-body), Georgia, serif;
+button,
+a {
+  font-family: var(--font-body), Alice, Georgia, serif;
+}
+
+/* Consistent section label / eyebrow */
+.type-eyebrow {
+  font-family: var(--font-body), Alice, Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .type-eyebrow {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Supporting line under a section title */
+.type-lead {
+  font-family: var(--font-heading), "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* Long-form body copy */
+.type-copy {
+  font-family: var(--font-body), Alice, Georgia, serif;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  .type-copy {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+
+/* Soft trust / meta lines */
+.type-meta {
+  font-family: var(--font-body), Alice, Georgia, serif;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 640px) {
+  .type-meta {
+    font-size: 0.875rem;
+  }
 }
 
 .brand-surface {
-  background: linear-gradient(180deg, rgba(247, 251, 252, 1), rgba(232, 240, 243, 1));
+  background: linear-gradient(180deg, #edf4f6 0%, #e4eef1 100%);
+}
+
+.site-header-chrome {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  background:
+    linear-gradient(180deg, rgba(2, 10, 14, 0.99), rgba(4, 24, 32, 0.98));
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(212, 175, 55, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.site-header-accent {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.15) 12%,
+    #d4af37 50%,
+    rgba(212, 175, 55, 0.15) 88%,
+    transparent 100%
+  );
+}
+
+.site-header-offset {
+  height: var(--site-header-height);
+  flex-shrink: 0;
+}
+
+.site-footer-chrome {
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  background-color: #010405;
+  box-shadow:
+    0 -24px 60px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(212, 175, 55, 0.12);
+}
+
+.site-footer-separator {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding-top: 0;
+}
+
+.site-footer-separator span {
+  display: block;
+  width: min(220px, 46vw);
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
 }
 
 .hero-grid {
@@ -265,6 +448,23 @@ button {
 
   to {
     transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
+@keyframes wa-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.55;
+  }
+
+  70% {
+    transform: translate(-50%, -50%) scale(1.55);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.55);
+    opacity: 0;
   }
 }
 

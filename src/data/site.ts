@@ -9,8 +9,12 @@ export const siteConfig = {
   website: "https://www.vvqatar.com",
   websiteLabel: "www.vvqatar.com",
   mapsUrl: "https://maps.app.goo.gl/GBfPVp2aBY3VQ2gY8",
+  mapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.82!2d51.5206083!3d25.2752613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45cf0f3e4497ab%3A0xc3682460863587b8!2sVenture%20Visionary-%20Visa%20Consultancy%20in%20Qatar!5e0!3m2!1sen!2sqa!4v1722600000000!5m2!1sen!2sqa",
   officeHours: "Sat - Thu, 8:00 AM - 8:00 PM | Fri, 5:00 PM - 11:00 PM",
   location: "Rawdat Al Khail, Doha, Qatar",
+  mapLat: 25.2752613,
+  mapLng: 51.5206083,
   colors: {
     primary: "#073646",
     secondary: "#087d8c",
@@ -244,19 +248,29 @@ export const testimonials = [
 
 export const faqs = [
   {
-    question: "Which visa types can this platform support?",
+    question: "Which visa types do you support from Qatar?",
     answer:
-      "The platform is structured for student, work, tourist, visit, business, family, and permanent residency visa flows, along with country-specific guidance pages.",
+      "We guide student, work, tourist, visit, business, family, and permanent residency pathways — with country-specific document checklists and consultation support.",
   },
   {
-    question: "Can the admin team manage content without developers?",
+    question: "How fast can I speak with a visa expert?",
     answer:
-      "Yes. The roadmap includes a role-based admin dashboard for services, countries, embassies, blog posts, success stories, testimonials, partners, and leads.",
+      "Most clients get a response within 15 minutes on WhatsApp during office hours. You can also book a free consultation or start an eligibility check anytime.",
   },
   {
-    question: "Will WhatsApp and AI eligibility checks be included?",
+    question: "Do you help prepare embassy-ready documents?",
     answer:
-      "Yes. The architecture includes click-to-chat deep links, AI-assisted eligibility intake, and lead capture through protected API routes.",
+      "Yes. We review your profile, prepare a clear checklist, and guide forms, supporting documents, and submission readiness so your file feels complete and confident.",
+  },
+  {
+    question: "Can you guide applications for multiple destinations?",
+    answer:
+      "Absolutely. Whether you are targeting the UK, Canada, Australia, Schengen, the US, or other destinations, we map the pathway that fits your goal and timeline.",
+  },
+  {
+    question: "What happens after the first consultation?",
+    answer:
+      "You receive a clear next-step plan: required documents, estimated timeline, and the recommended visa category. Our team stays with you through preparation and follow-up.",
   },
 ];
 
@@ -280,5 +294,7 @@ export const officeLocations = [
       "Rawdat Al Khail Zone: 24, Street: 220, Building: 185, Floor No: 07, Office No: 706",
     phone: "+974 3310 1998",
     mapsUrl: "https://maps.app.goo.gl/GBfPVp2aBY3VQ2gY8",
+    mapsEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.82!2d51.5206083!3d25.2752613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45cf0f3e4497ab%3A0xc3682460863587b8!2sVenture%20Visionary-%20Visa%20Consultancy%20in%20Qatar!5e0!3m2!1sen!2sqa!4v1722600000000!5m2!1sen!2sqa",
   },
 ];

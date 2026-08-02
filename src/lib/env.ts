@@ -4,7 +4,8 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
   AUTH_SECRET: z.string().min(1).optional(),
   AUTH_URL: z.string().url().optional(),
-  CAL_COM_BOOKING_URL: z.string().url().optional(),
+  // Full URL (https://cal.com/user/event) or short link (user/event)
+  CAL_COM_BOOKING_URL: z.string().min(1).optional(),
 });
 
 export const env = envSchema.parse({
@@ -24,12 +25,57 @@ export function requireServerEnv(name: keyof typeof env) {
   return value;
 }
 
-export function getCalComBookingUrl() {
-  const value = env.CAL_COM_BOOKING_URL?.trim();
+export type CalComBooking = {
+  /** Path used by Cal.com embed, e.g. username/free-consultation */
+  calLink: string;
+  /** Public booking page URL */
+  bookingUrl: string;
+};
 
-  if (!value || value.includes("your-username")) {
+function isPlaceholder(value: string) {
+  const lower = value.toLowerCase();
+  return (
+    lower.includes("your-username") ||
+    lower.includes("your_username") ||
+    lower.includes("your-event") ||
+    lower.includes("example")
+  );
+}
+
+/**
+ * Reads Cal.com booking config from CAL_COM_BOOKING_URL.
+ * Accepts either a full https://cal.com/... URL or a short "user/event" path.
+ */
+export function getCalComBooking(): CalComBooking | null {
+  const raw = env.CAL_COM_BOOKING_URL?.trim();
+
+  if (!raw || isPlaceholder(raw)) {
     return null;
   }
 
-  return value.replace(/\/$/, "");
+  let calLink = raw.replace(/^\/+|\/+$/g, "");
+
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const url = new URL(raw);
+      calLink = url.pathname.replace(/^\/+|\/+$/g, "");
+    } catch {
+      return null;
+    }
+  }
+
+  // Expect username/event-slug (optionally with team path segments)
+  if (!calLink || !calLink.includes("/")) {
+    return null;
+  }
+
+  return {
+    calLink,
+    bookingUrl: `https://cal.com/${calLink}`,
+  };
+}
+
+/** @deprecated Prefer getCalComBooking() */
+export function getCalComBookingUrl() {
+  return getCalComBooking()?.bookingUrl ?? null;
 }
