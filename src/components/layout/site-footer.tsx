@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUp,
   Clock3,
-  Globe2,
   Mail,
   MapPin,
   MessageCircle,
@@ -11,9 +10,10 @@ import {
 } from "lucide-react";
 
 import { CalBookingEmbed } from "@/components/shared/cal-booking-embed";
+import { Reveal } from "@/components/shared/reveal";
 import { SocialLink } from "@/components/shared/social-link";
 import { getGlobalContent } from "@/lib/content";
-import { getCalComBookingUrl } from "@/lib/env";
+import { getCalComBooking } from "@/lib/env";
 
 export async function SiteFooter() {
   const {
@@ -23,53 +23,53 @@ export async function SiteFooter() {
     socialLinks,
   } = await getGlobalContent();
   const office = officeLocations[0];
-  const calBookingUrl = getCalComBookingUrl();
+  const calBooking = getCalComBooking();
 
   return (
-    <footer
-      className="relative isolate overflow-hidden border-t border-[#d4af37]/20 text-white"
-      style={{ backgroundColor: "#050807", color: "#ffffff" }}
-    >
+    <footer className="site-footer-chrome relative isolate overflow-hidden text-white">
+      <div className="site-footer-separator" aria-hidden="true">
+        <span />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "linear-gradient(145deg, #050807 0%, #07171b 48%, #041014 100%)",
+            "linear-gradient(165deg, #010405 0%, #061316 42%, #020809 100%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_12%_15%,rgba(8,125,140,0.22),transparent_30%),radial-gradient(circle_at_88%_10%,rgba(212,175,55,0.12),transparent_26%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_10%_0%,rgba(212,175,55,0.14),transparent_28%),radial-gradient(circle_at_90%_18%,rgba(8,125,140,0.16),transparent_24%)]"
       />
       <div
         aria-hidden="true"
-        className="mesh-overlay pointer-events-none absolute inset-0 z-0 opacity-[0.07]"
+        className="mesh-overlay pointer-events-none absolute inset-0 z-0 opacity-[0.05]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-8 pt-16 lg:px-8 lg:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-16">
-          <div>
-            <p className="text-lg font-semibold tracking-wide text-white">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-10 sm:pt-14 lg:px-8 lg:pb-8 lg:pt-16">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-16">
+          <Reveal variant="up">
+            <p className="font-display text-xl leading-none text-white sm:text-2xl">
               {siteConfig.name}
             </p>
             <div className="mt-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[#d4af37]" />
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#f5dfa1]">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f5dfa1] sm:text-sm sm:tracking-[0.28em]">
                 Visa guidance simplified
               </p>
             </div>
-            <h2 className="mt-6 max-w-md text-4xl font-semibold leading-tight sm:text-5xl">
+            <h2 className="mt-5 max-w-md text-3xl font-semibold leading-tight sm:mt-6 sm:text-5xl">
               Visa assistance tailored for you.
             </h2>
-            <p className="mt-5 max-w-md leading-7 text-slate-300">
+            <p className="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:mt-5 sm:text-base">
               Qatar-based support for visa applications, appointments, documents, and
               destination planning—from first consultation to final submission.
             </p>
 
             <Link
               href="/eligibility"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#073646] transition hover:bg-[#d4af37]"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#073646] transition hover:bg-[#d4af37] sm:mt-8 sm:w-auto"
             >
               Book a Free Consultation
               <ArrowRight className="h-4 w-4" />
@@ -86,9 +86,9 @@ export async function SiteFooter() {
                 />
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.08} variant="up">
             <p className="text-lg font-semibold text-white">Contact Us</p>
             <div className="mt-6 space-y-5">
               <a
@@ -121,25 +121,6 @@ export async function SiteFooter() {
                   </span>
                   <span className="mt-1 block font-semibold text-white">
                     {siteConfig.contactEmail}
-                  </span>
-                </span>
-              </a>
-
-              <a
-                href={siteConfig.website}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-start gap-4"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#f5dfa1] transition group-hover:border-[#d4af37]/50 group-hover:bg-[#087d8c]/30">
-                  <Globe2 className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-[0.2em] text-slate-500">
-                    Visit Website
-                  </span>
-                  <span className="mt-1 block font-semibold text-white">
-                    {siteConfig.websiteLabel}
                   </span>
                 </span>
               </a>
@@ -182,11 +163,15 @@ export async function SiteFooter() {
                 </button>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div>
-            {calBookingUrl ? (
-              <CalBookingEmbed bookingUrl={calBookingUrl} />
+          <Reveal delay={0.14} variant="scale">
+            {calBooking ? (
+              <CalBookingEmbed
+                calLink={calBooking.calLink}
+                bookingUrl={calBooking.bookingUrl}
+                compact
+              />
             ) : (
               <div
                 className="overflow-hidden rounded-[2rem] border border-white/15 p-6 shadow-[0_22px_60px_rgba(0,0,0,0.38)] backdrop-blur"
@@ -231,10 +216,10 @@ export async function SiteFooter() {
                 </a>
               </div>
             )}
-          </div>
+          </Reveal>
         </div>
 
-        <div className="mt-14 border-y border-white/10 py-8">
+        <Reveal delay={0.1} className="mt-14 border-y border-white/10 py-8">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]">
@@ -279,9 +264,9 @@ export async function SiteFooter() {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col gap-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <Reveal delay={0.12} className="flex flex-col gap-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {siteConfig.name}. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <Link href="/contact" className="hover:text-[#f5dfa1]">
@@ -298,7 +283,7 @@ export async function SiteFooter() {
               <ArrowUp className="h-4 w-4" />
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

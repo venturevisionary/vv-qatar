@@ -24,7 +24,9 @@ CAL_COM_BOOKING_URL="https://cal.com/venture-visionary/free-consultation"
 CAL_COM_BOOKING_URL="https://cal.com/vvqatar/30min"
 ```
 
-When this value is set, the footer shows an embedded Cal.com booking calendar for free consultation meetings.
+When this value is set, the Contact page and footer show an embedded Cal.com booking calendar.
+
+Optional: set `CAL_COM_API_KEY` and run `npm run cal:link` to print your live event URLs.
 
 For Supabase, use the **Session Pooler** connection string when the development
 machine or deployment environment cannot reach the direct IPv6 database host.

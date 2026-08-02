@@ -1,17 +1,30 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, MapPin, ShieldCheck } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
-import { Reveal } from "@/components/shared/reveal";
+import { FloatOrb, HoverLift, Reveal } from "@/components/shared/reveal";
 import type { SuccessStory } from "@/data/success-stories";
+import { easeSoft } from "@/lib/motion";
 
 type SuccessStoriesGalleryProps = {
   stories: SuccessStory[];
 };
 
 function StoryCard({ story }: { story: SuccessStory }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <article className="success-story-card group relative h-[390px] w-[280px] shrink-0 overflow-hidden rounded-[2rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px]">
+    <motion.article
+      className="success-story-card group relative h-[360px] w-[240px] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px] sm:rounded-[2rem]"
+      whileHover={
+        shouldReduceMotion
+          ? undefined
+          : { y: -8, scale: 1.02, transition: { duration: 0.35, ease: easeSoft } }
+      }
+    >
       <Image
         src={story.image}
         alt={`${story.name}, ${story.destination} visa journey`}
@@ -34,13 +47,13 @@ function StoryCard({ story }: { story: SuccessStory }) {
           <MapPin className="h-3.5 w-3.5" />
           {story.destination}
         </div>
-        <h3 className="text-2xl font-semibold text-white">{story.name}</h3>
+        <h3 className="font-heading text-2xl text-white">{story.name}</h3>
         <p className="mt-1 text-sm font-semibold text-[#f5d878]">{story.visaType}</p>
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-200">
+        <p className="type-meta mt-3 line-clamp-2 text-slate-200">
           {story.story}
         </p>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -83,20 +96,23 @@ export function SuccessStoriesGallery({
   if (stories.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden bg-[#041f29] py-20 text-white">
+    <section
+      id="success-stories"
+      className="relative overflow-x-clip overflow-y-visible bg-[#041f29] py-16 text-white lg:py-20"
+    >
       <div className="mesh-overlay absolute inset-0 opacity-20" />
-      <div className="absolute -left-40 top-12 h-80 w-80 rounded-full bg-[#087d8c]/25 blur-3xl" />
-      <div className="absolute -right-32 bottom-8 h-72 w-72 rounded-full bg-[#d4af37]/15 blur-3xl" />
+      <FloatOrb className="absolute -left-40 top-12 h-80 w-80 rounded-full bg-[#087d8c]/25 blur-3xl" durationSec={9} />
+      <FloatOrb className="absolute -right-32 bottom-8 h-72 w-72 rounded-full bg-[#d4af37]/15 blur-3xl" durationSec={11} />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-        <Reveal className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#d4af37]">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8">
+        <Reveal className="max-w-3xl" variant="blur">
+          <p className="type-eyebrow text-[#d4af37]">
             Our Success Stories
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h2 className="font-heading mt-3 text-2xl text-white sm:text-5xl">
             Real journeys. New destinations. Life-changing moments.
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
+          <p className="type-copy mt-3 max-w-2xl text-slate-300 sm:mt-4">
             Meet some of the people who moved forward with a clear visa plan
             and dedicated guidance from our Doha team.
           </p>
@@ -107,13 +123,15 @@ export function SuccessStoriesGallery({
             <ShieldCheck className="h-4 w-4 text-[#d4af37]" />
             Client privacy protected
           </span>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-5 py-2 text-sm font-semibold text-[#073646] hover:bg-white"
-          >
-            Start your story
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          <HoverLift lift={3}>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-5 py-2 text-sm font-semibold text-[#073646] hover:bg-white"
+            >
+              Start your story
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </HoverLift>
         </Reveal>
       </div>
 

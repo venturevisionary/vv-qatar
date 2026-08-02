@@ -22,7 +22,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
     >
       <Link
         href="/countries"
-        className="inline-flex items-center gap-1 transition hover:text-[#d4af37]"
+        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 transition hover:bg-white/8 hover:text-[#d4af37]"
       >
         Countries
         <ChevronDown className="h-4 w-4" />

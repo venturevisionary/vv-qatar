@@ -159,36 +159,35 @@ export function StackingCards({
   return (
     <section
       ref={sectionRef}
-      className={`relative bg-[#f7fbfc] ${className}`}
+      className={`relative bg-transparent ${className}`}
       aria-label={title}
     >
-      <div className="mx-auto max-w-7xl px-6 pb-14 pt-24 sm:pb-16 lg:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#087d8c]">
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pt-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#087d8c] sm:text-sm sm:tracking-[0.3em]">
           {eyebrow}
         </p>
-        <h2 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-[#073646] sm:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-[#073646] sm:mt-4 sm:text-4xl md:text-5xl">
           {title}
         </h2>
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-6 pb-32 lg:px-8">
+      <div className="relative mx-auto max-w-6xl overflow-x-clip px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
         {cards.map((card, index) => (
           <article
             key={`${card.title}-${index}`}
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
-            className="stacking-card relative mb-10 min-h-[680px] overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] md:mb-20 md:min-h-[calc(100vh-9rem)]"
+            className="stacking-card relative mb-8 min-h-[460px] overflow-hidden rounded-[1.5rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] sm:mb-10 sm:min-h-[560px] sm:rounded-[2rem] md:mb-20 md:min-h-[calc(100vh-9rem)]"
             style={
               {
-                // Promote to its own layer for smoother pin/scale/opacity work.
                 willChange: "transform, opacity",
                 zIndex: index + 1,
               } as CSSProperties
             }
           >
             <div className="grid h-full min-h-[inherit] md:grid-cols-[0.95fr_1.05fr]">
-              <div className="relative min-h-64 md:min-h-full">
+              <div className="relative min-h-48 sm:min-h-64 md:min-h-full">
                 <Image
                   src={card.image}
                   alt={card.title}
@@ -200,16 +199,16 @@ export function StackingCards({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#073646]/50 to-transparent md:bg-gradient-to-r" />
               </div>
 
-              <div className="flex flex-col justify-center gap-8 p-8 sm:p-10 md:p-14 lg:p-16">
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#073646] text-lg font-semibold text-white">
+              <div className="flex flex-col justify-center gap-5 p-6 sm:gap-8 sm:p-10 md:p-14 lg:p-16">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#073646] text-base font-semibold text-white sm:h-14 sm:w-14 sm:text-lg">
                   {typeof card.number === "number"
                     ? String(card.number).padStart(2, "0")
                     : card.number}
                 </span>
-                <h3 className="text-3xl font-semibold leading-tight text-[#073646] md:text-4xl">
+                <h3 className="text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl md:text-4xl">
                   {card.title}
                 </h3>
-                <p className="max-w-xl text-base leading-8 text-slate-600 md:text-lg">
+                <p className="max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8 md:text-lg">
                   {card.description}
                 </p>
                 <div className="flex items-center gap-4 pt-2">

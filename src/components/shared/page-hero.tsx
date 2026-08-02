@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
+import { easeSoft } from "@/lib/motion";
+
 type PageHeroProps = {
   eyebrow: string;
   title: string;
@@ -13,13 +15,14 @@ type PageHeroProps = {
 };
 
 const copyVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 34, filter: "blur(8px)" },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.75,
-      ease: [0.22, 1, 0.36, 1] as const,
+      duration: 0.85,
+      ease: easeSoft,
     },
   },
 };
@@ -45,7 +48,7 @@ export function PageHero({
   return (
     <section
       ref={heroRef}
-      className="relative isolate min-h-[470px] overflow-hidden border-b border-white/10 text-white sm:min-h-[520px]"
+      className="relative isolate min-h-[380px] overflow-hidden border-b border-white/10 text-white sm:min-h-[520px]"
     >
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -94,29 +97,29 @@ export function PageHero({
         style={shouldReduceMotion ? undefined : { y: copyY }}
         initial="hidden"
         animate="visible"
-        transition={{ staggerChildren: 0.12 }}
-        className="relative mx-auto flex min-h-[470px] max-w-7xl flex-col justify-center px-6 py-24 sm:min-h-[520px] lg:px-8"
+        transition={{ staggerChildren: 0.14, delayChildren: 0.08 }}
+        className="relative mx-auto flex min-h-[380px] max-w-7xl flex-col justify-center px-4 py-16 sm:min-h-[520px] sm:px-6 sm:py-24 lg:px-8"
       >
         <motion.div
           variants={copyVariants}
-          className="mb-6 flex items-center gap-3"
+          className="mb-5 flex items-center gap-3 sm:mb-6"
         >
-          <span className="h-px w-12 bg-[#d4af37]" />
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f5dfa1]">
+          <span className="h-px w-10 bg-[#d4af37] sm:w-12" />
+          <p className="type-eyebrow text-[#f5dfa1]">
             {eyebrow}
           </p>
         </motion.div>
 
         <motion.h1
           variants={copyVariants}
-          className="max-w-4xl text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl"
+          className="font-heading max-w-4xl text-[2rem] leading-tight sm:text-6xl lg:text-7xl"
         >
           {title}
         </motion.h1>
 
         <motion.p
           variants={copyVariants}
-          className="mt-6 max-w-3xl text-base leading-8 text-slate-100 sm:text-lg"
+          className="type-copy mt-4 max-w-3xl text-slate-100 sm:mt-6 sm:!text-lg"
         >
           {description}
         </motion.p>
@@ -124,7 +127,7 @@ export function PageHero({
         <motion.div
           variants={copyVariants}
           aria-hidden="true"
-          className="mt-10 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/65"
+          className="mt-8 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/65 sm:mt-10"
         >
           <span className="relative h-8 w-5 rounded-full border border-white/35">
             <motion.span

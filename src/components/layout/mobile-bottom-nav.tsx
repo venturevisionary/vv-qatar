@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BriefcaseBusiness,
   Building2,
@@ -18,6 +12,7 @@ import {
   Home,
   Info,
   Mail,
+  Newspaper,
 } from "lucide-react";
 
 const primaryItems = [
@@ -29,46 +24,18 @@ const primaryItems = [
 const moreItems = [
   { href: "/about", label: "About Us", icon: Info },
   { href: "/visa-types", label: "Visa Types", icon: FileCheck2 },
+  { href: "/blog", label: "News & Blog", icon: Newspaper },
   { href: "/embassies", label: "Embassies", icon: Building2 },
   { href: "/contact", label: "Contact", icon: Mail },
 ];
 
 export function MobileBottomNav() {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const { scrollY } = useScroll();
   const shouldReduceMotion = useReducedMotion();
 
-  useMotionValueEvent(scrollY, "change", (current) => {
-    if (isMoreOpen) {
-      setIsVisible(true);
-      return;
-    }
-
-    const previous = scrollY.getPrevious() ?? 0;
-
-    if (current < 80 || current < previous - 4) {
-      setIsVisible(true);
-    } else if (current > previous + 4) {
-      setIsVisible(false);
-    }
-  });
-
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { y: 120, opacity: 0 }}
-      animate={{
-        y: isVisible || isMoreOpen ? 0 : 120,
-        opacity: isVisible || isMoreOpen ? 1 : 0,
-      }}
-      transition={
-        shouldReduceMotion
-          ? { duration: 0 }
-          : { type: "spring", stiffness: 340, damping: 30, mass: 0.8 }
-      }
-      className="fixed inset-x-0 bottom-3 z-50 px-3 md:hidden"
-    >
-      <div className="relative mx-auto max-w-[390px]">
+    <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
+      <div className="relative w-full pb-[env(safe-area-inset-bottom)]">
         <AnimatePresence>
           {isMoreOpen ? (
             <motion.div
@@ -76,7 +43,7 @@ export function MobileBottomNav() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              className="absolute bottom-[calc(100%+10px)] right-0 w-56 origin-bottom-right overflow-hidden rounded-3xl border border-[#d4af37]/30 bg-[#073646]/98 p-2 shadow-[0_20px_55px_rgba(3,29,38,0.35)] backdrop-blur-xl"
+              className="absolute bottom-[calc(100%+10px)] right-3 w-56 origin-bottom-right overflow-hidden rounded-3xl border border-[#d4af37]/30 bg-[#073646]/98 p-2 shadow-[0_20px_55px_rgba(3,29,38,0.35)] backdrop-blur-xl"
             >
               {moreItems.map((item, index) => (
                 <motion.div
@@ -110,7 +77,7 @@ export function MobileBottomNav() {
           aria-hidden="true"
           viewBox="0 0 390 92"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_18px_24px_rgba(3,29,38,0.38)]"
+          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_-10px_28px_rgba(3,29,38,0.45)]"
         >
           <defs>
             <linearGradient id="mobile-dock-fill" x1="0" y1="0" x2="0" y2="1">
@@ -127,20 +94,20 @@ export function MobileBottomNav() {
             </linearGradient>
           </defs>
           <path
-            d="M34 1H146C157 1 162 5 167 14C173 24 181 28 195 28C209 28 217 24 223 14C228 5 233 1 244 1H356C374 1 389 16 389 34V58C389 76 374 91 356 91H34C16 91 1 76 1 58V34C1 16 16 1 34 1Z"
+            d="M0 18C0 8 8 1 18 1H146C157 1 162 5 167 14C173 24 181 28 195 28C209 28 217 24 223 14C228 5 233 1 244 1H372C382 1 390 8 390 18V92H0V18Z"
             fill="url(#mobile-dock-fill)"
             stroke="url(#mobile-dock-stroke)"
             strokeWidth="1.5"
           />
           <path
-            d="M36 5H145C154 5 158 8 163 17"
+            d="M18 5H145C154 5 158 8 163 17"
             fill="none"
             stroke="#ffffff"
             strokeLinecap="round"
             strokeOpacity="0.1"
           />
           <path
-            d="M227 17C232 8 236 5 245 5H354"
+            d="M227 17C232 8 236 5 245 5H372"
             fill="none"
             stroke="#ffffff"
             strokeLinecap="round"
@@ -150,21 +117,21 @@ export function MobileBottomNav() {
 
         <nav
           aria-label="Mobile navigation"
-          className="relative grid grid-cols-4 px-2 py-3"
+          className="relative grid grid-cols-4 px-1 py-2.5 sm:px-2 sm:py-3"
         >
           {primaryItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group flex min-w-0 flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-100"
+              className="group flex min-w-0 flex-col items-center gap-1 text-[10px] font-semibold text-slate-100 sm:gap-1.5 sm:text-[11px]"
             >
               <motion.span
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.88 }}
                 whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.04 }}
                 transition={{ type: "spring", stiffness: 430, damping: 22 }}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/25 bg-gradient-to-b from-[#0b6471] to-[#073646] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] group-hover:border-[#d4af37] group-hover:text-[#f5dfa1]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/25 bg-gradient-to-b from-[#0b6471] to-[#073646] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] group-hover:border-[#d4af37] group-hover:text-[#f5dfa1] sm:h-11 sm:w-11"
               >
-                <item.icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                <item.icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
               </motion.span>
               <span className="truncate">{item.label}</span>
             </Link>
@@ -175,24 +142,24 @@ export function MobileBottomNav() {
             aria-expanded={isMoreOpen}
             aria-label="Open more navigation options"
             onClick={() => setIsMoreOpen((open) => !open)}
-            className="group flex min-w-0 flex-col items-center gap-1.5 text-[11px] font-semibold text-slate-100"
+            className="group flex min-w-0 flex-col items-center gap-1 text-[10px] font-semibold text-slate-100 sm:gap-1.5 sm:text-[11px]"
           >
             <motion.span
               animate={isMoreOpen && !shouldReduceMotion ? { rotate: 90, scale: 1.06 } : {}}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.88 }}
               transition={{ type: "spring", stiffness: 430, damping: 22 }}
-              className={`flex h-11 w-11 items-center justify-center rounded-full border bg-gradient-to-b from-[#0b6471] to-[#073646] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] ${
+              className={`flex h-10 w-10 items-center justify-center rounded-full border bg-gradient-to-b from-[#0b6471] to-[#073646] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] sm:h-11 sm:w-11 ${
                 isMoreOpen
                   ? "border-[#d4af37] text-[#f5dfa1]"
                   : "border-[#d4af37]/25 group-hover:border-[#d4af37] group-hover:text-[#f5dfa1]"
               }`}
             >
-              <CircleEllipsis className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+              <CircleEllipsis className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
             </motion.span>
             <span>More</span>
           </button>
         </nav>
       </div>
-    </motion.div>
+    </div>
   );
 }
