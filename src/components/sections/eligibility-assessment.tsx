@@ -18,12 +18,21 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { EligibilityAnalysis } from "@/lib/eligibility-engine";
 import { siteConfig } from "@/data/site";
+import {
+  CountryFlagBadge as CountryFlag,
+  CountryPicker,
+} from "@/components/sections/country-picker";
 
-type DestinationOption = { name: string; slug: string; flag?: string };
+type DestinationOption = {
+  name: string;
+  slug: string;
+  code?: string;
+  flagImage?: string;
+};
 
 type EligibilityAssessmentProps = {
   destinations: DestinationOption[];
@@ -59,25 +68,34 @@ const INITIAL: Answers = {
 };
 
 const PURPOSES = [
-  { id: "visit", label: "Visit / Tourist", hint: "Short stay, tourism, family visit", icon: Plane },
-  { id: "study", label: "Study", hint: "University, college, language programs", icon: GraduationCap },
-  { id: "work", label: "Work", hint: "Job offer, skilled role, sponsorship", icon: Briefcase },
-  { id: "family", label: "Family", hint: "Spouse, children, dependent join", icon: Heart },
-  { id: "migration", label: "Migration / PR", hint: "Longer settlement pathways", icon: Users },
-  { id: "business", label: "Business", hint: "Meetings, conferences, trade", icon: ClipboardList },
+  { id: "visit", label: "Visit", hint: "Tourism & short stay", icon: Plane },
+  { id: "study", label: "Study", hint: "College & university", icon: GraduationCap },
+  { id: "work", label: "Work", hint: "Job & sponsorship", icon: Briefcase },
+  { id: "family", label: "Family", hint: "Spouse & dependents", icon: Heart },
+  { id: "migration", label: "Migration", hint: "Long-term / PR", icon: Users },
+  { id: "business", label: "Business", hint: "Meetings & trade", icon: ClipboardList },
 ] as const;
 
 const STEPS = [
-  { id: "destination", title: "Destination", prompt: "Where do you want to go?" },
-  { id: "purpose", title: "Purpose", prompt: "What is the main reason for this visa?" },
-  { id: "profile", title: "Your profile", prompt: "A few details that shape eligibility." },
-  { id: "readiness", title: "Readiness", prompt: "How prepared are documents and funds?" },
-  { id: "contact", title: "Contact", prompt: "Where should we send your briefing?" },
+  { id: "destination", title: "Destination", prompt: "Choose your destination" },
+  { id: "purpose", title: "Purpose", prompt: "What is this visa for?" },
+  { id: "profile", title: "Profile", prompt: "Your profile basics" },
+  { id: "readiness", title: "Ready", prompt: "How ready are you?" },
+  { id: "contact", title: "Contact", prompt: "Where can we reach you?" },
 ] as const;
+
+const PURPOSE_SHORT: Record<string, string> = {
+  study: "Study",
+  visit: "Visit",
+  work: "Work",
+  family: "Family",
+  migration: "Migration / PR",
+  business: "Business",
+};
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-function OptionCard({
+function OptionChip({
   active,
   title,
   hint,
@@ -94,16 +112,16 @@ function OptionCard({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-2xl border p-4 text-left transition sm:p-5 ${
+      className={`rounded-2xl border p-4 text-left transition ${
         active
-          ? "border-[#d4af37] bg-[#073646] text-white shadow-[0_16px_40px_rgba(7,54,70,0.18)]"
-          : "border-[#073646]/12 bg-white text-[#073646] hover:border-[#087d8c]/40"
+          ? "border-[#d4af37] bg-[#073646] text-white shadow-[0_14px_36px_rgba(7,54,70,0.16)]"
+          : "border-[#073646]/10 bg-white text-[#073646] hover:border-[#087d8c]/35"
       }`}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3">
         {Icon ? (
           <span
-            className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
               active ? "bg-[#d4af37]/20 text-[#f5dfa1]" : "bg-[#edf4f6] text-[#087d8c]"
             }`}
           >
@@ -111,13 +129,9 @@ function OptionCard({
           </span>
         ) : null}
         <span>
-          <span className="block text-sm font-semibold sm:text-base">{title}</span>
+          <span className="block text-sm font-semibold">{title}</span>
           {hint ? (
-            <span
-              className={`mt-1 block text-xs leading-5 sm:text-sm ${
-                active ? "text-slate-300" : "text-slate-500"
-              }`}
-            >
+            <span className={`mt-0.5 block text-xs ${active ? "text-slate-300" : "text-slate-500"}`}>
               {hint}
             </span>
           ) : null}
@@ -127,7 +141,15 @@ function OptionCard({
   );
 }
 
-function ScoreRing({ score, tier }: { score: number; tier: EligibilityAnalysis["tier"] }) {
+function AnimatedScore({
+  score,
+  tier,
+}: {
+  score: number;
+  tier: EligibilityAnalysis["tier"];
+}) {
+  const shouldReduceMotion = useReducedMotion();
+  const [display, setDisplay] = useState(shouldReduceMotion ? score : 0);
   const color =
     tier === "strong"
       ? "#087d8c"
@@ -137,13 +159,30 @@ function ScoreRing({ score, tier }: { score: number; tier: EligibilityAnalysis["
           ? "#b45309"
           : "#64748b";
   const circumference = 2 * Math.PI * 54;
-  const offset = circumference - (score / 100) * circumference;
+  const offset = circumference - (display / 100) * circumference;
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setDisplay(score);
+      return;
+    }
+    let frame = 0;
+    const frames = 36;
+    const id = window.setInterval(() => {
+      frame += 1;
+      const t = frame / frames;
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(Math.round(score * eased));
+      if (frame >= frames) window.clearInterval(id);
+    }, 28);
+    return () => window.clearInterval(id);
+  }, [score, shouldReduceMotion]);
 
   return (
-    <div className="relative mx-auto h-36 w-36">
+    <div className="relative mx-auto h-40 w-40">
       <svg viewBox="0 0 120 120" className="-rotate-90">
         <circle cx="60" cy="60" r="54" fill="none" stroke="#e2e8f0" strokeWidth="10" />
-        <circle
+        <motion.circle
           cx="60"
           cy="60"
           r="54"
@@ -152,11 +191,19 @@ function ScoreRing({ score, tier }: { score: number; tier: EligibilityAnalysis["
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
-          strokeDashoffset={offset}
+          animate={{ strokeDashoffset: offset }}
+          transition={{ duration: 1, ease }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <p className="font-heading text-4xl text-[#073646]">{score}</p>
+        <motion.p
+          key={display}
+          initial={shouldReduceMotion ? false : { scale: 1.12, opacity: 0.55 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="font-heading text-5xl text-[#073646]"
+        >
+          {display}
+        </motion.p>
         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
           / 100
         </p>
@@ -172,18 +219,9 @@ export function EligibilityAssessment({
   const shouldReduceMotion = useReducedMotion();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>(INITIAL);
-  const [destinationQuery, setDestinationQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<EligibilityAnalysis | null>(null);
-
-  const filteredDestinations = useMemo(() => {
-    const q = destinationQuery.trim().toLowerCase();
-    const list = q
-      ? destinations.filter((d) => d.name.toLowerCase().includes(q))
-      : destinations;
-    return list.slice(0, 18);
-  }, [destinationQuery, destinations]);
 
   const progress = ((step + 1) / STEPS.length) * 100;
 
@@ -213,7 +251,7 @@ export function EligibilityAssessment({
 
   async function submit() {
     if (!canContinue()) {
-      setError("Please complete this step to continue.");
+      setError("Complete this step to continue.");
       return;
     }
     setLoading(true);
@@ -226,12 +264,12 @@ export function EligibilityAssessment({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.analysis) {
-        setError(data.message || "Assessment failed. Please try again.");
+        setError(data.message || "Assessment failed. Try again.");
         return;
       }
       setAnalysis(data.analysis as EligibilityAnalysis);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Something went wrong. Try again.");
     } finally {
       setLoading(false);
     }
@@ -240,94 +278,101 @@ export function EligibilityAssessment({
   function restart() {
     setAnalysis(null);
     setAnswers(INITIAL);
-    setDestinationQuery("");
     setStep(0);
     setError(null);
   }
 
   const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    `Hello Venture Visionary — I completed the eligibility check for ${answers.destinationCountry} (${answers.purpose}). My readiness score was ${analysis?.score ?? "—"}/100. I'd like a free consultation.`
+    `Hello Venture Visionary — eligibility check for ${answers.destinationCountry} (${PURPOSE_SHORT[answers.purpose] || answers.purpose}). Score ${analysis?.score ?? "—"}/100. I'd like a free consultation.`
   )}`;
 
   if (analysis) {
     return (
       <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease }}
+        transition={{ duration: 0.5, ease }}
         className="overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-white shadow-[0_24px_80px_rgba(7,54,70,0.08)]"
       >
-        <div className="border-b border-[#073646]/8 bg-[linear-gradient(135deg,#041f29,#073646)] px-6 py-8 text-white sm:px-10">
+        <div className="relative overflow-hidden border-b border-[#073646]/8 bg-[linear-gradient(135deg,#041f29,#073646)] px-6 py-8 text-white sm:px-10">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-10 top-0 h-40 w-40 rounded-full bg-[#d4af37]/20 blur-3xl"
+          />
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f5dfa1]">
-            Your eligibility briefing
+            Eligibility briefing
           </p>
           <h2 className="font-heading mt-3 max-w-2xl text-3xl sm:text-4xl">
             {analysis.headline}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">{analysis.summary}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white">
+              <CountryFlag
+                dest={destinations.find((d) => d.name === answers.destinationCountry)}
+                size="sm"
+              />
+              {answers.destinationCountry}
+            </span>
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white">
+              {PURPOSE_SHORT[answers.purpose] || answers.purpose}
+            </span>
+            <span className="rounded-full border border-[#d4af37]/40 bg-[#d4af37]/15 px-3 py-1.5 text-xs font-semibold text-[#f5dfa1]">
+              {analysis.tierLabel}
+            </span>
+          </div>
         </div>
 
-        <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="space-y-6">
+        <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="space-y-5">
             <div className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] p-6 text-center">
-              <ScoreRing score={analysis.score} tier={analysis.tier} />
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#087d8c]">
-                {analysis.tierLabel}
+              <AnimatedScore score={analysis.score} tier={analysis.tier} />
+              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#087d8c]">
+                Readiness score
               </p>
             </div>
             <div className="rounded-2xl border border-[#073646]/10 p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                Suggested pathway
+                Pathway
               </p>
               <p className="mt-2 text-sm leading-7 text-slate-700">{analysis.pathway}</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3">
               <a
                 href={waHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#073646] px-5 py-3 text-sm font-semibold text-white hover:bg-[#087d8c]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#073646] px-5 py-3 text-sm font-semibold text-white hover:bg-[#087d8c]"
               >
                 Discuss on WhatsApp
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
                 href="/contact"
-                className="inline-flex flex-1 items-center justify-center rounded-full border border-[#073646]/15 px-5 py-3 text-sm font-semibold text-[#073646] hover:border-[#d4af37]"
+                className="inline-flex items-center justify-center rounded-full border border-[#073646]/15 px-5 py-3 text-sm font-semibold text-[#073646] hover:border-[#d4af37]"
               >
                 Book consultation
               </Link>
+              <button
+                type="button"
+                onClick={restart}
+                className="text-sm font-semibold text-[#087d8c] hover:underline"
+              >
+                Start again
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={restart}
-              className="text-sm font-semibold text-[#087d8c] hover:underline"
-            >
-              Start another assessment
-            </button>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-4">
+            <ResultBlock title="Strengths" icon={BadgeCheck} items={analysis.strengths} tone="good" />
+            <ResultBlock title="Gaps" icon={FileWarning} items={analysis.gaps} tone="warn" />
             <ResultBlock
-              title="Strengths"
-              icon={BadgeCheck}
-              items={analysis.strengths}
-              tone="good"
-            />
-            <ResultBlock
-              title="Gaps to close"
-              icon={FileWarning}
-              items={analysis.gaps}
-              tone="warn"
-            />
-            <ResultBlock
-              title="Document focus"
+              title="Documents"
               icon={ClipboardList}
-              items={analysis.documents}
+              items={analysis.documents.slice(0, 6)}
               tone="neutral"
             />
             <ResultBlock
-              title="Recommended next steps"
+              title="Next steps"
               icon={CheckCircle2}
               items={analysis.nextSteps}
               tone="good"
@@ -348,38 +393,22 @@ export function EligibilityAssessment({
           <div>
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#087d8c]">
               <Sparkles className="h-3.5 w-3.5 text-[#d4af37]" />
-              Free AI-assisted eligibility check
+              Free eligibility check
             </p>
             <p className="font-heading mt-1 text-2xl text-[#073646] sm:text-3xl">
               {STEPS[step].prompt}
             </p>
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-            Step {step + 1} / {STEPS.length}
+          <p className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            {step + 1} / {STEPS.length}
           </p>
         </div>
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#073646]/10">
           <motion.div
             className="h-full rounded-full bg-[linear-gradient(90deg,#087d8c,#d4af37)]"
             animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.45, ease }}
+            transition={{ duration: 0.4, ease }}
           />
-        </div>
-        <div className="mt-4 hidden gap-2 sm:flex">
-          {STEPS.map((s, i) => (
-            <div
-              key={s.id}
-              className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${
-                i === step
-                  ? "bg-[#073646] text-white"
-                  : i < step
-                    ? "bg-[#d4af37]/25 text-[#073646]"
-                    : "bg-white text-slate-400"
-              }`}
-            >
-              {s.title}
-            </div>
-          ))}
         </div>
       </div>
 
@@ -387,37 +416,26 @@ export function EligibilityAssessment({
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={shouldReduceMotion ? false : { opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0, x: -18 }}
-            transition={{ duration: 0.35, ease }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.3, ease }}
             className="space-y-5"
           >
             {step === 0 && (
-              <>
-                <input
-                  value={destinationQuery}
-                  onChange={(e) => setDestinationQuery(e.target.value)}
-                  placeholder="Search country…"
-                  className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3 text-sm outline-none focus:border-[#d4af37]"
-                />
-                <div className="grid max-h-[340px] gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredDestinations.map((dest) => (
-                    <OptionCard
-                      key={dest.slug}
-                      active={answers.destinationCountry === dest.name}
-                      title={`${dest.flag ? `${dest.flag} ` : ""}${dest.name}`}
-                      onClick={() => patch({ destinationCountry: dest.name })}
-                    />
-                  ))}
-                </div>
-              </>
+              <CountryPicker
+                label="Destination country"
+                value={answers.destinationCountry}
+                destinations={destinations}
+                placeholder="Select destination"
+                onChange={(name) => patch({ destinationCountry: name })}
+              />
             )}
 
             {step === 1 && (
               <div className="grid gap-3 sm:grid-cols-2">
                 {PURPOSES.map((item) => (
-                  <OptionCard
+                  <OptionChip
                     key={item.id}
                     active={answers.purpose === item.id}
                     title={item.label}
@@ -431,28 +449,24 @@ export function EligibilityAssessment({
 
             {step === 2 && (
               <div className="grid gap-5">
-                <label className="block">
-                  <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    Nationality / passport
-                  </span>
-                  <input
-                    value={answers.nationality}
-                    onChange={(e) => patch({ nationality: e.target.value })}
-                    placeholder="e.g. Bangladeshi, Indian, Egyptian"
-                    className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3 text-sm outline-none focus:border-[#d4af37]"
-                  />
-                </label>
+                <CountryPicker
+                  label="Nationality / passport"
+                  value={answers.nationality}
+                  destinations={destinations}
+                  placeholder="Select nationality country"
+                  onChange={(name) => patch({ nationality: name })}
+                />
                 <div>
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                     Current residence
                   </p>
                   <div className="grid gap-2 sm:grid-cols-3">
                     {[
-                      { id: "qatar", label: "Living in Qatar" },
+                      { id: "qatar", label: "Qatar" },
                       { id: "gcc", label: "Other GCC" },
                       { id: "other", label: "Outside GCC" },
                     ].map((item) => (
-                      <OptionCard
+                      <OptionChip
                         key={item.id}
                         active={answers.residence === item.id}
                         title={item.label}
@@ -463,16 +477,16 @@ export function EligibilityAssessment({
                 </div>
                 <div>
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    Ideal timeline
+                    Timeline
                   </p>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {[
-                      { id: "urgent", label: "Urgent (under 30 days)" },
+                      { id: "urgent", label: "Under 30 days" },
                       { id: "1-3", label: "1 – 3 months" },
                       { id: "3-6", label: "3 – 6 months" },
                       { id: "6plus", label: "6+ months" },
                     ].map((item) => (
-                      <OptionCard
+                      <OptionChip
                         key={item.id}
                         active={answers.timeline === item.id}
                         title={item.label}
@@ -486,104 +500,93 @@ export function EligibilityAssessment({
 
             {step === 3 && (
               <div className="space-y-5">
-                <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    Document readiness
-                  </p>
-                  <div className="grid gap-2 sm:grid-cols-3">
-                    {[
-                      { id: "ready", label: "Mostly ready" },
-                      { id: "partial", label: "Partially ready" },
-                      { id: "starting", label: "Just starting" },
-                    ].map((item) => (
-                      <OptionCard
-                        key={item.id}
-                        active={answers.documentReady === item.id}
-                        title={item.label}
-                        onClick={() => patch({ documentReady: item.id })}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    Funds / sponsorship
-                  </p>
-                  <div className="grid gap-2 sm:grid-cols-3">
-                    {[
-                      { id: "strong", label: "Strong evidence" },
+                {[
+                  {
+                    key: "documentReady" as const,
+                    label: "Documents",
+                    options: [
+                      { id: "ready", label: "Ready" },
+                      { id: "partial", label: "Partial" },
+                      { id: "starting", label: "Starting" },
+                    ],
+                  },
+                  {
+                    key: "fundsReady" as const,
+                    label: "Funds",
+                    options: [
+                      { id: "strong", label: "Strong" },
                       { id: "moderate", label: "Moderate" },
-                      { id: "early", label: "Still building" },
-                    ].map((item) => (
-                      <OptionCard
-                        key={item.id}
-                        active={answers.fundsReady === item.id}
-                        title={item.label}
-                        onClick={() => patch({ fundsReady: item.id })}
-                      />
-                    ))}
+                      { id: "early", label: "Building" },
+                    ],
+                  },
+                  {
+                    key: "travelHistory" as const,
+                    label: "Travel history",
+                    options: [
+                      { id: "strong", label: "Multiple" },
+                      { id: "some", label: "Some" },
+                      { id: "none", label: "Limited" },
+                    ],
+                  },
+                ].map((group) => (
+                  <div key={group.key}>
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+                      {group.label}
+                    </p>
+                    <div className="grid gap-2 sm:grid-cols-3">
+                      {group.options.map((item) => (
+                        <OptionChip
+                          key={item.id}
+                          active={answers[group.key] === item.id}
+                          title={item.label}
+                          onClick={() => patch({ [group.key]: item.id })}
+                        />
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    International travel history
-                  </p>
-                  <div className="grid gap-2 sm:grid-cols-3">
-                    {[
-                      { id: "strong", label: "Multiple trips" },
-                      { id: "some", label: "Some travel" },
-                      { id: "none", label: "Limited / none" },
-                    ].map((item) => (
-                      <OptionCard
-                        key={item.id}
-                        active={answers.travelHistory === item.id}
-                        title={item.label}
-                        onClick={() => patch({ travelHistory: item.id })}
-                      />
-                    ))}
-                  </div>
-                </div>
+                ))}
               </div>
             )}
 
             {step === 4 && (
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block sm:col-span-1">
+                <label className="block">
                   <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                     Full name
                   </span>
                   <input
                     value={answers.name}
                     onChange={(e) => patch({ name: e.target.value })}
-                    className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3 text-sm outline-none focus:border-[#d4af37]"
+                    placeholder="Your name"
+                    className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3.5 text-sm outline-none focus:border-[#d4af37]"
                   />
                 </label>
-                <label className="block sm:col-span-1">
+                <label className="block">
                   <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    WhatsApp / phone / email
+                    WhatsApp / phone
                   </span>
                   <input
                     value={answers.contact}
                     onChange={(e) => patch({ contact: e.target.value })}
-                    placeholder="+974 … or email"
-                    className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3 text-sm outline-none focus:border-[#d4af37]"
+                    placeholder="+974 …"
+                    className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3.5 text-sm outline-none focus:border-[#d4af37]"
                   />
                 </label>
                 <label className="block sm:col-span-2">
                   <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    Anything else we should know? (optional)
+                    Note (optional)
                   </span>
                   <textarea
-                    rows={4}
+                    rows={3}
                     value={answers.notes}
                     onChange={(e) => patch({ notes: e.target.value })}
+                    placeholder="Anything important?"
                     className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3 text-sm outline-none focus:border-[#d4af37]"
                   />
                 </label>
-                <p className="sm:col-span-2 inline-flex items-start gap-2 rounded-xl bg-[#edf4f6] px-4 py-3 text-xs leading-6 text-slate-600">
+                <p className="sm:col-span-2 inline-flex items-start gap-2 rounded-xl bg-[#edf4f6] px-4 py-3 text-xs leading-5 text-slate-600">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#087d8c]" />
-                  Your answers generate a private readiness briefing. This is preparation guidance —
-                  not a visa guarantee.
+                  Preparation guidance only — not a visa guarantee.
                 </p>
               </div>
             )}
@@ -608,7 +611,7 @@ export function EligibilityAssessment({
               type="button"
               onClick={() => {
                 if (!canContinue()) {
-                  setError("Please complete this step to continue.");
+                  setError("Complete this step to continue.");
                   return;
                 }
                 setStep((s) => s + 1);
@@ -632,7 +635,7 @@ export function EligibilityAssessment({
                 </>
               ) : (
                 <>
-                  Get my briefing
+                  Get briefing
                   <Sparkles className="h-4 w-4" />
                 </>
               )}

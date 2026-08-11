@@ -1,3 +1,9 @@
+import {
+  ClipboardCheck,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
+
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { EligibilityAssessment } from "@/components/sections/eligibility-assessment";
@@ -12,7 +18,7 @@ export default async function EligibilityPage() {
       eyebrow: "Eligibility Check",
       title: "Discover the visa pathways that fit your profile.",
       description:
-        "Answer a few guided questions. We analyse your destination, purpose, and readiness — then share a clear briefing with next steps.",
+        "A short guided check. Clear score. Clear next step.",
       heroImage: pageHeroes.eligibility.image,
       heroAlt: pageHeroes.eligibility.alt,
     }),
@@ -26,14 +32,23 @@ export default async function EligibilityPage() {
 
   const destinations = [
     ...popular,
-    ...countries.filter((c) => !MENU_COUNTRY_SLUGS.includes(c.slug as (typeof MENU_COUNTRY_SLUGS)[number])),
+    ...countries.filter(
+      (c) => !MENU_COUNTRY_SLUGS.includes(c.slug as (typeof MENU_COUNTRY_SLUGS)[number])
+    ),
   ]
     .filter((c): c is NonNullable<typeof c> => Boolean(c))
     .map((c) => ({
       name: c.name,
       slug: c.slug,
-      flag: c.flag,
+      code: c.code,
+      flagImage: c.flagImage,
     }));
+
+  const highlights = [
+    { title: "Ask", text: "Quick guided steps", icon: ClipboardCheck },
+    { title: "Score", text: "Instant readiness flash", icon: Sparkles },
+    { title: "Talk", text: "WhatsApp or consult", icon: MessageCircle },
+  ];
 
   return (
     <>
@@ -45,31 +60,26 @@ export default async function EligibilityPage() {
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
       >
-        <div className="mb-10 grid gap-4 sm:grid-cols-3">
-          {[
-            {
-              title: "Guided questions",
-              text: "Destination, purpose, timeline, and readiness — no forms maze.",
-            },
-            {
-              title: "Instant briefing",
-              text: "Score, pathway fit, document focus, and clear next steps.",
-            },
-            {
-              title: "Human follow-up",
-              text: "Take your result to WhatsApp or book a free consultation.",
-            },
-          ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-[#073646]/10 bg-white/80 px-5 py-4"
-            >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                {item.title}
-              </p>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{item.text}</p>
-            </div>
-          ))}
+        <div className="mb-8 grid gap-3 sm:grid-cols-3">
+          {highlights.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="flex items-center gap-3 rounded-2xl border border-[#073646]/10 bg-white px-4 py-4 shadow-[0_10px_30px_rgba(7,54,70,0.04)]"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#073646] text-[#f5dfa1]">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+                    {item.title}
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#073646]">{item.text}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <EligibilityAssessment

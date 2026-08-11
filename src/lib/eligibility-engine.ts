@@ -233,7 +233,7 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
     headline = "This case needs careful scoping before any filing timeline is set.";
   }
 
-  const summary = `Based on your answers for ${purposeLabel.toLowerCase()} toward ${destination || "your destination"}, your readiness score is ${score}/100 (${tierLabel.toLowerCase()}). This is a preparation briefing — not an approval prediction. Final decisions always remain with the relevant embassy or immigration authority.`;
+  const summary = `Readiness ${score}/100 · ${tierLabel}. Preparation briefing only — embassies decide final outcomes.`;
 
   const nextSteps = [
     "Book a free consultation to validate pathway fit and missing evidence.",
