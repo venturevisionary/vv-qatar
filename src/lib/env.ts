@@ -4,6 +4,8 @@ const envSchema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
   AUTH_SECRET: z.string().min(1).optional(),
   AUTH_URL: z.string().url().optional(),
+  ADMIN_MASTER_KEY: z.string().min(8).optional(),
+  IMGBB_API_KEY: z.string().min(8).optional(),
   // Full URL (https://cal.com/user/event) or short link (user/event)
   CAL_COM_BOOKING_URL: z.string().min(1).optional(),
 });
@@ -12,6 +14,8 @@ export const env = envSchema.parse({
   DATABASE_URL: process.env.DATABASE_URL,
   AUTH_SECRET: process.env.AUTH_SECRET,
   AUTH_URL: process.env.AUTH_URL,
+  ADMIN_MASTER_KEY: process.env.ADMIN_MASTER_KEY,
+  IMGBB_API_KEY: process.env.IMGBB_API_KEY,
   CAL_COM_BOOKING_URL: process.env.CAL_COM_BOOKING_URL,
 });
 
@@ -38,7 +42,9 @@ function isPlaceholder(value: string) {
     lower.includes("your-username") ||
     lower.includes("your_username") ||
     lower.includes("your-event") ||
-    lower.includes("example")
+    lower.includes("example") ||
+    lower.includes("change-me") ||
+    lower.includes("xxxxxxxx")
   );
 }
 
@@ -64,7 +70,6 @@ export function getCalComBooking(): CalComBooking | null {
     }
   }
 
-  // Expect username/event-slug (optionally with team path segments)
   if (!calLink || !calLink.includes("/")) {
     return null;
   }
@@ -78,4 +83,29 @@ export function getCalComBooking(): CalComBooking | null {
 /** @deprecated Prefer getCalComBooking() */
 export function getCalComBookingUrl() {
   return getCalComBooking()?.bookingUrl ?? null;
+}
+
+export function getAdminMasterKey() {
+  const key = env.ADMIN_MASTER_KEY?.trim();
+  if (!key) return null;
+  const lower = key.toLowerCase();
+  // Reject only obvious example placeholders from .env.example
+  if (
+    lower.includes("replace-with") ||
+    lower.includes("your-master") ||
+    lower.includes("xxxxxxxx")
+  ) {
+    return null;
+  }
+  return key;
+}
+
+export function getImgbbApiKey() {
+  const key = env.IMGBB_API_KEY?.trim();
+  if (!key) return null;
+  const lower = key.toLowerCase();
+  if (lower.includes("replace-with") || lower.includes("xxxxxxxx") || lower.includes("your-")) {
+    return null;
+  }
+  return key;
 }

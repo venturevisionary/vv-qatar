@@ -36,13 +36,17 @@ import {
   aboutTeamIntro,
   aboutTrust,
   aboutWhy,
+  defaultAboutPageContent,
 } from "@/data/about";
 import { siteConfig } from "@/data/site";
+
+type AboutContent = typeof defaultAboutPageContent;
 
 type AboutPageProps = {
   mapsEmbedUrl: string;
   mapsUrl: string;
   whatsappNumber: string;
+  content?: AboutContent;
 };
 
 function Mobile({ children }: { children: ReactNode }) {
@@ -131,7 +135,19 @@ export function AboutPageView({
   mapsEmbedUrl,
   mapsUrl,
   whatsappNumber,
+  content,
 }: AboutPageProps) {
+  const hero = content?.hero ?? aboutHero;
+  const story = content?.story ?? aboutStory;
+  const founder = content?.founder ?? aboutFounder;
+  const teamIntro = content?.teamIntro ?? aboutTeamIntro;
+  const team = content?.team ?? aboutTeam;
+  const principles = content?.principles ?? aboutPrinciples;
+  const why = content?.why ?? aboutWhy;
+  const process = content?.process ?? aboutProcess;
+  const trust = content?.trust ?? aboutTrust;
+  const cta = content?.cta ?? aboutCta;
+
   const shouldReduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -158,8 +174,8 @@ export function AboutPageView({
           }
         >
           <Image
-            src={aboutHero.image}
-            alt={aboutHero.imageAlt}
+            src={hero.image}
+            alt={hero.imageAlt}
             fill
             priority
             className="object-cover"
@@ -195,7 +211,7 @@ export function AboutPageView({
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-eyebrow text-[#f5dfa1]"
             >
-              {aboutHero.eyebrow}
+              {hero.eyebrow}
             </motion.p>
             <motion.h1
               variants={shouldReduceMotion ? undefined : heroItem}
@@ -207,21 +223,21 @@ export function AboutPageView({
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-lead max-w-2xl text-xl text-[#f5dfa1] sm:text-2xl lg:text-[1.85rem]"
             >
-              <Mobile>{aboutHero.titleMobile}</Mobile>
-              <Desktop>{aboutHero.title}</Desktop>
+              <Mobile>{hero.titleMobile}</Mobile>
+              <Desktop>{hero.title}</Desktop>
             </motion.p>
             <motion.p
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-copy max-w-2xl text-slate-200"
             >
-              <Mobile>{aboutHero.descriptionMobile}</Mobile>
-              <Desktop>{aboutHero.description}</Desktop>
+              <Mobile>{hero.descriptionMobile}</Mobile>
+              <Desktop>{hero.description}</Desktop>
             </motion.p>
             <motion.p
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-copy hidden max-w-2xl text-slate-300 md:block"
             >
-              {aboutHero.supportLine}
+              {hero.supportLine}
             </motion.p>
 
             <motion.div
@@ -255,8 +271,8 @@ export function AboutPageView({
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-meta pt-1 text-slate-300"
             >
-              <Mobile>{aboutHero.trustLineMobile}</Mobile>
-              <Desktop>{aboutHero.trustLine}</Desktop>
+              <Mobile>{hero.trustLineMobile}</Mobile>
+              <Desktop>{hero.trustLine}</Desktop>
             </motion.p>
           </motion.div>
         </div>
@@ -266,27 +282,27 @@ export function AboutPageView({
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <Reveal className="space-y-3 sm:space-y-4 lg:sticky lg:top-28 lg:self-start">
-            <p className="type-eyebrow text-[#087d8c]">{aboutStory.eyebrow}</p>
+            <p className="type-eyebrow text-[#087d8c]">{story.eyebrow}</p>
             <h2 className="font-heading text-[1.75rem] sm:text-4xl">
-              <Mobile>{aboutStory.titleMobile}</Mobile>
-              <Desktop>{aboutStory.title}</Desktop>
+              <Mobile>{story.titleMobile}</Mobile>
+              <Desktop>{story.title}</Desktop>
             </h2>
             <motion.div
               className="inline-flex items-center gap-2 rounded-full border border-[#073646]/10 bg-white px-4 py-2 text-sm text-[#073646]"
               whileHover={{ scale: 1.03 }}
             >
               <Landmark className="h-4 w-4 text-[#d4af37]" />
-              Est. {aboutStory.established}
+              Est. {story.established}
             </motion.div>
           </Reveal>
 
           <div className="space-y-4 sm:space-y-5">
-            {aboutStory.paragraphsMobile.map((paragraph, index) => (
+            {story.paragraphsMobile.map((paragraph, index) => (
               <Reveal key={`m-${index}`} delay={index * 0.08} className="md:hidden">
                 <p className="type-copy text-slate-600">{paragraph}</p>
               </Reveal>
             ))}
-            {aboutStory.paragraphs.map((paragraph, index) => (
+            {story.paragraphs.map((paragraph, index) => (
               <Reveal
                 key={`d-${index}`}
                 delay={index * 0.08}
@@ -319,14 +335,14 @@ export function AboutPageView({
 
         <div className="relative mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:space-y-16 lg:px-8">
           <Reveal className="max-w-3xl space-y-3 sm:space-y-4">
-            <p className="type-eyebrow text-[#f5dfa1]">{aboutTeamIntro.eyebrow}</p>
+            <p className="type-eyebrow text-[#f5dfa1]">{teamIntro.eyebrow}</p>
             <h2 className="font-heading text-[1.75rem] sm:text-4xl lg:text-5xl">
-              <Mobile>{aboutTeamIntro.titleMobile}</Mobile>
-              <Desktop>{aboutTeamIntro.title}</Desktop>
+              <Mobile>{teamIntro.titleMobile}</Mobile>
+              <Desktop>{teamIntro.title}</Desktop>
             </h2>
             <p className="type-copy text-slate-300">
-              <Mobile>{aboutTeamIntro.descriptionMobile}</Mobile>
-              <Desktop>{aboutTeamIntro.description}</Desktop>
+              <Mobile>{teamIntro.descriptionMobile}</Mobile>
+              <Desktop>{teamIntro.description}</Desktop>
             </p>
           </Reveal>
 
@@ -339,23 +355,23 @@ export function AboutPageView({
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7, ease }}
               >
-                {aboutFounder.image ? (
+                {founder.image ? (
                   <Image
-                    src={aboutFounder.image}
-                    alt={`${aboutFounder.name}, ${aboutFounder.role}`}
+                    src={founder.image}
+                    alt={`${founder.name}, ${founder.role}`}
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 48vw"
                   />
                 ) : (
                   <PortraitPlaceholder
-                    initials={aboutFounder.initials}
+                    initials={founder.initials}
                     className="absolute inset-0"
                   />
                 )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent p-5 sm:p-6 lg:hidden">
                   <p className="type-eyebrow text-[#f5dfa1]">Founder</p>
-                  <p className="font-heading mt-1 text-2xl">{aboutFounder.name}</p>
+                  <p className="font-heading mt-1 text-2xl">{founder.name}</p>
                 </div>
               </motion.div>
 
@@ -368,28 +384,28 @@ export function AboutPageView({
               >
                 <div className="hidden lg:block">
                   <p className="type-eyebrow text-[#f5dfa1]">Founder Profile</p>
-                  <h3 className="font-heading mt-3 text-3xl">{aboutFounder.name}</h3>
+                  <h3 className="font-heading mt-3 text-3xl">{founder.name}</h3>
                   <p className="type-eyebrow mt-3 !tracking-[0.16em] text-[#d4af37]">
-                    {aboutFounder.role}
+                    {founder.role}
                   </p>
                 </div>
                 <div className="lg:hidden">
                   <p className="type-eyebrow !tracking-[0.14em] text-[#d4af37]">
-                    {aboutFounder.role}
+                    {founder.role}
                   </p>
                 </div>
 
                 <div className="space-y-4 border-l-2 border-[#d4af37]/50 pl-4 sm:pl-5">
                   <p className="type-copy text-slate-300 md:hidden">
-                    “{aboutFounder.quoteMobile}”
+                    “{founder.quoteMobile}”
                   </p>
-                  {aboutFounder.quote.map((paragraph, index) => (
+                  {founder.quote.map((paragraph, index) => (
                     <p
                       key={paragraph.slice(0, 40)}
                       className="type-copy hidden text-slate-300 md:block"
                     >
                       {index === 0 ? `“${paragraph}` : paragraph}
-                      {index === aboutFounder.quote.length - 1 ? "”" : ""}
+                      {index === founder.quote.length - 1 ? "”" : ""}
                     </p>
                   ))}
                 </div>
@@ -409,7 +425,7 @@ export function AboutPageView({
             </Reveal>
 
             <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-              {aboutTeam.map((member, index) => (
+              {team.map((member, index) => (
                 <Reveal key={member.id} delay={index * 0.08} variant="scale">
                   <motion.article
                     className="flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.05] sm:rounded-[1.5rem]"
@@ -474,7 +490,7 @@ export function AboutPageView({
         </Reveal>
 
         <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-          {aboutPrinciples.map((principle, index) => (
+          {principles.map((principle, index) => (
             <Reveal key={principle.title} delay={index * 0.07} variant="up">
               <motion.div
                 className="h-full border-t-2 border-[#d4af37] bg-white/70 px-4 py-5 sm:px-5 sm:py-6"
@@ -507,19 +523,19 @@ export function AboutPageView({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <Reveal className="space-y-3 sm:space-y-4 lg:sticky lg:top-28 lg:self-start">
-              <p className="type-eyebrow text-[#087d8c]">{aboutWhy.eyebrow}</p>
+              <p className="type-eyebrow text-[#087d8c]">{why.eyebrow}</p>
               <h2 className="font-heading text-[1.75rem] sm:text-4xl">
-                <Mobile>{aboutWhy.titleMobile}</Mobile>
-                <Desktop>{aboutWhy.title}</Desktop>
+                <Mobile>{why.titleMobile}</Mobile>
+                <Desktop>{why.title}</Desktop>
               </h2>
               <p className="type-copy text-slate-600">
-                <Mobile>{aboutWhy.descriptionMobile}</Mobile>
-                <Desktop>{aboutWhy.description}</Desktop>
+                <Mobile>{why.descriptionMobile}</Mobile>
+                <Desktop>{why.description}</Desktop>
               </p>
             </Reveal>
 
             <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-              {aboutWhy.reasons.map((reason, index) => (
+              {why.reasons.map((reason, index) => (
                 <Reveal key={reason.title} delay={index * 0.05} variant="scale">
                   <motion.article
                     className="h-full rounded-[1.25rem] border border-[#073646]/8 bg-[#edf4f6] p-4 sm:rounded-[1.35rem] sm:p-5"
@@ -562,14 +578,14 @@ export function AboutPageView({
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <Reveal className="mx-auto max-w-3xl space-y-3 text-center sm:space-y-4">
-          <p className="type-eyebrow text-[#087d8c]">{aboutProcess.eyebrow}</p>
+          <p className="type-eyebrow text-[#087d8c]">{process.eyebrow}</p>
           <h2 className="font-heading text-[1.75rem] sm:text-4xl">
-            <Mobile>{aboutProcess.titleMobile}</Mobile>
-            <Desktop>{aboutProcess.title}</Desktop>
+            <Mobile>{process.titleMobile}</Mobile>
+            <Desktop>{process.title}</Desktop>
           </h2>
           <p className="type-copy text-slate-600">
-            <Mobile>{aboutProcess.descriptionMobile}</Mobile>
-            <Desktop>{aboutProcess.description}</Desktop>
+            <Mobile>{process.descriptionMobile}</Mobile>
+            <Desktop>{process.description}</Desktop>
           </p>
         </Reveal>
 
@@ -582,7 +598,7 @@ export function AboutPageView({
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1.1, ease }}
           />
-          {aboutProcess.steps.map((step, index) => (
+          {process.steps.map((step, index) => (
             <Reveal key={step.number} delay={index * 0.08} variant="left">
               <div className="relative flex gap-3.5 pl-1">
                 <motion.span
@@ -621,7 +637,7 @@ export function AboutPageView({
             transition={{ duration: 1.1, ease }}
           />
           <div className="grid grid-cols-5 gap-4">
-            {aboutProcess.steps.map((step, index) => (
+            {process.steps.map((step, index) => (
               <Reveal key={step.number} delay={index * 0.08} variant="up">
                 <div className="relative flex flex-col items-center text-center">
                   <motion.span
@@ -654,8 +670,8 @@ export function AboutPageView({
             </Link>
           </motion.div>
           <p className="type-meta max-w-3xl text-center text-slate-500">
-            <Mobile>{aboutProcess.noteMobile}</Mobile>
-            <Desktop>{aboutProcess.note}</Desktop>
+            <Mobile>{process.noteMobile}</Mobile>
+            <Desktop>{process.note}</Desktop>
           </p>
         </Reveal>
       </section>
@@ -664,14 +680,14 @@ export function AboutPageView({
       <section className="bg-[#041f29] py-12 text-white sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:space-y-10 lg:px-8">
           <Reveal className="max-w-3xl space-y-3 sm:space-y-4">
-            <p className="type-eyebrow text-[#f5dfa1]">{aboutTrust.eyebrow}</p>
+            <p className="type-eyebrow text-[#f5dfa1]">{trust.eyebrow}</p>
             <h2 className="font-heading text-[1.75rem] sm:text-4xl">
-              <Mobile>{aboutTrust.titleMobile}</Mobile>
-              <Desktop>{aboutTrust.title}</Desktop>
+              <Mobile>{trust.titleMobile}</Mobile>
+              <Desktop>{trust.title}</Desktop>
             </h2>
             <p className="type-copy text-slate-300">
-              <Mobile>{aboutTrust.descriptionMobile}</Mobile>
-              <Desktop>{aboutTrust.description}</Desktop>
+              <Mobile>{trust.descriptionMobile}</Mobile>
+              <Desktop>{trust.description}</Desktop>
             </p>
           </Reveal>
 
@@ -681,24 +697,24 @@ export function AboutPageView({
                 <div className="space-y-3 p-5 sm:p-7">
                   <div className="inline-flex items-center gap-2 text-[#f5dfa1]">
                     <MapPin className="h-4 w-4" />
-                    <p className="type-eyebrow">{aboutTrust.office.title}</p>
+                    <p className="type-eyebrow">{trust.office.title}</p>
                   </div>
                   <p className="type-copy text-slate-300">
-                    <Mobile>{aboutTrust.office.descriptionMobile}</Mobile>
-                    <Desktop>{aboutTrust.office.description}</Desktop>
+                    <Mobile>{trust.office.descriptionMobile}</Mobile>
+                    <Desktop>{trust.office.description}</Desktop>
                   </p>
                   <div className="space-y-1 text-sm text-white">
-                    {aboutTrust.office.lines.map((line) => (
+                    {trust.office.lines.map((line) => (
                       <p key={line}>{line}</p>
                     ))}
                   </div>
                   <p className="hidden text-sm font-medium text-[#d4af37] sm:block">
-                    {aboutTrust.office.mapLabel}
+                    {trust.office.mapLabel}
                   </p>
                 </div>
                 <div className="relative h-48 w-full sm:h-64">
                   <iframe
-                    title={aboutTrust.office.mapLabel}
+                    title={trust.office.mapLabel}
                     src={mapsEmbedUrl}
                     className="absolute inset-0 h-full w-full border-0"
                     loading="lazy"
@@ -725,12 +741,12 @@ export function AboutPageView({
                   <div className="inline-flex items-center gap-2 text-[#f5dfa1]">
                     <Building2 className="h-4 w-4" />
                     <p className="type-eyebrow">
-                      <Mobile>{aboutTrust.business.titleMobile}</Mobile>
-                      <Desktop>{aboutTrust.business.title}</Desktop>
+                      <Mobile>{trust.business.titleMobile}</Mobile>
+                      <Desktop>{trust.business.title}</Desktop>
                     </p>
                   </div>
                   <dl className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
-                    {aboutTrust.business.rows.map((row) => (
+                    {trust.business.rows.map((row) => (
                       <div
                         key={row.label}
                         className="flex flex-col gap-0.5 border-b border-white/10 pb-2.5 last:border-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:pb-3"
@@ -760,7 +776,7 @@ export function AboutPageView({
                     <p className="type-eyebrow">Our Commitment</p>
                   </div>
                   <div className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4">
-                    {aboutTrust.commitments.map((item, index) => (
+                    {trust.commitments.map((item, index) => (
                       <motion.div
                         key={item.title}
                         initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -856,18 +872,18 @@ export function AboutPageView({
           className="relative mx-auto max-w-3xl space-y-4 px-4 text-center sm:space-y-5 sm:px-6"
           variant="blur"
         >
-          <p className="type-eyebrow text-[#087d8c]">{aboutCta.eyebrow}</p>
+          <p className="type-eyebrow text-[#087d8c]">{cta.eyebrow}</p>
           <h2 className="font-heading text-[1.85rem] sm:text-4xl lg:text-5xl">
-            <Mobile>{aboutCta.titleMobile}</Mobile>
-            <Desktop>{aboutCta.title}</Desktop>
+            <Mobile>{cta.titleMobile}</Mobile>
+            <Desktop>{cta.title}</Desktop>
           </h2>
           <p className="type-copy text-slate-600">
-            <Mobile>{aboutCta.descriptionMobile}</Mobile>
-            <Desktop>{aboutCta.description}</Desktop>
+            <Mobile>{cta.descriptionMobile}</Mobile>
+            <Desktop>{cta.description}</Desktop>
           </p>
           <p className="font-heading text-base text-[#073646] sm:text-xl">
-            <Mobile>{aboutCta.supportLineMobile}</Mobile>
-            <Desktop>{aboutCta.supportLine}</Desktop>
+            <Mobile>{cta.supportLineMobile}</Mobile>
+            <Desktop>{cta.supportLine}</Desktop>
           </p>
 
           <div className="flex flex-col justify-center gap-3 pt-1 sm:flex-row sm:gap-4 sm:pt-2">
@@ -895,8 +911,8 @@ export function AboutPageView({
           </div>
 
           <p className="type-meta pt-1 text-slate-500">
-            <Mobile>{aboutCta.trustLineMobile}</Mobile>
-            <Desktop>{aboutCta.trustLine}</Desktop>
+            <Mobile>{cta.trustLineMobile}</Mobile>
+            <Desktop>{cta.trustLine}</Desktop>
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-sm text-slate-500 sm:gap-4 sm:pt-4">

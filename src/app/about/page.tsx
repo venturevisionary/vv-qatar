@@ -1,10 +1,14 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AboutPageView } from "@/components/sections/about-page";
-import { getGlobalContent } from "@/lib/content";
+import { defaultAboutPageContent } from "@/data/about";
+import { getGlobalContent, getSiteSetting } from "@/lib/content";
 
 export default async function AboutPage() {
-  const { officeLocations, siteConfig } = await getGlobalContent();
+  const [{ officeLocations, siteConfig }, aboutContent] = await Promise.all([
+    getGlobalContent(),
+    getSiteSetting("aboutPage", defaultAboutPageContent),
+  ]);
   const office = officeLocations[0];
   const mapsEmbedUrl =
     office?.mapsEmbedUrl ||
@@ -15,6 +19,7 @@ export default async function AboutPage() {
     <>
       <SiteHeader />
       <AboutPageView
+        content={aboutContent}
         mapsEmbedUrl={mapsEmbedUrl}
         mapsUrl={office?.mapsUrl || siteConfig.mapsUrl}
         whatsappNumber={siteConfig.whatsappNumber}

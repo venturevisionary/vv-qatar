@@ -1,6 +1,7 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { siteConfig } from "@/data/site";
@@ -17,7 +18,13 @@ export function FloatingWhatsAppButton({
   whatsappNumber = siteConfig.whatsappNumber,
   message = DEFAULT_MESSAGE,
 }: FloatingWhatsAppButtonProps) {
+  const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -34,7 +41,6 @@ export function FloatingWhatsAppButton({
         whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
       >
-        {/* Soft pulse ring */}
         {!shouldReduceMotion && (
           <span
             aria-hidden
@@ -49,7 +55,6 @@ export function FloatingWhatsAppButton({
           <MessageCircle className="h-7 w-7 fill-white stroke-white sm:h-8 sm:w-8" />
         </span>
 
-        {/* Desktop label */}
         <span className="ml-0 max-w-0 overflow-hidden whitespace-nowrap rounded-full bg-[#073646] text-sm font-semibold text-white opacity-0 shadow-[0_10px_28px_rgba(7,54,70,0.28)] transition-all duration-300 group-hover:ml-3 group-hover:max-w-[11rem] group-hover:px-4 group-hover:py-2.5 group-hover:opacity-100">
           Chat on WhatsApp
         </span>

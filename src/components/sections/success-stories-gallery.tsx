@@ -50,7 +50,7 @@ function StoryCard({ story }: { story: SuccessStory }) {
         <h3 className="font-heading text-2xl text-white">{story.name}</h3>
         <p className="mt-1 text-sm font-semibold text-[#f5d878]">{story.visaType}</p>
         <p className="type-meta mt-3 line-clamp-2 text-slate-200">
-          {story.story}
+          {story.story.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}
         </p>
       </div>
     </motion.article>

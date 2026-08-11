@@ -322,3 +322,17 @@ export const aboutCta = {
     "Qatar-based support • Transparent guidance • Your visa decision remains with the relevant embassy or authority",
   trustLineMobile: "Qatar-based • Transparent • Embassy decides",
 };
+
+/** Full About page payload — editable via SiteSetting key `aboutPage` in admin. */
+export const defaultAboutPageContent = {
+  hero: aboutHero,
+  story: aboutStory,
+  founder: aboutFounder,
+  teamIntro: aboutTeamIntro,
+  team: aboutTeam,
+  principles: aboutPrinciples,
+  why: aboutWhy,
+  process: aboutProcess,
+  trust: aboutTrust,
+  cta: aboutCta,
+};

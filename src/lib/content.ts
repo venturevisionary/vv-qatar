@@ -4,11 +4,13 @@ import type {
 } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import {
   allCountries,
   type DirectoryCountry,
   homePreviewCountries,
   menuCountries,
+  SOVEREIGN_COUNTRY_SLUGS,
 } from "@/lib/countries";
 import {
   blogArticles as staticBlogArticles,
@@ -303,8 +305,16 @@ function mapCountry(country: DatabaseCountry): DirectoryCountry {
 export async function getCountries(): Promise<DirectoryCountry[]> {
   return databaseOrFallback(
     async () => {
+      await prisma.country.deleteMany({
+        where: {
+          slug: { notIn: Array.from(SOVEREIGN_COUNTRY_SLUGS) },
+        },
+      });
       const records = await prisma.country.findMany({ orderBy: { order: "asc" } });
-      return records.length > 0 ? records.map(mapCountry) : allCountries;
+      const mapped = records.map(mapCountry).filter((country) =>
+        SOVEREIGN_COUNTRY_SLUGS.has(country.slug)
+      );
+      return mapped.length > 0 ? mapped : allCountries;
     },
     allCountries
   );
@@ -313,6 +323,9 @@ export async function getCountries(): Promise<DirectoryCountry[]> {
 export async function getCountry(
   slug: string
 ): Promise<DirectoryCountry | undefined> {
+  if (!SOVEREIGN_COUNTRY_SLUGS.has(slug)) {
+    return undefined;
+  }
   const fallback = allCountries.find((country) => country.slug === slug);
   return databaseOrFallback(
     async () => {
@@ -321,6 +334,18 @@ export async function getCountry(
     },
     fallback
   );
+}
+
+/** Remove territories left from older ~250-country seeds (keeps UN/sovereign only). */
+export async function pruneNonSovereignCountries() {
+  return databaseOrFallback(async () => {
+    const result = await prisma.country.deleteMany({
+      where: {
+        slug: { notIn: Array.from(SOVEREIGN_COUNTRY_SLUGS) },
+      },
+    });
+    return result.count;
+  }, 0);
 }
 
 export async function getPopularCountries(limit?: number) {
@@ -443,7 +468,7 @@ export async function getSuccessStories(): Promise<SuccessStoryContent[]> {
 export type BlogCardContent = BlogArticle;
 
 function estimateReadTime(content: string) {
-  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  const words = stripHtml(content).split(/\s+/).filter(Boolean).length;
   return `${Math.max(3, Math.ceil(words / 180))} min`;
 }
 
@@ -469,11 +494,7 @@ function mapBlogPost(
     title: post.title,
     slug: post.slug,
     category: post.category?.name ?? matched?.category ?? "Visa Guide",
-    excerpt:
-      matched?.excerpt ??
-      (post.content.length > 140
-        ? `${post.content.slice(0, 140).trim()}…`
-        : post.content),
+    excerpt: matched?.excerpt ?? excerptFromHtml(post.content),
     image: post.coverImage ?? matched?.image ?? fallback[0]?.image ?? "",
     region: regionTag ?? matched?.region ?? "Global",
     readTime: matched?.readTime ?? estimateReadTime(post.content),
