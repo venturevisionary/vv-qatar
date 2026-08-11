@@ -8,6 +8,10 @@ type RawCountry = {
   capital?: string[];
   region?: string;
   subregion?: string;
+  /** UN member state (official roster ≈ 193). */
+  unMember?: boolean;
+  /** Sovereign / independent country flag from world-countries. */
+  independent?: boolean;
   name?: {
     common?: string;
   };
@@ -47,7 +51,15 @@ function flagFromCode(code: string) {
     .join("");
 }
 
-export const allCountries: DirectoryCountry[] = (rawCountries as RawCountry[])
+/**
+ * Sovereign countries people recognize — UN members / independent states.
+ * Excludes territories (Aruba, Bermuda, Antarctica, etc.) from the full ~250 list.
+ */
+const sovereignRaw = (rawCountries as RawCountry[]).filter(
+  (country) => country.unMember === true || country.independent === true
+);
+
+export const allCountries: DirectoryCountry[] = sovereignRaw
   .map((country) => {
     const name = country.name?.common ?? "Unknown";
     const code = country.cca2 ?? country.cca3 ?? "XX";
@@ -107,3 +119,7 @@ export const homePreviewCountries = menuCountries.slice(0, 8);
 export const countryRegions = Array.from(
   new Set(allCountries.map((country) => country.region))
 ).sort();
+
+export const SOVEREIGN_COUNTRY_SLUGS = new Set(
+  allCountries.map((country) => country.slug)
+);

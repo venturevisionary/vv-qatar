@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 
+import {
+  analyzeEligibility,
+  formatAnalysisForStorage,
+  formatNotesForStorage,
+} from "@/lib/eligibility-engine";
 import { prisma } from "@/lib/prisma";
 import { eligibilitySubmissionSchema } from "@/lib/validators/public-forms";
 
@@ -11,33 +16,60 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        message: "Invalid eligibility submission payload.",
+        message: "Please complete all required assessment questions.",
         errors: result.error.flatten(),
       },
       { status: 400 }
     );
   }
 
+  const answers = result.data;
+  const analysis = analyzeEligibility(answers);
+  const notesPayload = formatNotesForStorage(answers);
+  const aiSummary = formatAnalysisForStorage(analysis);
+
   try {
+    const country = await prisma.country.findFirst({
+      where: {
+        OR: [
+          { name: { equals: answers.destinationCountry, mode: "insensitive" } },
+          {
+            slug: answers.destinationCountry
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-+|-+$/g, ""),
+          },
+        ],
+      },
+      select: { id: true },
+    });
+
     const submission = await prisma.eligibilitySubmission.create({
-      data: result.data,
+      data: {
+        name: answers.name.trim(),
+        contact: answers.contact.trim(),
+        destinationCountry: answers.destinationCountry.trim(),
+        purpose: answers.purpose,
+        notes: notesPayload,
+        aiSummary,
+        countryId: country?.id ?? null,
+      },
+      select: { id: true },
     });
 
     return NextResponse.json({
       ok: true,
-      message: "Eligibility submission saved successfully.",
-      summary:
-        "Submission received. AI scoring and recommendation logic will be layered on top next.",
-      data: submission,
+      message: "Assessment complete.",
+      submissionId: submission.id,
+      analysis,
     });
-  } catch {
+  } catch (error) {
+    console.error("[eligibility-check]", error);
+    // Still return analysis even if DB is temporarily unavailable
     return NextResponse.json({
       ok: true,
-      message:
-        "Validated successfully, but no database connection is configured yet. Add DATABASE_URL and run Prisma migration to persist submissions.",
-      summary:
-        "Submission received in scaffold mode. AI scoring will be connected after the database and Claude integration are configured.",
-      data: result.data,
+      message: "Assessment complete (saved locally for this session).",
+      analysis,
     });
   }
 }

@@ -13,7 +13,13 @@ export const eligibilitySubmissionSchema = z.object({
   name: z.string().min(2).max(80),
   contact: z.string().min(5).max(120),
   destinationCountry: z.string().min(2).max(80),
-  purpose: z.string().min(2).max(80),
+  purpose: z.enum(["study", "visit", "work", "family", "migration", "business"]),
+  nationality: z.string().min(2).max(80),
+  residence: z.enum(["qatar", "gcc", "other"]),
+  timeline: z.enum(["urgent", "1-3", "3-6", "6plus"]),
+  documentReady: z.enum(["ready", "partial", "starting"]),
+  fundsReady: z.enum(["strong", "moderate", "early"]),
+  travelHistory: z.enum(["strong", "some", "none"]),
   notes: z.string().max(1500).optional(),
 });
 

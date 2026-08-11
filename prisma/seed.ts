@@ -28,6 +28,7 @@ import { visaCategories } from "../src/data/visa-types";
 import {
   allCountries,
   MENU_COUNTRY_SLUGS,
+  SOVEREIGN_COUNTRY_SLUGS,
   toSlug,
 } from "../src/lib/countries";
 
@@ -314,6 +315,13 @@ async function main() {
       },
     })
   );
+
+  // Drop territories / non-UN entries left from older full ~250 seeds
+  await prisma.country.deleteMany({
+    where: {
+      slug: { notIn: Array.from(SOVEREIGN_COUNTRY_SLUGS) },
+    },
+  });
 
   const countries = await prisma.country.findMany({
     select: { id: true, name: true, slug: true },
