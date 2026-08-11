@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -19,7 +20,7 @@ const primaryItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/services", label: "Services", icon: BriefcaseBusiness },
   { href: "/countries", label: "Countries", icon: Globe2 },
-];
+] as const;
 
 const moreItems = [
   { href: "/about", label: "About Us", icon: Info },
@@ -27,41 +28,57 @@ const moreItems = [
   { href: "/blog", label: "News & Blog", icon: Newspaper },
   { href: "/embassies", label: "Embassies", icon: Building2 },
   { href: "/contact", label: "Contact", icon: Mail },
-];
+] as const;
+
+function isActivePath(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function MobileBottomNav() {
+  const pathname = usePathname() || "/";
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const moreActive = moreItems.some((item) => isActivePath(pathname, item.href));
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
-      <div className="relative w-full pb-[env(safe-area-inset-bottom)]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(7,54,70,0.18))]" />
+
+      <div className="relative mx-auto w-full max-w-lg px-3 pb-[max(0.55rem,env(safe-area-inset-bottom))] pt-1">
         <AnimatePresence>
           {isMoreOpen ? (
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.94 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              exit={{ opacity: 0, y: 10, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              className="absolute bottom-[calc(100%+10px)] right-3 w-56 origin-bottom-right overflow-hidden rounded-3xl border border-[#d4af37]/30 bg-[#073646]/98 p-2 shadow-[0_20px_55px_rgba(3,29,38,0.35)] backdrop-blur-xl"
+              className="absolute bottom-[calc(100%+8px)] right-3 w-[min(15.5rem,calc(100vw-1.5rem))] origin-bottom-right overflow-hidden rounded-[1.35rem] border border-[#d4af37]/35 bg-[#073646]/97 p-2 shadow-[0_22px_60px_rgba(3,29,38,0.4)] backdrop-blur-xl"
             >
-              {moreItems.map((item, index) => (
-                <motion.div
-                  key={item.href}
-                  initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.045 }}
-                >
-                  <Link
-                    href={item.href}
-                    onClick={() => setIsMoreOpen(false)}
-                    className="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-white hover:bg-[#087d8c]/50 hover:text-[#f5dfa1]"
+              {moreItems.map((item, index) => {
+                const active = isActivePath(pathname, item.href);
+                return (
+                  <motion.div
+                    key={item.href}
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.04 }}
                   >
-                    <item.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
-                    {item.label}
-                  </Link>
-                </motion.div>
-              ))}
+                    <Link
+                      href={item.href}
+                      onClick={() => setIsMoreOpen(false)}
+                      className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-semibold transition ${
+                        active
+                          ? "bg-[#d4af37]/15 text-[#f5dfa1]"
+                          : "text-white hover:bg-[#087d8c]/45 hover:text-[#f5dfa1]"
+                      }`}
+                    >
+                      <item.icon className="h-4 w-4 text-[#d4af37]" aria-hidden="true" />
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
               <Link
                 href="/eligibility"
                 onClick={() => setIsMoreOpen(false)}
@@ -73,90 +90,62 @@ export function MobileBottomNav() {
           ) : null}
         </AnimatePresence>
 
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 390 92"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_-10px_28px_rgba(3,29,38,0.45)]"
-        >
-          <defs>
-            <linearGradient id="mobile-dock-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0a5665" stopOpacity="0.98" />
-              <stop offset="48%" stopColor="#073f50" stopOpacity="0.99" />
-              <stop offset="100%" stopColor="#052e3c" />
-            </linearGradient>
-            <linearGradient id="mobile-dock-stroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#d4af37" stopOpacity="0.18" />
-              <stop offset="22%" stopColor="#f5dfa1" stopOpacity="0.55" />
-              <stop offset="50%" stopColor="#d4af37" stopOpacity="0.3" />
-              <stop offset="78%" stopColor="#f5dfa1" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#d4af37" stopOpacity="0.18" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 18C0 8 8 1 18 1H146C157 1 162 5 167 14C173 24 181 28 195 28C209 28 217 24 223 14C228 5 233 1 244 1H372C382 1 390 8 390 18V92H0V18Z"
-            fill="url(#mobile-dock-fill)"
-            stroke="url(#mobile-dock-stroke)"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M18 5H145C154 5 158 8 163 17"
-            fill="none"
-            stroke="#ffffff"
-            strokeLinecap="round"
-            strokeOpacity="0.1"
-          />
-          <path
-            d="M227 17C232 8 236 5 245 5H372"
-            fill="none"
-            stroke="#ffffff"
-            strokeLinecap="round"
-            strokeOpacity="0.1"
-          />
-        </svg>
-
         <nav
           aria-label="Mobile navigation"
-          className="relative grid grid-cols-4 px-1 py-2.5 sm:px-2 sm:py-3"
+          className="relative grid grid-cols-4 gap-1 rounded-[1.55rem] border border-[#d4af37]/25 bg-[#073646]/96 px-1.5 py-2 shadow-[0_-8px_36px_rgba(3,29,38,0.35)] backdrop-blur-xl"
         >
-          {primaryItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group flex min-w-0 flex-col items-center gap-1 text-[10px] font-semibold text-slate-100 sm:gap-1.5 sm:text-[11px]"
-            >
-              <motion.span
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.88 }}
-                whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.04 }}
-                transition={{ type: "spring", stiffness: 430, damping: 22 }}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/25 bg-gradient-to-b from-[#0b6471] to-[#073646] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] group-hover:border-[#d4af37] group-hover:text-[#f5dfa1] sm:h-11 sm:w-11"
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,#f5dfa1,transparent)] opacity-70"
+          />
+
+          {primaryItems.map((item) => {
+            const active = isActivePath(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
+                  active ? "text-[#f5dfa1]" : "text-slate-200/90"
+                }`}
               >
-                <item.icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
-              </motion.span>
-              <span className="truncate">{item.label}</span>
-            </Link>
-          ))}
+                <motion.span
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+                    active
+                      ? "border-[#d4af37] bg-[linear-gradient(180deg,#0b7582,#073646)] text-[#f5dfa1] shadow-[0_8px_20px_rgba(212,175,55,0.22)]"
+                      : "border-white/10 bg-white/5 text-white"
+                  }`}
+                >
+                  <item.icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+                </motion.span>
+                <span className="truncate leading-none">{item.label}</span>
+              </Link>
+            );
+          })}
 
           <button
             type="button"
             aria-expanded={isMoreOpen}
             aria-label="Open more navigation options"
             onClick={() => setIsMoreOpen((open) => !open)}
-            className="group flex min-w-0 flex-col items-center gap-1 text-[10px] font-semibold text-slate-100 sm:gap-1.5 sm:text-[11px]"
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
+              isMoreOpen || moreActive ? "text-[#f5dfa1]" : "text-slate-200/90"
+            }`}
           >
             <motion.span
-              animate={isMoreOpen && !shouldReduceMotion ? { rotate: 90, scale: 1.06 } : {}}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.88 }}
-              transition={{ type: "spring", stiffness: 430, damping: 22 }}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border bg-gradient-to-b from-[#0b6471] to-[#073646] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] sm:h-11 sm:w-11 ${
-                isMoreOpen
-                  ? "border-[#d4af37] text-[#f5dfa1]"
-                  : "border-[#d4af37]/25 group-hover:border-[#d4af37] group-hover:text-[#f5dfa1]"
+              animate={isMoreOpen && !shouldReduceMotion ? { rotate: 90 } : { rotate: 0 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 420, damping: 24 }}
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+                isMoreOpen || moreActive
+                  ? "border-[#d4af37] bg-[linear-gradient(180deg,#0b7582,#073646)] text-[#f5dfa1] shadow-[0_8px_20px_rgba(212,175,55,0.22)]"
+                  : "border-white/10 bg-white/5 text-white"
               }`}
             >
-              <CircleEllipsis className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.8} aria-hidden="true" />
+              <CircleEllipsis className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
             </motion.span>
-            <span>More</span>
+            <span className="leading-none">More</span>
           </button>
         </nav>
       </div>

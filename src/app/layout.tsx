@@ -47,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[var(--background)] pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">
+      <body className="flex min-h-full flex-col bg-[var(--background)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">
         {children}
         <FloatingWhatsAppButton />
       </body>
