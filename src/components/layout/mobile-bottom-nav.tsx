@@ -6,7 +6,6 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   BriefcaseBusiness,
-  Building2,
   CircleEllipsis,
   FileCheck2,
   Globe2,
@@ -14,6 +13,7 @@ import {
   Info,
   Mail,
   Newspaper,
+  Sparkles,
 } from "lucide-react";
 
 const primaryItems = [
@@ -26,7 +26,7 @@ const moreItems = [
   { href: "/about", label: "About Us", icon: Info },
   { href: "/visa-types", label: "Visa Types", icon: FileCheck2 },
   { href: "/blog", label: "News & Blog", icon: Newspaper },
-  { href: "/embassies", label: "Embassies", icon: Building2 },
+  { href: "/career", label: "Career", icon: Sparkles },
   { href: "/contact", label: "Contact", icon: Mail },
 ] as const;
 

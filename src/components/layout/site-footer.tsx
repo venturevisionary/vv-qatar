@@ -257,6 +257,18 @@ export async function SiteFooter() {
                 Visa Types
               </Link>
               <Link
+                href="/career"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Career
+              </Link>
+              <Link
+                href="/embassies"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Embassies
+              </Link>
+              <Link
                 href="/contact"
                 className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
               >

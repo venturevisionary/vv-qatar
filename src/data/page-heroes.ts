@@ -39,4 +39,9 @@ export const pageHeroes = {
       "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85",
     alt: "Consultant reviewing an application and eligibility documents",
   },
+  career: {
+    image:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=85",
+    alt: "Professional team collaborating in a modern Doha office",
+  },
 } as const;
