@@ -9,7 +9,7 @@ const navItems = [
   { href: "/services", label: "Services" },
   { href: "/visa-types", label: "Visa Types" },
   { href: "/blog", label: "News" },
-  { href: "/embassies", label: "Embassies" },
+  { href: "/career", label: "Career" },
   { href: "/contact", label: "Contact" },
 ];
 
