@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { EmbassyDetailView } from "@/components/shared/embassy-detail-view";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { getCountries, getCountry, getEmbassy } from "@/lib/content";
+import { getCountry, getEmbassy, getEmbassyDirectory } from "@/lib/content";
 
 export default async function EmbassyDetailPage({
   params,
@@ -16,7 +16,7 @@ export default async function EmbassyDetailPage({
     getEmbassy(slug),
   ]);
 
-  if (!country) {
+  if (!country || !embassy) {
     notFound();
   }
 
@@ -30,6 +30,6 @@ export default async function EmbassyDetailPage({
 }
 
 export async function generateStaticParams() {
-  const countries = await getCountries();
-  return countries.map((country) => ({ slug: country.slug }));
+  const embassies = await getEmbassyDirectory();
+  return embassies.map((country) => ({ slug: country.slug }));
 }

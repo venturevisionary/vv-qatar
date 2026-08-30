@@ -27,7 +27,7 @@ const tabItems = [
   { id: "services", label: "Services Offered" },
   { id: "consular", label: "Consular Information" },
   { id: "location", label: "Location Map" },
-  { id: "hours", label: "Working Hours" },
+  { id: "hours", label: "Opening Hours" },
 ];
 
 function toPrettyOfficialName(countryName: string) {
@@ -91,22 +91,24 @@ function DetailRow({
   href?: string;
 }) {
   return (
-    <div className="border-t border-[#073646]/10 py-5 first:border-t-0 first:pt-0">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#087d8c]">
+    <div className="border-t border-[#073646]/10 py-5 first:border-t-0 first:pt-0 sm:py-6">
+      <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#087d8c] sm:text-[13px]">
         {label}
       </p>
       {href ? (
         <a
           href={href}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 inline-flex items-center gap-2 text-sm text-[#073646] underline decoration-[#d4af37]/70 underline-offset-4"
+          target={href.startsWith("mailto:") || href.startsWith("tel:") ? undefined : "_blank"}
+          rel={href.startsWith("http") ? "noreferrer" : undefined}
+          className="mt-2 inline-flex items-center gap-2 text-base font-semibold leading-7 text-[#073646] underline decoration-[#d4af37]/80 underline-offset-4 sm:text-lg sm:leading-8"
         >
           {value}
-          <SquareArrowOutUpRight className="h-4 w-4" />
+          {href.startsWith("http") ? <SquareArrowOutUpRight className="h-4 w-4 shrink-0" /> : null}
         </a>
       ) : (
-        <p className="mt-3 text-sm leading-7 text-slate-700">{value}</p>
+        <p className="mt-2 text-base font-semibold leading-7 text-[#073646] sm:text-lg sm:leading-8">
+          {value}
+        </p>
       )}
     </div>
   );
@@ -166,7 +168,7 @@ export function EmbassyDetailView({
               <h1 className="max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl">
                 {details.heroTitle}
               </h1>
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-100">
+              <p className="mt-5 max-w-3xl text-lg leading-8 text-white sm:text-xl sm:leading-9">
                 {details.presence}
               </p>
             </div>
@@ -191,13 +193,13 @@ export function EmbassyDetailView({
         </div>
       </section>
 
-      <section className="sticky top-[73px] z-30 border-b border-[#073646]/10 bg-[#f7fbfc]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-4 lg:px-8">
+      <section className="sticky top-[73px] z-30 border-b border-[#073646]/10 bg-[#f7fbfc]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3.5 sm:px-6 lg:px-8">
           {tabItems.map((tab) => (
             <a
               key={tab.id}
               href={`#${tab.id}`}
-              className="shrink-0 rounded-full border border-[#073646]/10 bg-white px-4 py-2 text-xs font-semibold text-[#073646] transition hover:border-[#d4af37]/50 hover:bg-[#073646] hover:text-white"
+              className="shrink-0 rounded-full border border-[#073646]/12 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#073646] transition hover:border-[#d4af37]/50 hover:bg-[#073646] hover:text-white sm:px-4 sm:text-sm"
             >
               {tab.label}
             </a>
@@ -205,41 +207,55 @@ export function EmbassyDetailView({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl space-y-8 px-6 py-12 lg:px-8">
+      <section className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:space-y-8 sm:px-6 sm:py-12 lg:px-8">
         <Reveal>
           <div
             id="presence"
-            className="teal-card rounded-[2rem] border border-[#073646]/10 p-8 shadow-xl shadow-[#073646]/5"
+            className="teal-card rounded-[1.75rem] border border-[#073646]/10 p-6 shadow-xl shadow-[#073646]/5 sm:rounded-[2rem] sm:p-8"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-start gap-3 sm:items-center">
               <div className="rounded-xl bg-[#d4af37]/15 p-3 text-[#b68c14]">
                 <Building2 className="h-5 w-5" />
               </div>
-              <h2 className="text-3xl font-semibold text-[#073646]">
+              <h2 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl">
                 Embassy Presence in Qatar
               </h2>
             </div>
-            <p className="mt-5 max-w-4xl leading-8 text-slate-700">{details.presence}</p>
+            <p className="mt-5 max-w-4xl text-base leading-8 text-[#1f3d48] sm:text-lg sm:leading-9">
+              {details.presence}
+            </p>
           </div>
         </Reveal>
 
         <Reveal delay={0.05}>
           <div
             id="contact"
-            className="teal-card rounded-[2rem] border border-[#073646]/10 p-8 shadow-xl shadow-[#073646]/5"
+            className="teal-card rounded-[1.75rem] border border-[#073646]/10 p-6 shadow-xl shadow-[#073646]/5 sm:rounded-[2rem] sm:p-8"
           >
-            <div className="mb-6 flex items-center gap-3">
+            <div className="mb-2 flex items-start gap-3 sm:mb-4 sm:items-center">
               <div className="rounded-xl bg-[#d4af37]/15 p-3 text-[#b68c14]">
                 <Phone className="h-5 w-5" />
               </div>
-              <h2 className="text-3xl font-semibold text-[#073646]">
+              <h2 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl">
                 Embassy Contact Details
               </h2>
             </div>
             <DetailRow label="Official Name of the Mission" value={details.officialName} />
             <DetailRow label="Address" value={details.address} />
-            <DetailRow label="Contact Number" value={details.phone} />
-            <DetailRow label="Email" value={details.email} href={`mailto:${details.email}`} />
+            <DetailRow
+              label="Contact Number"
+              value={details.phone}
+              href={
+                details.phone.includes("+974") || details.phone.startsWith("(")
+                  ? `tel:${details.phone.replace(/[^\d+]/g, "")}`
+                  : undefined
+              }
+            />
+            <DetailRow
+              label="Email"
+              value={details.email}
+              href={details.email.includes("@") ? `mailto:${details.email}` : undefined}
+            />
             <DetailRow
               label="Official Website"
               value={details.website}
@@ -251,43 +267,51 @@ export function EmbassyDetailView({
         <Reveal delay={0.1}>
           <div
             id="services"
-            className="teal-card rounded-[2rem] border border-[#073646]/10 p-8 shadow-xl shadow-[#073646]/5"
+            className="teal-card rounded-[1.75rem] border border-[#073646]/10 p-6 shadow-xl shadow-[#073646]/5 sm:rounded-[2rem] sm:p-8"
           >
-            <div className="mb-6 flex items-center gap-3">
+            <div className="mb-6 flex items-start gap-3 sm:items-center">
               <div className="rounded-xl bg-[#d4af37]/15 p-3 text-[#b68c14]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
-              <h2 className="text-3xl font-semibold text-[#073646]">
+              <h2 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl">
                 Services Offered by the Embassy
               </h2>
             </div>
-            <div className="space-y-5">
+            <div className="space-y-4">
               {details.services.map((service) => (
-                <div key={service} className="border-t border-[#073646]/10 pt-5 first:border-t-0 first:pt-0">
-                  <p className="leading-7 text-slate-700">{service}</p>
+                <div
+                  key={service}
+                  className="border-t border-[#073646]/10 pt-4 first:border-t-0 first:pt-0 sm:pt-5"
+                >
+                  <p className="text-base leading-8 text-[#1f3d48] sm:text-lg sm:leading-8">
+                    {service}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </Reveal>
 
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal delay={0.15}>
             <div
               id="consular"
-              className="teal-card rounded-[2rem] border border-[#073646]/10 p-8 shadow-xl shadow-[#073646]/5"
+              className="teal-card rounded-[1.75rem] border border-[#073646]/10 p-6 shadow-xl shadow-[#073646]/5 sm:rounded-[2rem] sm:p-8"
             >
-              <div className="mb-6 flex items-center gap-3">
+              <div className="mb-6 flex items-start gap-3 sm:items-center">
                 <div className="rounded-xl bg-[#d4af37]/15 p-3 text-[#b68c14]">
                   <Globe className="h-5 w-5" />
                 </div>
-                <h2 className="text-3xl font-semibold text-[#073646]">
+                <h2 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl">
                   Consular & Additional Information
                 </h2>
               </div>
-              <ul className="space-y-4 text-slate-700">
+              <ul className="space-y-3 text-[#1f3d48]">
                 {details.consularInfo.map((item) => (
-                  <li key={item} className="rounded-2xl border border-[#073646]/8 bg-white/70 px-5 py-4 leading-7">
+                  <li
+                    key={item}
+                    className="rounded-2xl border border-[#073646]/8 bg-white px-4 py-4 text-base leading-8 sm:px-5 sm:text-lg sm:leading-8"
+                  >
                     {item}
                   </li>
                 ))}
@@ -296,48 +320,94 @@ export function EmbassyDetailView({
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8">
               <div
                 id="location"
-                className="teal-card rounded-[2rem] border border-[#073646]/10 p-8 shadow-xl shadow-[#073646]/5"
+                className="teal-card rounded-[1.75rem] border border-[#073646]/10 p-6 shadow-xl shadow-[#073646]/5 sm:rounded-[2rem] sm:p-8"
               >
-                <div className="mb-6 flex items-center gap-3">
+                <div className="mb-6 flex items-start gap-3 sm:items-center">
                   <div className="rounded-xl bg-[#d4af37]/15 p-3 text-[#b68c14]">
                     <MapPinned className="h-5 w-5" />
                   </div>
-                  <h2 className="text-3xl font-semibold text-[#073646]">Location Map</h2>
+                  <h2 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl">
+                    Location Map
+                  </h2>
                 </div>
-                <div className="rounded-[1.5rem] bg-[#073646] p-6 text-white">
-                  <p className="text-sm uppercase tracking-[0.22em] text-[#f5dfa1]">
-                    Map Label
+                <div className="rounded-[1.5rem] bg-[#073646] p-5 text-white sm:p-6">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#f5dfa1]">
+                    Location
                   </p>
-                  <p className="mt-3 text-xl font-semibold">{details.mapLabel}</p>
-                  <p className="mt-3 text-slate-200">{details.address}</p>
+                  <p className="mt-3 text-xl font-semibold leading-snug sm:text-2xl">
+                    {details.mapLabel}
+                  </p>
+                  <p className="mt-3 text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">
+                    {details.address}
+                  </p>
+                  {details.mapUrl ? (
+                    <a
+                      href={details.mapUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-4 py-2.5 text-sm font-semibold text-[#073646] hover:bg-white"
+                    >
+                      Open in Google Maps
+                      <SquareArrowOutUpRight className="h-4 w-4" />
+                    </a>
+                  ) : null}
                 </div>
               </div>
 
               <div
                 id="hours"
-                className="teal-card rounded-[2rem] border border-[#073646]/10 p-8 shadow-xl shadow-[#073646]/5"
+                className="teal-card rounded-[1.75rem] border border-[#073646]/10 p-6 shadow-xl shadow-[#073646]/5 sm:rounded-[2rem] sm:p-8"
               >
-                <div className="mb-6 flex items-center gap-3">
+                <div className="mb-6 flex items-start gap-3 sm:items-center">
                   <div className="rounded-xl bg-[#d4af37]/15 p-3 text-[#b68c14]">
                     <Clock3 className="h-5 w-5" />
                   </div>
-                  <h2 className="text-3xl font-semibold text-[#073646]">Working Hours</h2>
+                  <h2 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl">
+                    Opening Hours
+                  </h2>
                 </div>
-                <div className="space-y-3">
-                  {details.workingHours.map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-2xl border border-[#073646]/8 bg-white/70 px-5 py-4 text-slate-700"
-                    >
-                      {item}
-                    </div>
-                  ))}
+                <div className="space-y-2">
+                  {details.workingHours.map((item) => {
+                    const [day, ...rest] = item.split(":");
+                    const time = rest.join(":").trim();
+                    const closed = /closed/i.test(time);
+                    return (
+                      <div
+                        key={item}
+                        className="flex items-center justify-between gap-4 rounded-2xl border border-[#073646]/10 bg-white px-4 py-3.5 sm:px-5"
+                      >
+                        <span className="text-base font-semibold text-[#073646] sm:text-lg">
+                          {day?.trim() || item}
+                        </span>
+                        <span
+                          className={`text-base font-semibold sm:text-lg ${
+                            closed ? "text-slate-400" : "text-[#087d8c]"
+                          }`}
+                        >
+                          {time || item}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
+
+            <p className="mt-8 text-center text-sm leading-7 text-slate-500">
+              Contact details sourced from the official{" "}
+              <a
+                href="https://hukoomi.gov.qa/en/directory?path=embassies"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-[#087d8c] hover:underline"
+              >
+                Hukoomi embassies directory
+              </a>
+              .
+            </p>
           </Reveal>
         </div>
       </section>

@@ -13,6 +13,12 @@ import {
   SOVEREIGN_COUNTRY_SLUGS,
 } from "@/lib/countries";
 import {
+  getHukoomiEmbassyBySlug,
+  HUKOOMI_EMBASSY_SLUGS,
+  HUKOOMI_EXTRA_COUNTRY_SLUGS,
+  hukoomiEmbassies,
+} from "@/lib/hukoomi-embassies";
+import {
   blogArticles as staticBlogArticles,
   type BlogArticle,
 } from "@/data/blog";
@@ -302,12 +308,39 @@ function mapCountry(country: DatabaseCountry): DirectoryCountry {
   };
 }
 
+const KEEP_COUNTRY_SLUGS = new Set([
+  ...SOVEREIGN_COUNTRY_SLUGS,
+  ...HUKOOMI_EMBASSY_SLUGS,
+]);
+
+function isAllowedCountrySlug(slug: string) {
+  return SOVEREIGN_COUNTRY_SLUGS.has(slug) || HUKOOMI_EMBASSY_SLUGS.has(slug);
+}
+
+function mapExtraEmbassyCountry(slug: string): DirectoryCountry | undefined {
+  const entry = getHukoomiEmbassyBySlug(slug);
+  if (!entry || !HUKOOMI_EXTRA_COUNTRY_SLUGS.has(slug)) return undefined;
+  const code = slug === "kosovo" ? "xk" : "ps";
+  return {
+    name: entry.countryName,
+    slug,
+    code: code.toUpperCase(),
+    capital: slug === "kosovo" ? "Pristina" : "Ramallah",
+    region: slug === "kosovo" ? "Europe" : "Asia",
+    subregion: slug === "kosovo" ? "Southeast Europe" : "Western Asia",
+    flag: "",
+    flagImage: `https://flagcdn.com/w80/${code}.png`,
+    image: `https://flagcdn.com/w1280/${code}.jpg`,
+    imageLabel: `${entry.countryName} diplomatic mission`,
+  };
+}
+
 export async function getCountries(): Promise<DirectoryCountry[]> {
   return databaseOrFallback(
     async () => {
       await prisma.country.deleteMany({
         where: {
-          slug: { notIn: Array.from(SOVEREIGN_COUNTRY_SLUGS) },
+          slug: { notIn: Array.from(KEEP_COUNTRY_SLUGS) },
         },
       });
       const records = await prisma.country.findMany({ orderBy: { order: "asc" } });
@@ -320,13 +353,61 @@ export async function getCountries(): Promise<DirectoryCountry[]> {
   );
 }
 
+export type EmbassyDirectoryItem = DirectoryCountry & {
+  embassyAddress?: string;
+  embassyPhone?: string;
+  embassyEmail?: string;
+  embassyWebsite?: string;
+};
+
+export async function getEmbassyDirectory(): Promise<EmbassyDirectoryItem[]> {
+  const fallback: EmbassyDirectoryItem[] = hukoomiEmbassies
+    .map((entry) => {
+      const country =
+        allCountries.find((item) => item.slug === entry.slug) ||
+        mapExtraEmbassyCountry(entry.slug);
+      if (!country) return null;
+      return {
+        ...country,
+        embassyAddress: entry.address,
+        embassyPhone: entry.phone,
+        embassyEmail: entry.email,
+        embassyWebsite: entry.website,
+      };
+    })
+    .filter((item): item is EmbassyDirectoryItem => Boolean(item))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  return databaseOrFallback(async () => {
+    const records = await prisma.embassy.findMany({
+      include: { country: true },
+      orderBy: { country: { name: "asc" } },
+    });
+
+    if (records.length === 0) return fallback;
+
+    return records.map((embassy) => {
+      const mapped = mapCountry(embassy.country);
+      return {
+        ...mapped,
+        embassyAddress: embassy.address,
+        embassyPhone: embassy.phone ?? undefined,
+        embassyEmail: embassy.email ?? undefined,
+        embassyWebsite: embassy.website ?? undefined,
+      };
+    });
+  }, fallback);
+}
+
 export async function getCountry(
   slug: string
 ): Promise<DirectoryCountry | undefined> {
-  if (!SOVEREIGN_COUNTRY_SLUGS.has(slug)) {
+  if (!isAllowedCountrySlug(slug)) {
     return undefined;
   }
-  const fallback = allCountries.find((country) => country.slug === slug);
+  const fallback =
+    allCountries.find((country) => country.slug === slug) ||
+    mapExtraEmbassyCountry(slug);
   return databaseOrFallback(
     async () => {
       const record = await prisma.country.findUnique({ where: { slug } });
@@ -336,12 +417,12 @@ export async function getCountry(
   );
 }
 
-/** Remove territories left from older ~250-country seeds (keeps UN/sovereign only). */
+/** Remove territories left from older ~250-country seeds (keeps UN/sovereign + Hukoomi embassy extras). */
 export async function pruneNonSovereignCountries() {
   return databaseOrFallback(async () => {
     const result = await prisma.country.deleteMany({
       where: {
-        slug: { notIn: Array.from(SOVEREIGN_COUNTRY_SLUGS) },
+        slug: { notIn: Array.from(KEEP_COUNTRY_SLUGS) },
       },
     });
     return result.count;
@@ -377,12 +458,37 @@ export type EmbassyContent = {
 };
 
 export async function getEmbassy(countrySlug: string): Promise<EmbassyContent | null> {
+  const hukoomi = getHukoomiEmbassyBySlug(countrySlug);
+  const fallback: EmbassyContent | null = hukoomi
+    ? {
+        name: `Embassy of ${hukoomi.countryName} in Qatar`,
+        address: hukoomi.address || "Address not listed on Hukoomi",
+        phone: hukoomi.phone || undefined,
+        email: hukoomi.email || undefined,
+        website: hukoomi.website || undefined,
+        mapUrl: hukoomi.mapUrl || undefined,
+        workingHours:
+          hukoomi.workingHours ||
+          "Confirm opening hours with the mission before visiting",
+        hours: hukoomi.hours || [],
+        services: [
+          "Consular and citizen services",
+          "Visa and travel document guidance",
+          "Official mission contact support",
+        ],
+        consularInfo: [
+          "Source: Hukoomi Qatar government directory.",
+          "Contact the mission before visiting and confirm appointment requirements.",
+        ],
+      }
+    : null;
+
   return databaseOrFallback(
     async () => {
       const embassy = await prisma.embassy.findFirst({
         where: { country: { slug: countrySlug } },
       });
-      if (!embassy) return null;
+      if (!embassy) return fallback;
 
       return {
         name: embassy.name,
@@ -397,7 +503,7 @@ export async function getEmbassy(countrySlug: string): Promise<EmbassyContent | 
         consularInfo: stringArray(embassy.consularInfo),
       };
     },
-    null
+    fallback
   );
 }
 

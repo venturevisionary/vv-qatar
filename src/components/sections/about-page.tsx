@@ -79,6 +79,88 @@ function PortraitPlaceholder({
   );
 }
 
+function FounderPortrait({
+  src,
+  alt,
+  shouldReduceMotion,
+}: {
+  src: string;
+  alt: string;
+  shouldReduceMotion: boolean | null;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+
+  return (
+    <div ref={ref} className="absolute inset-0 overflow-hidden">
+      <motion.div
+        className="absolute -inset-5 sm:-inset-6"
+        style={shouldReduceMotion ? undefined : { y: imageY }}
+      >
+        <motion.div
+          className="relative h-full w-full"
+          initial={shouldReduceMotion ? false : { scale: 1.14, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <motion.div
+            className="relative h-full w-full"
+            animate={
+              shouldReduceMotion ? undefined : { scale: [1, 1.05, 1] }
+            }
+            transition={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    duration: 14,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 1,
+                  }
+            }
+          >
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              className="object-cover object-[center_22%]"
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              priority={false}
+            />
+          </motion.div>
+        </motion.div>
+      </motion.div>
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041f29]/55 via-transparent to-[#041f29]/15" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#041f29]/20 via-transparent to-transparent" />
+
+      {!shouldReduceMotion && (
+        <>
+          <motion.div
+            className="pointer-events-none absolute inset-y-8 left-0 w-px origin-top bg-gradient-to-b from-transparent via-[#d4af37]/80 to-transparent"
+            initial={{ scaleY: 0, opacity: 0 }}
+            whileInView={{ scaleY: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.9, delay: 0.35, ease }}
+          />
+          <motion.div
+            className="pointer-events-none absolute inset-0 skew-x-12 bg-gradient-to-r from-transparent via-white/12 to-transparent"
+            initial={{ x: "-130%" }}
+            whileInView={{ x: "130%" }}
+            viewport={{ once: true, amount: 0.45 }}
+            transition={{ duration: 1.4, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
 function WhyIcon({ name }: { name: (typeof aboutWhy.reasons)[number]["icon"] }) {
   const className = "h-5 w-5";
   switch (name) {
@@ -349,19 +431,17 @@ export function AboutPageView({
           <Reveal variant="scale">
             <div className="grid overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.04] sm:rounded-[1.75rem] lg:grid-cols-[0.95fr_1.05fr]">
               <motion.div
-                className="relative min-h-[260px] sm:min-h-[420px]"
+                className="group relative min-h-[260px] sm:min-h-[420px]"
                 initial={shouldReduceMotion ? false : { opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7, ease }}
               >
                 {founder.image ? (
-                  <Image
+                  <FounderPortrait
                     src={founder.image}
                     alt={`${founder.name}, ${founder.role}`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    shouldReduceMotion={shouldReduceMotion}
                   />
                 ) : (
                   <PortraitPlaceholder

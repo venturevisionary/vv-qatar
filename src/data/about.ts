@@ -37,8 +37,7 @@ export const aboutFounder = {
   name: "Hasibul Hossen",
   role: "Founder & Managing Director",
   initials: "HH",
-  /** Replace with a real founder portrait when available. */
-  image: null as string | null,
+  image: "/hasibul.jpg",
   quote: [
     "Venture Visionary was founded after seeing too many people struggle with confusing information, incomplete guidance, and misleading visa promises. Our aim is simple: help every client understand the process, prepare properly, and make decisions with confidence.",
     "We do not believe in false guarantees. We believe in honest advice, transparent communication, and practical support from the first consultation to application readiness.",

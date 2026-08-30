@@ -8,8 +8,7 @@ const navItems = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/visa-types", label: "Visa Types" },
-  { href: "/blog", label: "News" },
-  { href: "/career", label: "Career" },
+  { href: "/blog", label: "News" }, .
   { href: "/contact", label: "Contact" },
 ];
 
