@@ -362,20 +362,21 @@ export type EmbassyDirectoryItem = DirectoryCountry & {
 
 export async function getEmbassyDirectory(): Promise<EmbassyDirectoryItem[]> {
   const fallback: EmbassyDirectoryItem[] = hukoomiEmbassies
-    .map((entry) => {
+    .flatMap((entry) => {
       const country =
         allCountries.find((item) => item.slug === entry.slug) ||
         mapExtraEmbassyCountry(entry.slug);
-      if (!country) return null;
-      return {
-        ...country,
-        embassyAddress: entry.address,
-        embassyPhone: entry.phone,
-        embassyEmail: entry.email,
-        embassyWebsite: entry.website,
-      };
+      if (!country) return [];
+      return [
+        {
+          ...country,
+          embassyAddress: entry.address,
+          embassyPhone: entry.phone,
+          embassyEmail: entry.email,
+          embassyWebsite: entry.website,
+        },
+      ];
     })
-    .filter((item): item is EmbassyDirectoryItem => Boolean(item))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return databaseOrFallback(async () => {
