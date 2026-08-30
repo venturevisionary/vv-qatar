@@ -7,11 +7,12 @@ import { ChevronLeft, ChevronRight, MapPinned, Search } from "lucide-react";
 
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import type { DirectoryCountry } from "@/lib/countries";
+import type { EmbassyDirectoryItem } from "@/lib/content";
 
 const PAGE_SIZE = 20;
 
 type CountryDirectoryProps = {
-  countries: DirectoryCountry[];
+  countries: Array<DirectoryCountry | EmbassyDirectoryItem>;
   mode: "countries" | "embassies";
 };
 
@@ -30,11 +31,21 @@ export function CountryDirectory({ countries, mode }: CountryDirectoryProps) {
 
   const filteredCountries = useMemo(() => {
     return countries.filter((country) => {
+      const embassy = country as EmbassyDirectoryItem;
+      const haystack = [
+        country.name,
+        country.capital,
+        country.region,
+        embassy.embassyAddress,
+        embassy.embassyPhone,
+        embassy.embassyEmail,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
       const matchesQuery =
-        query.trim() === "" ||
-        country.name.toLowerCase().includes(query.toLowerCase()) ||
-        country.capital.toLowerCase().includes(query.toLowerCase()) ||
-        country.region.toLowerCase().includes(query.toLowerCase());
+        query.trim() === "" || haystack.includes(query.toLowerCase());
 
       const matchesRegion = region === "All" || country.region === region;
 
@@ -86,13 +97,13 @@ export function CountryDirectory({ countries, mode }: CountryDirectoryProps) {
 
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-600">
           <span className="rounded-full bg-[#073646] px-4 py-2 font-semibold text-white">
-            {filteredCountries.length} countries
+            {filteredCountries.length} {mode === "embassies" ? "embassies" : "countries"}
           </span>
           <span>
             Showing {pageItems.length} of {filteredCountries.length} results
             {mode === "countries"
               ? " — destination-style cards for every country"
-              : " — embassy directory with country flags"}
+              : " — Hukoomi directory listings with contact details"}
           </span>
         </div>
       </div>
@@ -111,50 +122,60 @@ export function CountryDirectory({ countries, mode }: CountryDirectoryProps) {
         </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {pageItems.map((country) => (
-            <Link
-              key={country.slug}
-              href={`/embassies/${country.slug}`}
-              className="group visa-card-3d teal-card block rounded-[2rem] p-6"
-            >
-              <div className="relative z-10 flex items-start justify-between gap-4">
-                <div className="icon-orb relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/60 bg-white/80 backdrop-blur">
-                  <Image
-                    src={country.flagImage}
-                    alt={`${country.name} flag`}
-                    fill
-                    sizes="56px"
-                    className="object-cover"
-                  />
+          {pageItems.map((country) => {
+            const embassy = country as EmbassyDirectoryItem;
+            return (
+              <Link
+                key={country.slug}
+                href={`/embassies/${country.slug}`}
+                className="group visa-card-3d teal-card block rounded-[2rem] p-6"
+              >
+                <div className="relative z-10 flex items-start justify-between gap-4">
+                  <div className="icon-orb relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/60 bg-white/80 backdrop-blur">
+                    <Image
+                      src={country.flagImage}
+                      alt={`${country.name} flag`}
+                      fill
+                      sizes="56px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <span className="rounded-full border border-[#d4af37]/35 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
+                    {country.region}
+                  </span>
                 </div>
-                <span className="rounded-full border border-[#d4af37]/35 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
-                  {country.region}
-                </span>
-              </div>
 
-              <div className="relative z-10 mt-6 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#087d8c]">
-                  Embassy of {country.name}
-                </p>
-                <h2 className="text-3xl font-semibold leading-tight text-[#073646]">
-                  {country.name}
-                </h2>
-                <p className="text-sm leading-7 text-slate-600">
-                  Capital:{" "}
-                  <span className="font-semibold text-[#087d8c]">{country.capital}</span>
-                </p>
-              </div>
+                <div className="relative z-10 mt-6 space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#087d8c]">
+                    Embassy of {country.name}
+                  </p>
+                  <h2 className="text-3xl font-semibold leading-tight text-[#073646]">
+                    {country.name}
+                  </h2>
+                  {embassy.embassyAddress ? (
+                    <p className="text-sm leading-7 text-slate-600">{embassy.embassyAddress}</p>
+                  ) : (
+                    <p className="text-sm leading-7 text-slate-600">
+                      Capital:{" "}
+                      <span className="font-semibold text-[#087d8c]">{country.capital}</span>
+                    </p>
+                  )}
+                  {embassy.embassyPhone ? (
+                    <p className="text-sm font-semibold text-[#073646]">{embassy.embassyPhone}</p>
+                  ) : null}
+                </div>
 
-              <div className="relative z-10 mt-6 flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#087d8c] transition group-hover:text-[#073646]">
-                  Open embassy details
-                </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:bg-[#087d8c]">
-                  <MapPinned className="h-5 w-5" />
-                </span>
-              </div>
-            </Link>
-          ))}
+                <div className="relative z-10 mt-6 flex items-center justify-between">
+                  <span className="text-sm font-semibold text-[#087d8c] transition group-hover:text-[#073646]">
+                    Open embassy details
+                  </span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:bg-[#087d8c]">
+                    <MapPinned className="h-5 w-5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       )}
 

@@ -31,6 +31,7 @@ import {
   SOVEREIGN_COUNTRY_SLUGS,
   toSlug,
 } from "../src/lib/countries";
+import { hukoomiEmbassies } from "../src/lib/hukoomi-embassies";
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -316,38 +317,132 @@ async function main() {
     })
   );
 
-  // Drop territories / non-UN entries left from older full ~250 seeds
+  // Drop territories / non-UN entries left from older full ~250 seeds,
+  // but keep Hukoomi embassy extras (Kosovo, Palestine).
+  const keepCountrySlugs = new Set([
+    ...SOVEREIGN_COUNTRY_SLUGS,
+    ...hukoomiEmbassies.map((item) => item.slug),
+  ]);
+
+  // Ensure Hukoomi-only countries exist for embassy linking
+  for (const entry of [
+    {
+      name: "Kosovo",
+      slug: "kosovo",
+      code: "XK",
+      capital: "Pristina",
+      region: "Europe",
+      subregion: "Southeast Europe",
+    },
+    {
+      name: "Palestine",
+      slug: "palestine",
+      code: "PS",
+      capital: "Ramallah",
+      region: "Asia",
+      subregion: "Western Asia",
+    },
+  ]) {
+    await prisma.country.upsert({
+      where: { slug: entry.slug },
+      update: {
+        name: entry.name,
+        isoCode: entry.code,
+        capital: entry.capital,
+        region: entry.region,
+        subregion: entry.subregion,
+        flagImage: `https://flagcdn.com/w80/${entry.code.toLowerCase()}.png`,
+      },
+      create: {
+        name: entry.name,
+        slug: entry.slug,
+        isoCode: entry.code,
+        capital: entry.capital,
+        region: entry.region,
+        subregion: entry.subregion,
+        flagImage: `https://flagcdn.com/w80/${entry.code.toLowerCase()}.png`,
+        heroImage: `https://flagcdn.com/w1280/${entry.code.toLowerCase()}.jpg`,
+        imageLabel: `${entry.name} diplomatic mission`,
+        overview: `${entry.name} embassy information in Qatar.`,
+        visaRequirements:
+          "Visa requirements depend on nationality, travel purpose, and current embassy policy.",
+        order: 9000,
+      },
+    });
+  }
+
   await prisma.country.deleteMany({
     where: {
-      slug: { notIn: Array.from(SOVEREIGN_COUNTRY_SLUGS) },
+      slug: { notIn: Array.from(keepCountrySlugs) },
     },
   });
 
   const countries = await prisma.country.findMany({
     select: { id: true, name: true, slug: true },
   });
+  const countriesBySlug = new Map(countries.map((country) => [country.slug, country]));
 
-  await inBatches(countries, 20, (country) =>
-    prisma.embassy.upsert({
+  // Sync embassies from official Hukoomi directory (Qatar)
+  await inBatches(hukoomiEmbassies, 20, (entry) => {
+    const country = countriesBySlug.get(entry.slug);
+    if (!country) return Promise.resolve();
+
+    return prisma.embassy.upsert({
       where: { countryId: country.id },
-      update: { name: `Embassy of ${country.name} in Qatar` },
-      create: {
-        countryId: country.id,
-        name: `Embassy of ${country.name} in Qatar`,
-        address: "Official address pending verification",
-        workingHours: "Confirm appointment and opening hours before visiting",
+      update: {
+        name: `Embassy of ${entry.countryName} in Qatar`,
+        address: entry.address || "Address not listed on Hukoomi",
+        phone: entry.phone || null,
+        email: entry.email || null,
+        website: entry.website || null,
+        mapUrl: entry.mapUrl || null,
+        workingHours:
+          entry.workingHours ||
+          "Confirm opening hours with the mission before visiting",
+        hours: json(entry.hours || []),
         services: json([
-          "Visa and visitor document guidance",
-          "Passport and consular support",
-          "Document legalization information",
+          "Consular and citizen services",
+          "Visa and travel document guidance",
+          "Official mission contact support",
         ]),
         consularInfo: json([
-          "Contact the mission before visiting.",
-          "Carry valid identification and appointment confirmation.",
+          "Source: Hukoomi Qatar government directory.",
+          "Contact the mission before visiting and confirm appointment requirements.",
         ]),
       },
-    })
-  );
+      create: {
+        countryId: country.id,
+        name: `Embassy of ${entry.countryName} in Qatar`,
+        address: entry.address || "Address not listed on Hukoomi",
+        phone: entry.phone || null,
+        email: entry.email || null,
+        website: entry.website || null,
+        mapUrl: entry.mapUrl || null,
+        workingHours:
+          entry.workingHours ||
+          "Confirm opening hours with the mission before visiting",
+        hours: json(entry.hours || []),
+        services: json([
+          "Consular and citizen services",
+          "Visa and travel document guidance",
+          "Official mission contact support",
+        ]),
+        consularInfo: json([
+          "Source: Hukoomi Qatar government directory.",
+          "Contact the mission before visiting and confirm appointment requirements.",
+        ]),
+      },
+    });
+  });
+
+  // Remove placeholder embassies that are not on Hukoomi
+  await prisma.embassy.deleteMany({
+    where: {
+      country: {
+        slug: { notIn: hukoomiEmbassies.map((item) => item.slug) },
+      },
+    },
+  });
 
   await Promise.all(
     testimonials.map((testimonial) =>
@@ -373,8 +468,6 @@ async function main() {
       })
     )
   );
-
-  const countriesBySlug = new Map(countries.map((country) => [country.slug, country]));
 
   await Promise.all(
     successStories.map((story) => {
