@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { isWikimediaImage } from "@/lib/country-images";
+
 type CountryImageCardProps = {
   name: string;
   image: string;
@@ -27,6 +29,7 @@ export function CountryImageCard({
           src={image}
           alt={`${name} - ${subtitle}`}
           fill
+          unoptimized={isWikimediaImage(image)}
           sizes="(max-width: 768px) 50vw, (max-width: 1280px) 50vw, 25vw"
           className="object-cover transition duration-500 group-hover:scale-105"
         />

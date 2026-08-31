@@ -1,3 +1,4 @@
+import countryLandmarks from "@/data/country-landmarks.json";
 import { featuredCountryShowcase } from "@/data/site";
 
 type HeroMeta = {
@@ -5,11 +6,15 @@ type HeroMeta = {
   label: string;
 };
 
+const LANDMARKS_BY_SLUG = countryLandmarks as Record<string, HeroMeta>;
+
 const REGION_IMAGES: Record<string, string[]> = {
   Africa: [
     "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80",
     "https://images.unsplash.com/photo-1484318571209-661cf29a69c3?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1523805006766-4480b8908744?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1200&q=80",
   ],
   Americas: [
     "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=1200&q=80",
@@ -31,7 +36,7 @@ const REGION_IMAGES: Record<string, string[]> = {
     "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1200&q=80",
   ],
   Antarctic: [
-    "https://images.unsplash.com/photo-1551524164-6cf77f5d4a8d?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
   ],
   Other: [
     "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80",
@@ -75,17 +80,17 @@ const EXTRA_KNOWN: Record<string, HeroMeta> = {
   },
   qatar: {
     image:
-      "https://images.unsplash.com/photo-1580418827493-f2b062c0a640?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80",
     label: "Doha Skyline",
   },
   "saudi-arabia": {
     image:
-      "https://images.unsplash.com/photo-1591604120669-179f9a563b0f?auto=format&fit=crop&w=1200&q=80",
-    label: "Riyadh",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
+    label: "Gulf Coast",
   },
   india: {
     image:
-      "https://images.unsplash.com/photo-1524492412937-28028a867e4e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80",
     label: "Taj Mahal Region",
   },
   pakistan: {
@@ -103,7 +108,46 @@ const EXTRA_KNOWN: Record<string, HeroMeta> = {
       "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1200&q=80",
     label: "Prague Skyline",
   },
+  algeria: {
+    image:
+      "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1200&q=80",
+    label: "Algiers",
+  },
+  ethiopia: {
+    image:
+      "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80",
+    label: "Addis Ababa",
+  },
+  eswatini: {
+    image:
+      "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&q=80",
+    label: "Lobamba",
+  },
+  oman: {
+    image:
+      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1200&q=80",
+    label: "Sultan Qaboos Mosque",
+  },
 };
+
+const RETIRED_UNSPLASH_IDS = [
+  "1523805006766",
+  "1524492412937",
+  "1577083552431",
+  "1580418827493",
+  "1591604120669",
+  "1551524164",
+];
+
+export function isRetiredCountryImage(url: string | null | undefined) {
+  if (!url) return false;
+  return RETIRED_UNSPLASH_IDS.some((id) => url.includes(id));
+}
+
+/** Wikimedia blocks parallel fetches from Next.js image optimizer (429). */
+export function isWikimediaImage(url: string) {
+  return url.includes("upload.wikimedia.org");
+}
 
 function hashSlug(slug: string) {
   let hash = 0;
@@ -119,6 +163,11 @@ export function getCountryHeroImage(
   region: string,
   capital: string
 ): HeroMeta {
+  const byLandmark = LANDMARKS_BY_SLUG[slug];
+  if (byLandmark) {
+    return byLandmark;
+  }
+
   const bySlug = EXTRA_KNOWN[slug];
   if (bySlug) {
     return bySlug;

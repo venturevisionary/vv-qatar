@@ -1,0 +1,778 @@
+{
+  "afghanistan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Afghanistan%27s_Grand_Canyon.jpg",
+    "label": "Band-e Amir Lakes"
+  },
+  "albania": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Berat_57.jpg/1280px-Berat_57.jpg",
+    "label": "Berat Old Town"
+  },
+  "algeria": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Martyrs%27_Memorial%2C_Algiers_%2826%29.jpg/1280px-Martyrs%27_Memorial%2C_Algiers_%2826%29.jpg",
+    "label": "Martyrs Memorial Algiers"
+  },
+  "andorra": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/d/da/Casa_de_la_Vall_4.JPG/1280px-Casa_de_la_Vall_4.JPG",
+    "label": "Andorra la Vella Valley"
+  },
+  "angola": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Luanda_2025_focused_%28cropped%29.jpg/1280px-Luanda_2025_focused_%28cropped%29.jpg",
+    "label": "Luanda Bay"
+  },
+  "antigua-and-barbuda": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Nelson%27s_Dockyard.jpg",
+    "label": "Nelson's Dockyard"
+  },
+  "argentina": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Buenos_Aires_%2820234294752%29.jpg/1280px-Buenos_Aires_%2820234294752%29.jpg",
+    "label": "Buenos Aires Obelisk"
+  },
+  "armenia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Mount_Ararat_and_the_Yerevan_skyline_in_spring_%2850mm%29.jpg/1280px-Mount_Ararat_and_the_Yerevan_skyline_in_spring_%2850mm%29.jpg",
+    "label": "Mount Ararat View"
+  },
+  "australia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sydney_Australia._%2821339175489%29.jpg/1280px-Sydney_Australia._%2821339175489%29.jpg",
+    "label": "Sydney Opera House"
+  },
+  "austria": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Wien_-_Schloss_Sch%C3%B6nbrunn.JPG/1280px-Wien_-_Schloss_Sch%C3%B6nbrunn.JPG",
+    "label": "Schönbrunn Palace Vienna"
+  },
+  "azerbaijan": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/0/08/Flame_towers_baku.jpg/1280px-Flame_towers_baku.jpg",
+    "label": "Flame Towers Baku"
+  },
+  "bahamas": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Nassau%2C_Bahamas_aerial_view_%28cropped%29.jpg/1280px-Nassau%2C_Bahamas_aerial_view_%28cropped%29.jpg",
+    "label": "Nassau Paradise Island"
+  },
+  "bahrain": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f1/Bahrain_WTC.JPG/1280px-Bahrain_WTC.JPG",
+    "label": "Bahrain World Trade Center"
+  },
+  "bangladesh": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Save_the_sundarbans_20.jpg/1280px-Save_the_sundarbans_20.jpg",
+    "label": "Sundarbans Mangrove"
+  },
+  "barbados": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Bridgetown2.jpg",
+    "label": "Bridgetown Parliament"
+  },
+  "belarus": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Gouvernementbelarus.JPG/1280px-Gouvernementbelarus.JPG",
+    "label": "Minsk Independence Square"
+  },
+  "belgium": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg/1280px-Grand-Place%2C_Brussels_-_panorama%2C_June_2018.jpg",
+    "label": "Grand Place Brussels"
+  },
+  "belize": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Great_Blue_Hole.jpg",
+    "label": "Great Blue Hole"
+  },
+  "benin": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Abomey_2006_1.jpg/1280px-Abomey_2006_1.jpg",
+    "label": "Royal Palaces of Abomey"
+  },
+  "bhutan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Paro_Taktsang%2C_Bhutan_%28edited%29.jpg/1280px-Paro_Taktsang%2C_Bhutan_%28edited%29.jpg",
+    "label": "Paro Taktsang Monastery"
+  },
+  "bolivia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Salar_Uyuni_au01.jpg",
+    "label": "Salar de Uyuni"
+  },
+  "bosnia-and-herzegovina": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Mostar_Old_Town_Panorama_2007.jpg/1280px-Mostar_Old_Town_Panorama_2007.jpg",
+    "label": "Stari Most Mostar"
+  },
+  "botswana": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Okavango_Delta%2C_Botswana1.jpg/1280px-Okavango_Delta%2C_Botswana1.jpg",
+    "label": "Okavango Delta"
+  },
+  "brazil": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/1280px-Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+    "label": "Christ the Redeemer Rio"
+  },
+  "brunei": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Sultan_Omar_Ali_Saifuddin_Mosque_with_the_ceremonial_ship.jpg",
+    "label": "Sultan Omar Ali Saifuddien Mosque"
+  },
+  "bulgaria": {
+    "image": "https://images.pexels.com/photos/2901204/pexels-photo-2901204.jpeg",
+    "label": "Alexander Nevsky Cathedral Sofia"
+  },
+  "burkina-faso": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/BoboDioulasso-Market.JPG/1280px-BoboDioulasso-Market.JPG",
+    "label": "Grand Mosque Bobo-Dioulasso"
+  },
+  "burundi": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/STS51G-034-0012_Lake_Tanganyika_June1985.jpg/1280px-STS51G-034-0012_Lake_Tanganyika_June1985.jpg",
+    "label": "Lake Tanganyika"
+  },
+  "cambodia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/1280px-Angkor_Wat.jpg",
+    "label": "Angkor Wat"
+  },
+  "cameroon": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Mount_Cameroon_view_from_Buea_%28Soppo%29.jpg",
+    "label": "Mount Cameroon"
+  },
+  "canada": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1280px-Moraine_Lake_17092005.jpg",
+    "label": "Canadian Rockies"
+  },
+  "cape-verde": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Pal%C3%A1cio_da_Cultura%2C_Praia%2C_Cape_Verde.jpg/1280px-Pal%C3%A1cio_da_Cultura%2C_Praia%2C_Cape_Verde.jpg",
+    "label": "Praia Santiago Island"
+  },
+  "central-african-republic": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Dzanga_Sangha_Entry_Point%2C_Central_African_Republic.jpg/1280px-Dzanga_Sangha_Entry_Point%2C_Central_African_Republic.jpg",
+    "label": "Dzanga-Sangha Reserve"
+  },
+  "chad": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/24_Kamele_ziehen_zur_Wasserstelle_im_Ennedi-Gebirge_im_Tschad.jpg",
+    "label": "Sahara Desert Ennedi"
+  },
+  "chile": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Torres_del_Paine_y_cuernos_del_Paine%2C_montaje.jpg/1280px-Torres_del_Paine_y_cuernos_del_Paine%2C_montaje.jpg",
+    "label": "Torres del Paine"
+  },
+  "china": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/1280px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+    "label": "Great Wall of China"
+  },
+  "colombia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/1280px-Museo_Naval_del_Caribe.JPG",
+    "label": "Cartagena Walled City"
+  },
+  "comoros": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Mount_Karthala_%2811000398163%29.jpg",
+    "label": "Mount Karthala"
+  },
+  "costa-rica": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Arenal_volcano_%2870785p%29_%28cropped%29.jpg/1280px-Arenal_volcano_%2870785p%29_%28cropped%29.jpg",
+    "label": "Arenal Volcano"
+  },
+  "croatia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg/1280px-The_walls_of_the_fortress_and_View_of_the_old_city._panorama.jpg",
+    "label": "Dubrovnik Old Town"
+  },
+  "cuba": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Havana_malecon_%28cropped%29.jpg",
+    "label": "Havana Malecón"
+  },
+  "cyprus": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Kyrenia_01-2017_img04_view_from_castle_bastion.jpg/1280px-Kyrenia_01-2017_img04_view_from_castle_bastion.jpg",
+    "label": "Kyrenia Harbour"
+  },
+  "czechia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/1280px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg",
+    "label": "Charles Bridge Prague"
+  },
+  "denmark": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Nyhavn_Canal_3.jpg/1280px-The_Nyhavn_Canal_3.jpg",
+    "label": "Nyhavn Copenhagen"
+  },
+  "djibouti": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Lake_Assal_NASA.jpg",
+    "label": "Lake Assal"
+  },
+  "dominica": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Dominica_Boiling_Lake.jpg/1280px-Dominica_Boiling_Lake.jpg",
+    "label": "Boiling Lake Trail"
+  },
+  "dominican-republic": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Calle_las_Damas%2C_Santo_Domingo%2C_Zona_Colonial.jpg/1280px-Calle_las_Damas%2C_Santo_Domingo%2C_Zona_Colonial.jpg",
+    "label": "Colonial Zone Santo Domingo"
+  },
+  "dr-congo": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Virunga_National_Park_Landscape.jpg/1280px-Virunga_National_Park_Landscape.jpg",
+    "label": "Virunga Mountains"
+  },
+  "ecuador": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Lobo_marino_%28Zalophus_californianus_wollebaeki%29%2C_Punta_Pitt%2C_isla_de_San_Crist%C3%B3bal%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-24%2C_DD_11.JPG/1280px-Lobo_marino_%28Zalophus_californianus_wollebaeki%29%2C_Punta_Pitt%2C_isla_de_San_Crist%C3%B3bal%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-24%2C_DD_11.JPG",
+    "label": "Galápagos Islands"
+  },
+  "egypt": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/1280px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+    "label": "Pyramids of Giza"
+  },
+  "el-salvador": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Santa_Ana_Volcano.USAF.C-130.1.jpg/1280px-Santa_Ana_Volcano.USAF.C-130.1.jpg",
+    "label": "Santa Ana Volcano"
+  },
+  "equatorial-guinea": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Santa_Isabel_Malabo_20131224_140204.jpg/1280px-Santa_Isabel_Malabo_20131224_140204.jpg",
+    "label": "Malabo Cathedral"
+  },
+  "eritrea": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Asmara_Montage.png/1280px-Asmara_Montage.png",
+    "label": "Asmara Art Deco"
+  },
+  "estonia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Old_Town_of_Tallinn%2C_Tallinn%2C_Estonia_-_panoramio_%2858%29.jpg/1280px-Old_Town_of_Tallinn%2C_Tallinn%2C_Estonia_-_panoramio_%2858%29.jpg",
+    "label": "Tallinn Old Town"
+  },
+  "eswatini": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Zabras_in_Mlilwane_Wildlife_Sanctuary.jpg/1280px-Zabras_in_Mlilwane_Wildlife_Sanctuary.jpg",
+    "label": "Mlilwane Wildlife Sanctuary"
+  },
+  "ethiopia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Lalibela%2C_san_giorgio%2C_esterno_24.jpg/1280px-Lalibela%2C_san_giorgio%2C_esterno_24.jpg",
+    "label": "Rock-Hewn Churches Lalibela"
+  },
+  "fiji": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Mamanuca.jpg/1280px-Mamanuca.jpg",
+    "label": "Mamanuca Islands"
+  },
+  "finland": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Kirkko3.png/1280px-Kirkko3.png",
+    "label": "Helsinki Cathedral"
+  },
+  "france": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/1280px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+    "label": "Eiffel Tower Paris"
+  },
+  "gabon": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Loango_National_Park.jpg/1280px-Loango_National_Park.jpg",
+    "label": "Loango National Park"
+  },
+  "gambia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Gambia_banjul_arch22.JPG/1280px-Gambia_banjul_arch22.JPG",
+    "label": "Arch 22 / River Gambia"
+  },
+  "georgia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg/1280px-View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg",
+    "label": "Tbilisi Old Town"
+  },
+  "germany": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Brandenburger_Tor_abends.jpg/1280px-Brandenburger_Tor_abends.jpg",
+    "label": "Brandenburg Gate Berlin"
+  },
+  "ghana": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Independence_Square%2C_Accra%2C_Ghana.JPG/1280px-Independence_Square%2C_Accra%2C_Ghana.JPG",
+    "label": "Independence Arch Accra"
+  },
+  "greece": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Parthenon_in_Athens.jpg",
+    "label": "Parthenon Athens"
+  },
+  "grenada": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/St_Georges_Grenada_Fort_-_panoramio.jpg/1280px-St_Georges_Grenada_Fort_-_panoramio.jpg",
+    "label": "St. George's Harbour"
+  },
+  "guatemala": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Tikal_3.jpg/1280px-Tikal_3.jpg",
+    "label": "Tikal / Antigua"
+  },
+  "guinea": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Guinea_Highlands_map.png/1280px-Guinea_Highlands_map.png",
+    "label": "Fouta Djallon Highlands"
+  },
+  "guinea-bissau": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Bubaque_port.jpg/1280px-Bubaque_port.jpg",
+    "label": "Bijagós Archipelago"
+  },
+  "guyana": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/GuyanaKaieteurFalls2004.jpg/1280px-GuyanaKaieteurFalls2004.jpg",
+    "label": "Kaieteur Falls"
+  },
+  "haiti": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Citadelle_Laferri%C3%A8re.jpg/1280px-Citadelle_Laferri%C3%A8re.jpg",
+    "label": "Citadelle Laferrière"
+  },
+  "honduras": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Copan_sculpture.jpg/1280px-Copan_sculpture.jpg",
+    "label": "Copán Ruins"
+  },
+  "hungary": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg/1280px-Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg",
+    "label": "Parliament Building Budapest"
+  },
+  "iceland": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/0/00/Blue_Lagoon_Main_Building.JPG/1280px-Blue_Lagoon_Main_Building.JPG",
+    "label": "Blue Lagoon & Reykjanes"
+  },
+  "india": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+    "label": "Taj Mahal"
+  },
+  "indonesia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Pradaksina.jpg/1280px-Pradaksina.jpg",
+    "label": "Borobudur Temple"
+  },
+  "iran": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Naqsh-i_Jahan_Square%2C_Jan._2018.jpg/1280px-Naqsh-i_Jahan_Square%2C_Jan._2018.jpg",
+    "label": "Naqsh-e Jahan Square Isfahan"
+  },
+  "iraq": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Ziggarat_of_Ur_001.jpg/1280px-Ziggarat_of_Ur_001.jpg",
+    "label": "Ziggurat of Ur"
+  },
+  "ireland": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Cliffs-Of-Moher-OBriens-From-South.JPG/1280px-Cliffs-Of-Moher-OBriens-From-South.JPG",
+    "label": "Cliffs of Moher"
+  },
+  "israel": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Westernwall2.jpg/1280px-Westernwall2.jpg",
+    "label": "Old City Jerusalem"
+  },
+  "italy": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg",
+    "label": "Colosseum Rome"
+  },
+  "ivory-coast": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/0/02/Notre_dame_de_la_paix_yamoussoukro_by_felix_krohn.jpg/1280px-Notre_dame_de_la_paix_yamoussoukro_by_felix_krohn.jpg",
+    "label": "Basilica of Our Lady of Peace"
+  },
+  "jamaica": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Dunns_River_Falls_climb.JPG/1280px-Dunns_River_Falls_climb.JPG",
+    "label": "Dunn's River Falls"
+  },
+  "japan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg/1280px-View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg",
+    "label": "Mount Fuji & Tokyo"
+  },
+  "jordan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Treasury_petra_crop.jpeg/1280px-Treasury_petra_crop.jpeg",
+    "label": "Petra Treasury"
+  },
+  "kazakhstan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Astana-2021-10_-_16.jpg/1280px-Astana-2021-10_-_16.jpg",
+    "label": "Bayterek Tower Astana"
+  },
+  "kenya": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Masai_Mara_at_Sunset.jpg/1280px-Masai_Mara_at_Sunset.jpg",
+    "label": "Maasai Mara Safari"
+  },
+  "kiribati": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Kiritimati-EO.jpg/1280px-Kiritimati-EO.jpg",
+    "label": "Christmas Island Lagoon"
+  },
+  "kuwait": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8c/Kuwait_Towers_RB.jpg/1280px-Kuwait_Towers_RB.jpg",
+    "label": "Kuwait Towers"
+  },
+  "kyrgyzstan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/79/Issykkul_plyag.jpg",
+    "label": "Issyk-Kul Lake"
+  },
+  "laos": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg/1280px-Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg",
+    "label": "Luang Prabang Temples"
+  },
+  "latvia": {
+    "image": "https://images.pexels.com/photos/1000748/pexels-photo-1000748.jpeg",
+    "label": "Riga Old Town"
+  },
+  "lebanon": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/Upper_Jeita_Grotto.jpg",
+    "label": "Jeita Grotto"
+  },
+  "lesotho": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Maletsunyanefalls.JPG/1280px-Maletsunyanefalls.JPG",
+    "label": "Maletsunyane Falls"
+  },
+  "liberia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Providence_Island_view_of_downtown_Monrovia.jpg",
+    "label": "Providence Island Monrovia"
+  },
+  "libya": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Leptis_Magna_%2829%29_%288288918733%29.jpg/1280px-Leptis_Magna_%2829%29_%288288918733%29.jpg",
+    "label": "Leptis Magna Ruins"
+  },
+  "liechtenstein": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Liechtenstein_asv2022-10_img22_Vaduz_Schloss.jpg/1280px-Liechtenstein_asv2022-10_img22_Vaduz_Schloss.jpg",
+    "label": "Vaduz Castle"
+  },
+  "lithuania": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Gediminas_Tower%2C_Vilnius%2C_Lithuania_-_Diliff.jpg/1280px-Gediminas_Tower%2C_Vilnius%2C_Lithuania_-_Diliff.jpg",
+    "label": "Gediminas Tower Vilnius"
+  },
+  "luxembourg": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Luxembourg_Grand_Ducal_Palace_01.jpg/1280px-Luxembourg_Grand_Ducal_Palace_01.jpg",
+    "label": "Luxembourg Old Quarter"
+  },
+  "madagascar": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Adansonia_grandidieri_Pat_Hooper.jpg/1280px-Adansonia_grandidieri_Pat_Hooper.jpg",
+    "label": "Avenue of the Baobabs"
+  },
+  "malawi": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Lake_Malawi_seen_from_orbit.jpg/1280px-Lake_Malawi_seen_from_orbit.jpg",
+    "label": "Lake Malawi"
+  },
+  "malaysia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Petronas_Towers_Logo.svg/1280px-Petronas_Towers_Logo.svg.png",
+    "label": "Petronas Towers Kuala Lumpur"
+  },
+  "maldives": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Mal%C3%A9.jpg/1280px-Mal%C3%A9.jpg",
+    "label": "Overwater Bungalows"
+  },
+  "mali": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Djenne_great_mud_mosque.jpg/1280px-Djenne_great_mud_mosque.jpg",
+    "label": "Great Mosque of Djenné"
+  },
+  "malta": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/1280px-St_Sebastian_Curtain_%28cropped%29.jpg",
+    "label": "Valletta Grand Harbour"
+  },
+  "marshall-islands": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Bikini_Atoll_2001-01-14%2C_Landsat_7_ETM%2B%2C_bands_3-2-1-8.png/1280px-Bikini_Atoll_2001-01-14%2C_Landsat_7_ETM%2B%2C_bands_3-2-1-8.png",
+    "label": "Bikini Atoll Lagoon"
+  },
+  "mauritania": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Chinguetti-Vue_Goblale_Vieille_ville.jpg/1280px-Chinguetti-Vue_Goblale_Vieille_ville.jpg",
+    "label": "Chinguetti Old Town"
+  },
+  "mauritius": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Le_Morne_Peninsula_in_Mauritius_%2853697779236%29.jpg/1280px-Le_Morne_Peninsula_in_Mauritius_%2853697779236%29.jpg",
+    "label": "Le Morne Brabant"
+  },
+  "mexico": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/1280px-Chichen_Itza_3.jpg",
+    "label": "Chichen Itza"
+  },
+  "micronesia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Nan_madol.jpg/1280px-Nan_madol.jpg",
+    "label": "Nan Madol Ruins"
+  },
+  "moldova": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Stanca_deasupra_Rautului_Butuceni.jpg/1280px-Stanca_deasupra_Rautului_Butuceni.jpg",
+    "label": "Orheiul Vechi Monastery"
+  },
+  "monaco": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Panorama_von_Monaco-La_Turbie.jpg/1280px-Panorama_von_Monaco-La_Turbie.jpg",
+    "label": "Monte Carlo Harbour"
+  },
+  "mongolia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Gobi_Desert.jpg/1280px-Gobi_Desert.jpg",
+    "label": "Gobi Desert & Khüiten Peak"
+  },
+  "montenegro": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Kotor_aerial_1.jpg/1280px-Kotor_aerial_1.jpg",
+    "label": "Bay of Kotor"
+  },
+  "morocco": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/c/ce/Hassan_II_mosque%2C_Casablanca_2.jpg/1280px-Hassan_II_mosque%2C_Casablanca_2.jpg",
+    "label": "Hassan II Mosque Casablanca"
+  },
+  "mozambique": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/ISS059-E-92404_-_View_of_Mozambique.jpg/1280px-ISS059-E-92404_-_View_of_Mozambique.jpg",
+    "label": "Bazaruto Archipelago"
+  },
+  "myanmar": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Shwedagon_Pagoda_2017.jpg/1280px-Shwedagon_Pagoda_2017.jpg",
+    "label": "Shwedagon Pagoda Yangon"
+  },
+  "namibia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sossusvlei.jpg/1280px-Sossusvlei.jpg",
+    "label": "Sossusvlei Dunes"
+  },
+  "nauru": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Living_on_a_Blue_Planet_-_Nauru.jpg/1280px-Living_on_a_Blue_Planet_-_Nauru.jpg",
+    "label": "Anibare Bay"
+  },
+  "nepal": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg/1280px-Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg",
+    "label": "Mount Everest Region"
+  },
+  "netherlands": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png/1280px-Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png",
+    "label": "Amsterdam Canals"
+  },
+  "new-zealand": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Milford_Sound_%28New_Zealand%29.JPG/1280px-Milford_Sound_%28New_Zealand%29.JPG",
+    "label": "Milford Sound"
+  },
+  "nicaragua": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Nicaragua_2017-03-15_%2833978834325%29.jpg/1280px-Nicaragua_2017-03-15_%2833978834325%29.jpg",
+    "label": "Granada Colonial City"
+  },
+  "niger": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/1997_277-16A_Agadez_hotel.jpg/1280px-1997_277-16A_Agadez_hotel.jpg",
+    "label": "Agadez Grand Mosque"
+  },
+  "nigeria": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Zuma_Rock.jpg",
+    "label": "Zuma Rock"
+  },
+  "north-korea": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Tower_of_Juche_Idea%2C_Pyongyang%2C_North_Korea_%282909246855%29.jpg/1280px-Tower_of_Juche_Idea%2C_Pyongyang%2C_North_Korea_%282909246855%29.jpg",
+    "label": "Juche Tower Pyongyang"
+  },
+  "north-macedonia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Lake_Ohrid%2C_Macedonia-Albania_viewed_from_a_NASA_satellite.jpg/1280px-Lake_Ohrid%2C_Macedonia-Albania_viewed_from_a_NASA_satellite.jpg",
+    "label": "Lake Ohrid"
+  },
+  "norway": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Geirangerfjord_.jpg/1280px-Geirangerfjord_.jpg",
+    "label": "Geirangerfjord"
+  },
+  "oman": {
+    "image": "https://upload.wikimedia.org/wikipedia/en/thumb/5/5b/Sultan_Qaboos_Grand_Mosque_RB.jpg/1280px-Sultan_Qaboos_Grand_Mosque_RB.jpg",
+    "label": "Sultan Qaboos Grand Mosque"
+  },
+  "pakistan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Badshahi_Mosque_front_picture.jpg/1280px-Badshahi_Mosque_front_picture.jpg",
+    "label": "Badshahi Mosque Lahore"
+  },
+  "palau": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Ngerukewid-2016-aerial-view-Luka-Peternel.jpg/1280px-Ngerukewid-2016-aerial-view-Luka-Peternel.jpg",
+    "label": "Rock Islands"
+  },
+  "panama": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Panama_Canal_Map_EN.svg/1280px-Panama_Canal_Map_EN.svg.png",
+    "label": "Panama Canal Miraflores"
+  },
+  "papua-new-guinea": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Mount_Wilhelm.jpg/1280px-Mount_Wilhelm.jpg",
+    "label": "Mount Wilhelm"
+  },
+  "paraguay": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Itaipu_geral.jpg/1280px-Itaipu_geral.jpg",
+    "label": "Itaipu Dam"
+  },
+  "peru": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Machu_Picchu%2C_2023_%28012%29.jpg/1280px-Machu_Picchu%2C_2023_%28012%29.jpg",
+    "label": "Machu Picchu"
+  },
+  "philippines": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Banaue-terrace.JPG/1280px-Banaue-terrace.JPG",
+    "label": "Banaue Rice Terraces"
+  },
+  "poland": {
+    "image": "https://images.pexels.com/photos/1001437/pexels-photo-1001437.jpeg",
+    "label": "Warsaw Old Town"
+  },
+  "portugal": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Bel%C3%A9m_Tower_in_Lisbon%2C_Portugal.jpg/1280px-Bel%C3%A9m_Tower_in_Lisbon%2C_Portugal.jpg",
+    "label": "Belém Tower Lisbon"
+  },
+  "qatar": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/The_Pearl_Marina_in_Nov_2013.jpg/1280px-The_Pearl_Marina_in_Nov_2013.jpg",
+    "label": "Doha Skyline"
+  },
+  "republic-of-the-congo": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Loxodonta_cyclotis%2C_Odzala-Kokoua_National_Park%2C_Republic_of_the_Congo_53146541.jpg",
+    "label": "Odzala-Kokoua Forest"
+  },
+  "romania": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Castelul_Bran2.jpg/1280px-Castelul_Bran2.jpg",
+    "label": "Bran Castle Transylvania"
+  },
+  "russia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Kremlin_and_Red_Square.1.jpg/1280px-Kremlin_and_Red_Square.1.jpg",
+    "label": "Red Square Moscow"
+  },
+  "rwanda": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Volcanoes_National_Park_Banner_Image.gif/1280px-Volcanoes_National_Park_Banner_Image.gif",
+    "label": "Volcanoes National Park"
+  },
+  "saint-kitts-and-nevis": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/BrimstoneHill01.jpg/1280px-BrimstoneHill01.jpg",
+    "label": "Brimstone Hill Fortress"
+  },
+  "saint-lucia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pitons-aerial.jpg/1280px-Pitons-aerial.jpg",
+    "label": "Pitons"
+  },
+  "saint-vincent-and-the-grenadines": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Soufriere.jpg",
+    "label": "La Soufrière Volcano"
+  },
+  "samoa": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/To_Sua_Trench_%286932911180%29.jpg/1280px-To_Sua_Trench_%286932911180%29.jpg",
+    "label": "To Sua Ocean Trench"
+  },
+  "san-marino": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Guaita_Fortress_-_San_Marino_-_2024_02_13_-_GT_02_%28details%29.jpg/1280px-Guaita_Fortress_-_San_Marino_-_2024_02_13_-_GT_02_%28details%29.jpg",
+    "label": "Guaita Tower"
+  },
+  "s-o-tom-and-pr-ncipe": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Pico_C%C3%A3o_Grande.jpg/1280px-Pico_C%C3%A3o_Grande.jpg",
+    "label": "Pico Cão Grande"
+  },
+  "saudi-arabia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Kingdom_Centre_Riyadh_2024.jpeg/1280px-Kingdom_Centre_Riyadh_2024.jpeg",
+    "label": "Kingdom Centre Riyadh"
+  },
+  "senegal": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Monument_renaissance.jpg/1280px-Monument_renaissance.jpg",
+    "label": "African Renaissance Monument"
+  },
+  "serbia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/P037152-661920_-_Belgrade_fortress_stand_at_the_downtown_of_Belgrade.jpg/1280px-P037152-661920_-_Belgrade_fortress_stand_at_the_downtown_of_Belgrade.jpg",
+    "label": "Belgrade Fortress"
+  },
+  "seychelles": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/La_Digue_asv2024-10_img22_Union_Estate.jpg/1280px-La_Digue_asv2024-10_img22_Union_Estate.jpg",
+    "label": "Anse Source d'Argent"
+  },
+  "sierra-leone": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cotton_Tree_with_stump_and_Sierra_Leonean_flag.jpg/1280px-Cotton_Tree_with_stump_and_Sierra_Leonean_flag.jpg",
+    "label": "Freetown Cotton Tree"
+  },
+  "singapore": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Marina_Bay_Sands_%28I%29.jpg/1280px-Marina_Bay_Sands_%28I%29.jpg",
+    "label": "Marina Bay Sands"
+  },
+  "slovakia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Spis_Castle_-_Slovakia.jpg",
+    "label": "Spiš Castle"
+  },
+  "slovenia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Lake_Bled_from_the_Mountain.jpg/1280px-Lake_Bled_from_the_Mountain.jpg",
+    "label": "Lake Bled"
+  },
+  "solomon-islands": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Vangunu_Island_NASA.jpg",
+    "label": "Marovo Lagoon"
+  },
+  "somalia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Laas_Geel.jpg",
+    "label": "Laas Geel Cave Paintings"
+  },
+  "south-africa": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Table_Mountain_DanieVDM.jpg/1280px-Table_Mountain_DanieVDM.jpg",
+    "label": "Table Mountain Cape Town"
+  },
+  "south-korea": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg/1280px-%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg",
+    "label": "Gyeongbokgung Palace Seoul"
+  },
+  "south-sudan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/John_Garang_Mausoleum_Square_in_Juba.JPG/1280px-John_Garang_Mausoleum_Square_in_Juba.JPG",
+    "label": "Boma National Park"
+  },
+  "spain": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ef/SF_maig_2_cropped.jpg",
+    "label": "Sagrada Família Barcelona"
+  },
+  "sri-lanka": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/1280px-Sigiriya_%28141688197%29.jpeg",
+    "label": "Sigiriya Rock Fortress"
+  },
+  "sudan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/NubianMeroePyramids30sep2005%282%29.jpg",
+    "label": "Meroë Pyramids"
+  },
+  "suriname": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Paramaribo_city_collage.png/1280px-Paramaribo_city_collage.png",
+    "label": "Paramaribo Historic Centre"
+  },
+  "sweden": {
+    "image": "https://images.pexels.com/photos/1001801/pexels-photo-1001801.jpeg",
+    "label": "Gamla Stan Stockholm"
+  },
+  "switzerland": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Matterhorn_from_Domh%C3%BCtte_-_2.jpg/1280px-Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+    "label": "Matterhorn Zermatt"
+  },
+  "syria": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Palmyra_03.jpg/1280px-Palmyra_03.jpg",
+    "label": "Palmyra Ruins"
+  },
+  "tajikistan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/%D0%9B%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D1%85_%D0%BE%D1%84%D0%B8%D1%86%D0%B5%D1%80%D0%BE%D0%B2_%D1%8E%D0%B6%D0%BD._-_panoramio_%283%29.jpg/1280px-%D0%9B%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D1%85_%D0%BE%D1%84%D0%B8%D1%86%D0%B5%D1%80%D0%BE%D0%B2_%D1%8E%D0%B6%D0%BD._-_panoramio_%283%29.jpg",
+    "label": "Pamir Highway"
+  },
+  "tanzania": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Kilimanjaro_from_Amboseli.jpg/1280px-Kilimanjaro_from_Amboseli.jpg",
+    "label": "Mount Kilimanjaro"
+  },
+  "thailand": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg/1280px-Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg",
+    "label": "Grand Palace Bangkok"
+  },
+  "timor-leste": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Christ_Dili.jpg/1280px-Christ_Dili.jpg",
+    "label": "Cristo Rei of Dili"
+  },
+  "togo": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Togo_Taberma_house_02.jpg/1280px-Togo_Taberma_house_02.jpg",
+    "label": "Koutammakou Land of Batammariba"
+  },
+  "tonga": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Ha%CA%BBamonga.jpg/1280px-Ha%CA%BBamonga.jpg",
+    "label": "Ha'amonga 'a Maui Trilithon"
+  },
+  "trinidad-and-tobago": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/eb/POS_at_night_Skyline.jpg",
+    "label": "Maracas Bay"
+  },
+  "tunisia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/The_Amphitheatre_of_El_Jem%2C_built_around_AD_238_in_Thysdrus_in_Africa_Proconsularis%2C_the_estimated_capacity_is_35%2C000%2C_Tunisia_-_52717762494.jpg/1280px-The_Amphitheatre_of_El_Jem%2C_built_around_AD_238_in_Thysdrus_in_Africa_Proconsularis%2C_the_estimated_capacity_is_35%2C000%2C_Tunisia_-_52717762494.jpg",
+    "label": "Amphitheatre of El Jem"
+  },
+  "t-rkiye": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1280px-Hagia_Sophia_%28228968325%29.jpeg",
+    "label": "Hagia Sophia Istanbul"
+  },
+  "turkmenistan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Darvasa_gas_crater_panorama.jpg/1280px-Darvasa_gas_crater_panorama.jpg",
+    "label": "Door to Hell Darvaza"
+  },
+  "tuvalu": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Funafuti_airport_-_Fiji_Airways.jpg/1280px-Funafuti_airport_-_Fiji_Airways.jpg",
+    "label": "Funafuti Atoll"
+  },
+  "uganda": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Murchison_Falls_-_by_Boschlech.jpg/1280px-Murchison_Falls_-_by_Boschlech.jpg",
+    "label": "Murchison Falls"
+  },
+  "ukraine": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_%28cropped%29.jpg/1280px-80-391-0151_Kyiv_St.Sophia%27s_Cathedral_RB_18_2_%28cropped%29.jpg",
+    "label": "Saint Sophia Cathedral Kyiv"
+  },
+  "united-arab-emirates": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/1280px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg",
+    "label": "Burj Khalifa Dubai"
+  },
+  "united-kingdom": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/1280px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg",
+    "label": "Big Ben London"
+  },
+  "united-states": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/1280px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg",
+    "label": "Statue of Liberty New York"
+  },
+  "uruguay": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/PALACIO_LEGISLATIVO_01.JPG/1280px-PALACIO_LEGISLATIVO_01.JPG",
+    "label": "Montevideo Rambla"
+  },
+  "uzbekistan": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/RegistanSquare_Samarkand.jpg/1280px-RegistanSquare_Samarkand.jpg",
+    "label": "Registan Square Samarkand"
+  },
+  "vanuatu": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Mount_Yasur_eruption_2006%2C_Tanna_Island%2C_Vanuatu%2C_VAN_0516.jpg/1280px-Mount_Yasur_eruption_2006%2C_Tanna_Island%2C_Vanuatu%2C_VAN_0516.jpg",
+    "label": "Mount Yasur Volcano"
+  },
+  "vatican-city": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/1280px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+    "label": "St. Peter's Basilica"
+  },
+  "venezuela": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/SaltoAngel1.jpg",
+    "label": "Angel Falls"
+  },
+  "vietnam": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ha_Long_Bay_in_2019.jpg/1280px-Ha_Long_Bay_in_2019.jpg",
+    "label": "Ha Long Bay"
+  },
+  "yemen": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/San%27a03_flickr.jpg",
+    "label": "Old City Sana'a"
+  },
+  "zambia": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Victoria_Falls%2C_Zambia_%282019%29.jpg/1280px-Victoria_Falls%2C_Zambia_%282019%29.jpg",
+    "label": "Victoria Falls"
+  },
+  "zimbabwe": {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Puente_de_las_cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_10.jpg/1280px-Puente_de_las_cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_10.jpg",
+    "label": "Victoria Falls Gorge"
+  }
+}

@@ -5,6 +5,7 @@ import type {
 
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
+import { getCountryHeroImage } from "@/lib/country-images";
 import {
   allCountries,
   type DirectoryCountry,
@@ -286,6 +287,13 @@ export async function getServices(): Promise<ServiceContent[]> {
 
 function mapCountry(country: DatabaseCountry): DirectoryCountry {
   const code = country.isoCode ?? "XX";
+  const hero = getCountryHeroImage(
+    country.name,
+    country.slug,
+    country.region ?? "Other",
+    country.capital ?? "Not listed"
+  );
+
   return {
     name: country.name,
     slug: country.slug,
@@ -295,10 +303,8 @@ function mapCountry(country: DatabaseCountry): DirectoryCountry {
     subregion: country.subregion ?? "Global",
     flag: code.length === 2 ? flagFromCode(code) : "🌍",
     flagImage: country.flagImage ?? "https://flagcdn.com/w80/un.png",
-    image:
-      country.heroImage ??
-      "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1400&q=80",
-    imageLabel: country.imageLabel ?? country.name,
+    image: hero.image,
+    imageLabel: hero.label,
     overview: country.overview,
     visaRequirements: country.visaRequirements,
     documentsRequired: stringArray(country.documentsRequired),
