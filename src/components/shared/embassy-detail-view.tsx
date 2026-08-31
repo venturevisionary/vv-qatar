@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import type { DirectoryCountry } from "@/lib/countries";
+import { isWikimediaImage } from "@/lib/country-images";
 import type { EmbassyContent } from "@/lib/content";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -129,6 +130,7 @@ export function EmbassyDetailView({
             alt={`${country.name} embassy hero`}
             fill
             priority
+            unoptimized={isWikimediaImage(country.image)}
             className="object-cover"
           />
           <div className="absolute inset-0 bg-[#071f29]/65" />

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import type { DirectoryCountry } from "@/lib/countries";
+import { isWikimediaImage } from "@/lib/country-images";
 import { Reveal } from "@/components/shared/reveal";
 
 type CountryDetailViewProps = {
@@ -153,6 +154,7 @@ export function CountryDetailView({ country, contact }: CountryDetailViewProps) 
             alt={`${country.name} visa destination`}
             fill
             priority
+            unoptimized={isWikimediaImage(country.image)}
             sizes="100vw"
             className="object-cover"
           />

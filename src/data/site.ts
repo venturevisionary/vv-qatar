@@ -136,7 +136,7 @@ export const featuredCountryShowcase = [
     name: "Oman",
     place: "Sultan Qaboos Mosque",
     image:
-      "https://images.unsplash.com/photo-1577083552431-6e5fd75fcfb1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1200&q=80",
   },
   {
     name: "Kyrgyzstan",
