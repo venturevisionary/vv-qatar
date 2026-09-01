@@ -273,7 +273,15 @@ export function CountryDetailView({ country, contact }: CountryDetailViewProps) 
               </form>
 
               <p className="mt-4 text-xs leading-6 text-slate-500">
-                By applying, you agree to our terms of service and privacy policy.
+                By applying, you agree to our{" "}
+                <Link href="/terms-and-conditions" className="font-semibold text-[#087d8c] hover:text-[#073646]">
+                  Terms & Conditions
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy-policy" className="font-semibold text-[#087d8c] hover:text-[#073646]">
+                  Privacy Policy
+                </Link>
+                .
               </p>
             </div>
           </Reveal>

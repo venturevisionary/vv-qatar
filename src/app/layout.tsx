@@ -3,6 +3,7 @@ import { Alice, Berkshire_Swash, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 import { FloatingWhatsAppButton } from "@/components/shared/floating-whatsapp-button";
+import { WelcomeLeadPopup } from "@/components/shared/welcome-lead-popup";
 import { siteConfig } from "@/data/site";
 
 /** Brand moments only — logo, hero brand name, short accent marks */
@@ -49,6 +50,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col bg-[var(--background)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">
         {children}
+        <WelcomeLeadPopup />
         <FloatingWhatsAppButton />
       </body>
     </html>
