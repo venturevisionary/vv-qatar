@@ -9,6 +9,15 @@ export const contactInquirySchema = z.object({
   sourcePage: z.string().default("/contact"),
 });
 
+export const welcomeLeadSchema = z.object({
+  name: z.string().min(2).max(80),
+  email: z.email(),
+  phone: z.string().min(7).max(30),
+  interest: z.string().min(2).max(80).default("General visa consultation"),
+});
+
+export type WelcomeLeadInput = z.infer<typeof welcomeLeadSchema>;
+
 export const eligibilitySubmissionSchema = z.object({
   name: z.string().min(2).max(80),
   contact: z.string().min(5).max(120),

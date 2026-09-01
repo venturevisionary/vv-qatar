@@ -12,6 +12,7 @@ import {
 import { CalBookingEmbed } from "@/components/shared/cal-booking-embed";
 import { Reveal } from "@/components/shared/reveal";
 import { SocialLink } from "@/components/shared/social-link";
+import { legalDocumentsNav } from "@/data/legal";
 import { getGlobalContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
 
@@ -47,7 +48,7 @@ export async function SiteFooter() {
         className="mesh-overlay pointer-events-none absolute inset-0 z-0 opacity-[0.05]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-10 sm:pt-14 lg:px-8 lg:pb-8 lg:pt-16">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-6 sm:pb-10 sm:pt-14 lg:px-8 lg:pb-8 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-16">
           <Reveal variant="up">
             <p className="font-display text-xl leading-none text-white sm:text-2xl">
@@ -278,24 +279,37 @@ export async function SiteFooter() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.12} className="flex flex-col gap-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {siteConfig.name}. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <Link href="/contact" className="hover:text-[#f5dfa1]">
-              Privacy Policy
-            </Link>
-            <Link href="/contact" className="hover:text-[#f5dfa1]">
-              Terms & Conditions
-            </Link>
-            <a
-              href="#"
-              aria-label="Back to top"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-[#073646]"
-            >
-              <ArrowUp className="h-4 w-4" />
-            </a>
+        <div className="mt-10 border-t border-white/10 pt-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]">
+                Legal & Policies
+              </p>
+              <p className="mt-2 text-sm text-slate-300">
+                © 2026 {siteConfig.name}. All rights reserved.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {legalDocumentsNav.map((item) => (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className="rounded-full border border-[#d4af37]/45 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition hover:border-[#d4af37] hover:bg-[#087d8c]/35 hover:text-[#f5dfa1]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a
+                href="#"
+                aria-label="Back to top"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/45 bg-white/[0.06] text-white transition hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-[#073646]"
+              >
+                <ArrowUp className="h-4 w-4" />
+              </a>
+            </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </footer>
   );
