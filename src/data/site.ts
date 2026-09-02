@@ -1,5 +1,7 @@
 export const siteConfig = {
   name: "Venture Visionary",
+  brandLogo: "/vvqatar.jpeg",
+  brandLogoAlt: "Venture Visionary Visa Consultancy",
   tagline: "Trusted visa and immigration consultancy from Qatar to the world.",
   description:
     "A premium visa and immigration consultancy platform for study, work, visit, business, family, and permanent residency pathways.",
