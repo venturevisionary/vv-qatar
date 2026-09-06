@@ -20,7 +20,7 @@ export async function SiteHeader() {
     <>
       <header className="site-header-chrome fixed inset-x-0 top-0 z-50">
         <div className="site-header-accent" aria-hidden="true" />
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-2.5 lg:px-8">
           <BrandLogo priority size="header" />
 
           <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-black/25 px-2 py-1.5 text-sm text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] md:flex">

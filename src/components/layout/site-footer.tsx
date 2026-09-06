@@ -51,9 +51,9 @@ export async function SiteFooter() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-6 sm:pb-10 sm:pt-14 lg:px-8 lg:pb-8 lg:pt-16">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-16">
-          <Reveal variant="up">
+          <Reveal eager variant="up">
             <BrandLogo size="footer" />
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-5 flex items-center gap-3">
               <span className="h-px w-10 bg-[#d4af37]" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f5dfa1] sm:text-sm sm:tracking-[0.28em]">
                 Visa guidance simplified
@@ -289,12 +289,12 @@ export async function SiteFooter() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {legalDocumentsNav.map((item) => (
                 <Link
                   key={item.path}
                   href={item.path}
-                  className="rounded-full border border-[#d4af37]/40 bg-white/[0.05] px-2.5 py-1.5 text-[11px] font-semibold leading-none text-white transition hover:border-[#d4af37] hover:bg-[#087d8c]/35 hover:text-[#f5dfa1] sm:px-3 sm:text-xs"
+                  className="rounded-full border border-[#d4af37]/35 bg-white/[0.04] px-2 py-1 text-[10px] font-medium leading-none text-slate-200 transition hover:border-[#d4af37] hover:bg-[#087d8c]/30 hover:text-[#f5dfa1]"
                 >
                   {item.label}
                 </Link>
@@ -302,9 +302,9 @@ export async function SiteFooter() {
               <a
                 href="#"
                 aria-label="Back to top"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#d4af37]/40 bg-white/[0.05] text-white transition hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-[#073646]"
+                className="flex h-6 w-6 items-center justify-center rounded-full border border-[#d4af37]/35 bg-white/[0.04] text-white transition hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-[#073646]"
               >
-                <ArrowUp className="h-3.5 w-3.5" />
+                <ArrowUp className="h-3 w-3" />
               </a>
             </div>
           </div>

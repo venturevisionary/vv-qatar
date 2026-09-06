@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: [{ url: siteConfig.brandLogo, type: "image/jpeg" }],
-    shortcut: siteConfig.brandLogo,
-    apple: siteConfig.brandLogo,
+    icon: [{ url: siteConfig.favicon, type: "image/png" }],
+    shortcut: siteConfig.favicon,
+    apple: siteConfig.favicon,
   },
 };
 
