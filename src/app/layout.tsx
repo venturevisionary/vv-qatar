@@ -36,6 +36,11 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: [{ url: siteConfig.favicon, type: "image/png" }],
+    shortcut: siteConfig.favicon,
+    apple: siteConfig.favicon,
+  },
 };
 
 export default function RootLayout({
