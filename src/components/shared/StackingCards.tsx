@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useLayoutEffect,
   useRef,
@@ -8,6 +7,9 @@ import {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import { SafeImage } from "@/components/shared/safe-image";
+import { serviceImageForIndex } from "@/lib/media";
 
 /**
  * Card payload for StackingCards.
@@ -187,16 +189,16 @@ export function StackingCards({
             }
           >
             <div className="grid h-full min-h-[inherit] md:grid-cols-[0.95fr_1.05fr]">
-              <div className="relative min-h-48 sm:min-h-64 md:min-h-full">
-                <Image
-                  src={card.image}
+              <div className="relative isolate min-h-[220px] overflow-hidden bg-[linear-gradient(135deg,#d7e6ea_0%,#edf4f6_55%,#f7f1df_100%)] sm:min-h-[280px] md:min-h-full">
+                <SafeImage
+                  src={serviceImageForIndex(index, card.image)}
                   alt={card.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
-                  priority={index === 0}
+                  priority={index < 2}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#073646]/50 to-transparent md:bg-gradient-to-r" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073646]/55 via-[#073646]/10 to-transparent md:bg-gradient-to-r md:from-[#073646]/45 md:via-transparent md:to-transparent" />
               </div>
 
               <div className="flex flex-col justify-center gap-5 p-6 sm:gap-8 sm:p-10 md:p-14 lg:p-16">

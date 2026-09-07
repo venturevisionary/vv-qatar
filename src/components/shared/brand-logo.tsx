@@ -12,12 +12,14 @@ type BrandLogoProps = {
 
 const sizeConfig = {
   header: {
-    wrap: "h-[4.75rem] w-[12.25rem] sm:h-[5.25rem] sm:w-[13.75rem]",
-    sizes: "(max-width: 640px) 196px, 220px",
+    wrap: "h-11 w-[7.75rem] rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.22)] sm:h-[4.5rem] sm:w-[11.5rem] sm:rounded-2xl sm:shadow-[0_12px_32px_rgba(0,0,0,0.3)] md:h-[5rem] md:w-[13rem]",
+    sizes: "(max-width: 640px) 124px, (max-width: 768px) 184px, 208px",
+    pad: "p-0.5 sm:p-1",
   },
   footer: {
-    wrap: "h-[5.5rem] w-[14.25rem] sm:h-[6rem] sm:w-[15.5rem]",
-    sizes: "(max-width: 640px) 228px, 248px",
+    wrap: "h-14 w-[9.5rem] rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.25)] sm:h-[5.5rem] sm:w-[14.25rem] sm:rounded-2xl sm:shadow-[0_12px_32px_rgba(0,0,0,0.3)] md:h-[6rem] md:w-[15.5rem]",
+    sizes: "(max-width: 640px) 152px, (max-width: 768px) 228px, 248px",
+    pad: "p-1",
   },
 } as const;
 
@@ -31,7 +33,7 @@ export function BrandLogo({
 
   const image = (
     <span
-      className={`relative block shrink-0 overflow-hidden rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.3)] ring-1 ring-[#d4af37]/40 ${config.wrap} ${className}`}
+      className={`relative block shrink-0 overflow-hidden bg-white ring-1 ring-[#d4af37]/40 ${config.wrap} ${className}`}
     >
       <Image
         src={siteConfig.brandLogo}
@@ -40,7 +42,7 @@ export function BrandLogo({
         priority={priority}
         sizes={config.sizes}
         quality={100}
-        className="object-contain object-center p-1"
+        className={`object-contain object-center ${config.pad}`}
       />
     </span>
   );

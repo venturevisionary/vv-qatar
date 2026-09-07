@@ -14,6 +14,7 @@ import {
 
 import type { DirectoryCountry } from "@/lib/countries";
 import { isWikimediaImage } from "@/lib/country-images";
+import { QuickIntakeForm } from "@/components/shared/quick-intake-form";
 import { Reveal } from "@/components/shared/reveal";
 
 type CountryDetailViewProps = {
@@ -240,49 +241,18 @@ export function CountryDetailView({ country, contact }: CountryDetailViewProps) 
 
           <Reveal eager delay={0.12}>
             <div className="gold-glow rounded-[2rem] border border-white/15 bg-white p-6 text-[#073646] shadow-2xl">
-              <p className="text-sm uppercase tracking-[0.24em] text-[#087d8c]">
-                Quick Intake
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold">
-                Apply for {country.name} Visa
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Start your application in under a minute
-              </p>
-
-              <form className="mt-6 grid gap-4" onSubmit={(e) => e.preventDefault()}>
-                <input
-                  className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none"
-                  placeholder="Your Name"
-                />
-                <input
-                  className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none"
-                  placeholder="your@email.com"
-                  type="email"
-                />
-                <input
-                  className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none"
-                  placeholder="+974 3X XXX XXX"
-                />
-                <button
-                  type="submit"
-                  className="rounded-2xl bg-[#073646] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]"
-                >
-                  Start Application
-                </button>
-              </form>
-
-              <p className="mt-4 text-xs leading-6 text-slate-500">
-                By applying, you agree to our{" "}
-                <Link href="/terms-and-conditions" className="font-semibold text-[#087d8c] hover:text-[#073646]">
-                  Terms & Conditions
-                </Link>{" "}
-                and{" "}
-                <Link href="/privacy-policy" className="font-semibold text-[#087d8c] hover:text-[#073646]">
-                  Privacy Policy
-                </Link>
-                .
-              </p>
+              <QuickIntakeForm
+                sourcePage={`/countries/${country.slug}`}
+                interest={`${country.name} visa consultation`}
+                subject={`Country Quick Intake — ${country.name}`}
+                eyebrow="Quick Intake"
+                title={`Apply for ${country.name} Visa`}
+                description="Start your application in under a minute"
+                submitLabel="Start Application"
+                footnote=""
+                showLegalNote
+                variant="card"
+              />
             </div>
           </Reveal>
         </div>

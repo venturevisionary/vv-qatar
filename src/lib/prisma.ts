@@ -4,7 +4,7 @@ import { Pool } from "pg";
 
 import { requireServerEnv } from "@/lib/env";
 
-const POOL_VERSION = 3;
+const POOL_VERSION = 4;
 
 const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient;
@@ -44,9 +44,11 @@ const pool =
   globalForPrisma.pgPool ??
   new Pool({
     connectionString,
-    max: 2,
+    // Transaction pooler can handle more short-lived clients than session mode.
+    max: 8,
     idleTimeoutMillis: 10_000,
-    connectionTimeoutMillis: 15_000,
+    // Fail fast when the pool is saturated or the network is unreachable.
+    connectionTimeoutMillis: 3_000,
     allowExitOnIdle: true,
   });
 

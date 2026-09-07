@@ -1,0 +1,88 @@
+import { prisma } from "@/lib/prisma";
+
+const PROBE_TIMEOUT_MS = 2_000;
+const QUERY_TIMEOUT_MS = 4_000;
+const COOLDOWN_MS = 60_000;
+
+type DbState =
+  | { kind: "unknown" }
+  | { kind: "up" }
+  | { kind: "down"; until: number }
+  | { kind: "probing"; promise: Promise<boolean> };
+
+let state: DbState = { kind: "unknown" };
+let hasLoggedOutage = false;
+
+function rejectAfter(ms: number, message: string) {
+  return new Promise<never>((_, reject) => {
+    setTimeout(() => reject(new Error(message)), ms);
+  });
+}
+
+function markDown(error: unknown) {
+  state = { kind: "down", until: Date.now() + COOLDOWN_MS };
+  if (!hasLoggedOutage) {
+    hasLoggedOutage = true;
+    console.warn(
+      "Database content is unavailable; using bundled fallback content.",
+      error instanceof Error ? error.message : error
+    );
+  }
+}
+
+async function probeDatabase() {
+  await Promise.race([
+    prisma.$queryRaw`SELECT 1`,
+    rejectAfter(PROBE_TIMEOUT_MS, "Database probe timed out"),
+  ]);
+}
+
+async function ensureDatabaseReady(): Promise<boolean> {
+  if (state.kind === "up") return true;
+
+  if (state.kind === "down") {
+    if (Date.now() < state.until) return false;
+    state = { kind: "unknown" };
+  }
+
+  if (state.kind === "probing") {
+    return state.promise;
+  }
+
+  const promise = (async () => {
+    try {
+      await probeDatabase();
+      state = { kind: "up" };
+      hasLoggedOutage = false;
+      return true;
+    } catch (error) {
+      markDown(error);
+      return false;
+    }
+  })();
+
+  state = { kind: "probing", promise };
+  return promise;
+}
+
+/**
+ * Runs a Prisma read against the DB, or returns bundled fallback quickly when
+ * the database is down / saturated — without waiting on long connection queues.
+ */
+export async function databaseOrFallback<T>(
+  query: () => Promise<T>,
+  fallback: T
+): Promise<T> {
+  const ready = await ensureDatabaseReady();
+  if (!ready) return fallback;
+
+  try {
+    return await Promise.race([
+      query(),
+      rejectAfter(QUERY_TIMEOUT_MS, "Database query timed out"),
+    ]);
+  } catch (error) {
+    markDown(error);
+    return fallback;
+  }
+}

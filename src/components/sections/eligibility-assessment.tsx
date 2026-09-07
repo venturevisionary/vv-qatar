@@ -26,6 +26,9 @@ import {
   CountryFlagBadge as CountryFlag,
   CountryPicker,
 } from "@/components/sections/country-picker";
+import { PhoneInputWithCountryCode } from "@/components/shared/phone-input-with-country-code";
+import { isValidFullPhone } from "@/data/phone-country-codes";
+import { showError, showSuccess } from "@/lib/sweetalert";
 
 type DestinationOption = {
   name: string;
@@ -243,7 +246,7 @@ export function EligibilityAssessment({
           answers.documentReady && answers.fundsReady && answers.travelHistory
         );
       case 4:
-        return answers.name.trim().length >= 2 && answers.contact.trim().length >= 5;
+        return answers.name.trim().length >= 2 && isValidFullPhone(answers.contact);
       default:
         return false;
     }
@@ -252,6 +255,7 @@ export function EligibilityAssessment({
   async function submit() {
     if (!canContinue()) {
       setError("Complete this step to continue.");
+      await showError("Incomplete step", "Complete this step to continue.");
       return;
     }
     setLoading(true);
@@ -264,12 +268,19 @@ export function EligibilityAssessment({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.analysis) {
-        setError(data.message || "Assessment failed. Try again.");
+        const message = data.message || "Assessment failed. Try again.";
+        setError(message);
+        await showError("Assessment failed", message);
         return;
       }
       setAnalysis(data.analysis as EligibilityAnalysis);
+      await showSuccess(
+        "Assessment ready",
+        "Your eligibility briefing is ready below."
+      );
     } catch {
       setError("Something went wrong. Try again.");
+      await showError("Something went wrong", "Please try again in a moment.");
     } finally {
       setLoading(false);
     }
@@ -387,8 +398,8 @@ export function EligibilityAssessment({
   }
 
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-white shadow-[0_24px_80px_rgba(7,54,70,0.08)]">
-      <div className="border-b border-[#073646]/8 bg-[#f7fbfc] px-5 py-5 sm:px-8">
+    <div className="rounded-[2rem] border border-[#073646]/10 bg-white shadow-[0_24px_80px_rgba(7,54,70,0.08)]">
+      <div className="overflow-hidden rounded-t-[2rem] border-b border-[#073646]/8 bg-[#f7fbfc] px-5 py-5 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#087d8c]">
@@ -412,7 +423,7 @@ export function EligibilityAssessment({
         </div>
       </div>
 
-      <div className="p-5 sm:p-8">
+      <div className="relative overflow-visible p-5 sm:p-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -453,9 +464,12 @@ export function EligibilityAssessment({
                   label="Nationality / passport"
                   value={answers.nationality}
                   destinations={destinations}
-                  placeholder="Select nationality country"
+                  placeholder="Tap here — select your passport country"
                   onChange={(name) => patch({ nationality: name })}
                 />
+                <p className="-mt-2 text-[11px] text-slate-500">
+                  Choose the country on your passport. This field is required to continue.
+                </p>
                 <div>
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                     Current residence
@@ -561,17 +575,11 @@ export function EligibilityAssessment({
                     className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3.5 text-sm outline-none focus:border-[#d4af37]"
                   />
                 </label>
-                <label className="block">
-                  <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-                    WhatsApp / phone
-                  </span>
-                  <input
-                    value={answers.contact}
-                    onChange={(e) => patch({ contact: e.target.value })}
-                    placeholder="+974 …"
-                    className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-4 py-3.5 text-sm outline-none focus:border-[#d4af37]"
-                  />
-                </label>
+                <PhoneInputWithCountryCode
+                  value={answers.contact}
+                  onChange={(fullPhone) => patch({ contact: fullPhone })}
+                  defaultDialCode="+974"
+                />
                 <label className="block sm:col-span-2">
                   <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                     Note (optional)

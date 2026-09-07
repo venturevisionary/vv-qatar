@@ -111,15 +111,28 @@ export function CountryPicker({
 
   return (
     <div ref={rootRef} className="relative z-30">
-      <span className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
-        {label}
-      </span>
+      <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+          {label}
+        </span>
+        {!selected ? (
+          <span className="rounded-full bg-[#d4af37]/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8a6d12]">
+            Tap to select
+          </span>
+        ) : (
+          <span className="rounded-full bg-[#087d8c]/12 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#087d8c]">
+            Selected
+          </span>
+        )}
+      </div>
 
       <div
-        className={`overflow-hidden rounded-[1.35rem] border bg-white transition-all duration-300 ${
+        className={`overflow-hidden rounded-[1.35rem] border-2 bg-white transition-all duration-300 ${
           open
-            ? "border-[#d4af37]/80 shadow-[0_28px_70px_rgba(7,54,70,0.16)]"
-            : "border-[#073646]/12 shadow-[0_10px_28px_rgba(7,54,70,0.05)] hover:border-[#087d8c]/35"
+            ? "border-[#d4af37] shadow-[0_28px_70px_rgba(7,54,70,0.16)]"
+            : selected
+              ? "border-[#087d8c]/35 shadow-[0_10px_28px_rgba(7,54,70,0.05)] hover:border-[#087d8c]/55"
+              : "border-dashed border-[#d4af37]/70 bg-[linear-gradient(180deg,#fffdf7,#ffffff)] shadow-[0_12px_32px_rgba(212,175,55,0.12)] hover:border-[#d4af37] hover:shadow-[0_16px_40px_rgba(212,175,55,0.18)]"
         }`}
       >
         {!open ? (
@@ -132,26 +145,30 @@ export function CountryPicker({
               {selected ? (
                 <CountryFlag dest={selected} size="lg" />
               ) : (
-                <span className="flex h-8 w-11 items-center justify-center rounded-md border border-dashed border-[#073646]/20 bg-[#f7fbfc] text-[10px] tracking-wide text-slate-400">
+                <span className="flex h-10 w-12 items-center justify-center rounded-lg border border-dashed border-[#d4af37]/60 bg-[#fff8e8] text-[10px] font-semibold tracking-wide text-[#8a6d12]">
                   FLAG
                 </span>
               )}
               <span className="min-w-0">
                 <span
                   className={`block truncate text-sm font-semibold sm:text-base ${
-                    selected ? "text-[#073646]" : "text-slate-400"
+                    selected ? "text-[#073646]" : "text-[#073646]/70"
                   }`}
                 >
                   {selected?.name || placeholder}
                 </span>
-                <span className="mt-0.5 block text-[11px] text-slate-400">
+                <span className="mt-0.5 block text-[11px] text-slate-500">
                   {selected?.code
-                    ? selected.code
-                    : "Search from all countries"}
+                    ? `Passport country · ${selected.code}`
+                    : "Open list — search & scroll all countries"}
                 </span>
               </span>
             </span>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#edf4f6] text-[#073646]">
+            <span
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-sm ${
+                selected ? "bg-[#087d8c]" : "bg-[#073646]"
+              }`}
+            >
               <ChevronDown className="h-4 w-4" />
             </span>
           </button>
