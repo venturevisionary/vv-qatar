@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AdminImageField } from "@/components/admin/admin-image-field";
 import { AdminRichTextEditor } from "@/components/admin/admin-rich-text-editor";
 import { AdminPanel } from "@/components/admin/admin-ui";
+import { showError, showSuccess } from "@/lib/sweetalert";
 
 export type AdminField = {
   name: string;
@@ -104,6 +105,7 @@ export function AdminResourceForm({
         if (!text) {
           setError(`${field.label} is required`);
           setLoading(false);
+          await showError("Missing field", `${field.label} is required.`);
           return;
         }
       }
@@ -120,6 +122,7 @@ export function AdminResourceForm({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || "Save failed");
+        await showError("Save failed", data.error || "Could not save changes.");
         return;
       }
       setOk(method === "PATCH" ? "Updated successfully" : "Created successfully");
@@ -128,8 +131,15 @@ export function AdminResourceForm({
       }
       router.refresh();
       onDone?.();
+      await showSuccess(
+        method === "PATCH" ? "Updated" : "Created",
+        method === "PATCH"
+          ? "Your changes were saved successfully."
+          : "New item created successfully."
+      );
     } catch {
       setError("Save failed");
+      await showError("Save failed", "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }

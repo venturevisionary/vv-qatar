@@ -13,7 +13,9 @@ export const welcomeLeadSchema = z.object({
   name: z.string().min(2).max(80),
   email: z.email(),
   phone: z.string().min(7).max(30),
-  interest: z.string().min(2).max(80).default("General visa consultation"),
+  interest: z.string().min(2).max(120).default("General visa consultation"),
+  sourcePage: z.string().min(1).max(200).default("/welcome-popup"),
+  subject: z.string().min(2).max(160).optional(),
 });
 
 export type WelcomeLeadInput = z.infer<typeof welcomeLeadSchema>;

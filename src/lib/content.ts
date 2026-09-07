@@ -2,7 +2,10 @@ import type {
   Country as DatabaseCountry,
   VisaType as DatabaseVisaType,
 } from "@prisma/client";
+import { cache } from "react";
 
+import { databaseOrFallback } from "@/lib/db-guard";
+import { serviceImageForIndex } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import { getCountryHeroImage } from "@/lib/country-images";
@@ -41,30 +44,6 @@ import {
   type VisaCategory,
 } from "@/data/visa-types";
 
-let databaseUnavailableUntil = 0;
-
-async function databaseOrFallback<T>(
-  query: () => Promise<T>,
-  fallback: T
-): Promise<T> {
-  if (Date.now() < databaseUnavailableUntil) {
-    return fallback;
-  }
-
-  try {
-    return await query();
-  } catch (error) {
-    const shouldLog = Date.now() >= databaseUnavailableUntil;
-    databaseUnavailableUntil = Date.now() + 30_000;
-    if (shouldLog) {
-      console.warn(
-        "Database content is unavailable; using bundled fallback content.",
-        error instanceof Error ? error.message : error
-      );
-    }
-    return fallback;
-  }
-}
 
 function stringArray(value: unknown): string[] {
   return Array.isArray(value)
@@ -124,41 +103,42 @@ export type PageContentData = {
   heroAlt: string;
 };
 
-export async function getPageContent(
-  slug: string,
-  fallback: PageContentData
-): Promise<PageContentData> {
-  return databaseOrFallback(
-    async () => {
-      const page = await prisma.pageContent.findUnique({ where: { slug } });
+export const getPageContent = cache(
+  async (slug: string, fallback: PageContentData): Promise<PageContentData> => {
+    return databaseOrFallback(
+      async () => {
+        const page = await prisma.pageContent.findUnique({ where: { slug } });
 
-      if (!page || !page.isPublished) {
-        return fallback;
-      }
+        if (!page || !page.isPublished) {
+          return fallback;
+        }
 
-      return {
-        eyebrow: page.eyebrow,
-        title: page.title,
-        description: page.description,
-        heroImage: page.heroImage ?? fallback.heroImage,
-        heroAlt: page.heroAlt ?? fallback.heroAlt,
-      };
-    },
-    fallback
-  );
-}
+        return {
+          eyebrow: page.eyebrow,
+          title: page.title,
+          description: page.description,
+          heroImage: page.heroImage ?? fallback.heroImage,
+          heroAlt: page.heroAlt ?? fallback.heroAlt,
+        };
+      },
+      fallback
+    );
+  }
+);
 
-export async function getSiteSetting<T>(key: string, fallback: T): Promise<T> {
-  return databaseOrFallback(
-    async () => {
-      const setting = await prisma.siteSetting.findUnique({ where: { key } });
-      return setting ? (setting.value as T) : fallback;
-    },
-    fallback
-  );
-}
+export const getSiteSetting = cache(
+  async (key: string, fallback: unknown): Promise<unknown> => {
+    return databaseOrFallback(
+      async () => {
+        const setting = await prisma.siteSetting.findUnique({ where: { key } });
+        return setting ? setting.value : fallback;
+      },
+      fallback
+    );
+  }
+) as <T>(key: string, fallback: T) => Promise<T>;
 
-export async function getGlobalContent() {
+export const getGlobalContent = cache(async () => {
   const fallback = {
     siteConfig,
     businessHours,
@@ -208,7 +188,7 @@ export async function getGlobalContent() {
     },
     fallback
   );
-}
+});
 
 function mapVisaType(record: DatabaseVisaType): VisaCategory {
   return {
@@ -226,7 +206,7 @@ function mapVisaType(record: DatabaseVisaType): VisaCategory {
   };
 }
 
-export async function getVisaTypes(): Promise<VisaCategory[]> {
+export const getVisaTypes = cache(async (): Promise<VisaCategory[]> => {
   return databaseOrFallback(
     async () => {
       const records = await prisma.visaType.findMany({
@@ -237,7 +217,7 @@ export async function getVisaTypes(): Promise<VisaCategory[]> {
     },
     staticVisaCategories
   );
-}
+});
 
 export async function getVisaType(slug: string): Promise<VisaCategory | undefined> {
   return databaseOrFallback(
@@ -256,14 +236,12 @@ export type ServiceContent = {
   image: string;
 };
 
-export async function getServices(): Promise<ServiceContent[]> {
+export const getServices = cache(async (): Promise<ServiceContent[]> => {
   const fallback = serviceHighlights.map((service, index) => ({
     title: service.title,
     slug: service.title.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
     description: service.description,
-    image:
-      staticVisaCategories[index % staticVisaCategories.length]?.image ??
-      staticVisaCategories[0].image,
+    image: serviceImageForIndex(index),
   }));
 
   return databaseOrFallback(
@@ -273,17 +251,17 @@ export async function getServices(): Promise<ServiceContent[]> {
         orderBy: { order: "asc" },
       });
       return records.length > 0
-        ? records.map((service) => ({
+        ? records.map((service, index) => ({
             title: service.title,
             slug: service.slug,
             description: service.shortDesc,
-            image: service.image ?? fallback[0].image,
+            image: serviceImageForIndex(index, service.image),
           }))
         : fallback;
     },
     fallback
   );
-}
+});
 
 function mapCountry(country: DatabaseCountry): DirectoryCountry {
   const code = country.isoCode ?? "XX";
@@ -341,14 +319,9 @@ function mapExtraEmbassyCountry(slug: string): DirectoryCountry | undefined {
   };
 }
 
-export async function getCountries(): Promise<DirectoryCountry[]> {
+export const getCountries = cache(async (): Promise<DirectoryCountry[]> => {
   return databaseOrFallback(
     async () => {
-      await prisma.country.deleteMany({
-        where: {
-          slug: { notIn: Array.from(KEEP_COUNTRY_SLUGS) },
-        },
-      });
       const records = await prisma.country.findMany({ orderBy: { order: "asc" } });
       const mapped = records.map(mapCountry).filter((country) =>
         SOVEREIGN_COUNTRY_SLUGS.has(country.slug)
@@ -357,7 +330,7 @@ export async function getCountries(): Promise<DirectoryCountry[]> {
     },
     allCountries
   );
-}
+});
 
 export type EmbassyDirectoryItem = DirectoryCountry & {
   embassyAddress?: string;
@@ -436,7 +409,7 @@ export async function pruneNonSovereignCountries() {
   }, 0);
 }
 
-export async function getPopularCountries(limit?: number) {
+export const getPopularCountries = cache(async (limit?: number) => {
   const fallback = limit ? menuCountries.slice(0, limit) : menuCountries;
   return databaseOrFallback(
     async () => {
@@ -449,7 +422,11 @@ export async function getPopularCountries(limit?: number) {
     },
     fallback
   );
-}
+});
+
+export const getHomeCountries = cache(async () => {
+  return getPopularCountries(homePreviewCountries.length);
+});
 
 export type EmbassyContent = {
   name: string;
@@ -514,7 +491,7 @@ export async function getEmbassy(countrySlug: string): Promise<EmbassyContent | 
   );
 }
 
-export async function getTestimonials() {
+export const getTestimonials = cache(async () => {
   return databaseOrFallback(
     async () => {
       const records = await prisma.testimonial.findMany({
@@ -532,9 +509,9 @@ export async function getTestimonials() {
     },
     testimonials
   );
-}
+});
 
-export async function getSuccessStories(): Promise<SuccessStoryContent[]> {
+export const getSuccessStories = cache(async (): Promise<SuccessStoryContent[]> => {
   return databaseOrFallback(
     async () => {
       const records = await prisma.successStory.findMany({
@@ -576,7 +553,7 @@ export async function getSuccessStories(): Promise<SuccessStoryContent[]> {
     },
     staticSuccessStories
   );
-}
+});
 
 export type BlogCardContent = BlogArticle;
 
@@ -618,24 +595,22 @@ function mapBlogPost(
   };
 }
 
-export async function getBlogPosts(
-  fallback: BlogArticle[] = staticBlogArticles
-): Promise<BlogArticle[]> {
-  return databaseOrFallback(
-    async () => {
-      const posts = await prisma.blogPost.findMany({
-        where: { isPublished: true },
-        include: { category: true },
-        orderBy: { publishedAt: "desc" },
-      });
-      return posts.length > 0
-        ? posts.map((post) => mapBlogPost(post, fallback))
-        : fallback;
-    },
-    fallback
-  );
-}
+export const getBlogPosts = cache(
+  async (fallback: BlogArticle[] = staticBlogArticles): Promise<BlogArticle[]> => {
+    return databaseOrFallback(
+      async () => {
+        const posts = await prisma.blogPost.findMany({
+          where: { isPublished: true },
+          include: { category: true },
+          orderBy: { publishedAt: "desc" },
+        });
+        return posts.length > 0
+          ? posts.map((post) => mapBlogPost(post, fallback))
+          : fallback;
+      },
+      fallback
+    );
+  }
+);
 
-export async function getHomeCountries() {
-  return getPopularCountries(homePreviewCountries.length);
-}
+

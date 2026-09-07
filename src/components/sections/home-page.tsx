@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   BadgeCheck,
@@ -24,8 +23,10 @@ import { SuccessStoriesGallery } from "@/components/sections/success-stories-gal
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import { HomeHeroBackground } from "@/components/shared/home-hero-background";
 import { HomeHeroCopy } from "@/components/shared/home-hero-copy";
+import { QuickIntakeForm } from "@/components/shared/quick-intake-form";
 import { HoverLift, Reveal } from "@/components/shared/reveal";
 import { RotatingEarth } from "@/components/shared/rotating-earth";
+import { SafeImage } from "@/components/shared/safe-image";
 import {
   StackingCards,
 } from "@/components/shared/StackingCards";
@@ -41,6 +42,7 @@ import {
   getVisaTypes,
 } from "@/lib/content";
 import { blogArticles as fallbackBlogArticles } from "@/data/blog";
+import { DEFAULT_FALLBACK_IMAGE, serviceImageForIndex } from "@/lib/media";
 
 const visaCategoryIcons = {
   GraduationCap,
@@ -131,7 +133,7 @@ export async function HomePage() {
     title: service.title,
     description: service.description,
     number: String(index + 1).padStart(2, "0"),
-    image: service.image,
+    image: serviceImageForIndex(index, service.image),
   }));
 
   const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -140,10 +142,10 @@ export async function HomePage() {
 
   return (
     <div className="brand-surface text-[#073646]">
-      <section className="hero-grid relative overflow-hidden">
+      <section className="hero-grid relative overflow-x-clip overflow-y-hidden">
         <HomeHeroBackground image={homeHero.image} alt={homeHero.alt} />
         <div className="mesh-overlay absolute inset-0 opacity-15" />
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-5 px-4 py-6 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:px-8 lg:py-24">
           <HomeHeroCopy
             eyebrow={homePage.eyebrow}
             title={homePage.title}
@@ -152,43 +154,27 @@ export async function HomePage() {
             trustStats={trustStats}
           />
 
-          <Reveal delay={0.2} variant="scale" eager className="relative z-10">
-            <div className="gold-glow teal-card overflow-hidden rounded-[1.5rem] sm:rounded-[2rem]">
-              <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal
+            delay={0.2}
+            variant="scale"
+            eager
+            className="relative z-10 w-full min-w-0"
+          >
+            <div className="gold-glow teal-card w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#d4af37]/20 sm:rounded-[2rem]">
+              <div className="grid w-full min-w-0 gap-0 lg:grid-cols-[0.95fr_1.05fr]">
                 <div className="relative hidden min-h-56 sm:block sm:min-h-72">
                   <RotatingEarth />
                 </div>
-                <div className="space-y-5 bg-white p-5 sm:p-6">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-[#087d8c] sm:text-sm">
-                      Quick Intake
-                    </p>
-                    <h2 className="mt-2 text-2xl font-semibold text-[#073646] sm:text-3xl">
-                      Start your free consultation
-                    </h2>
-                  </div>
-
-                  <div className="grid gap-3 sm:gap-4">
-                    <input
-                      className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none placeholder:text-slate-500"
-                      placeholder="Full name"
-                    />
-                    <input
-                      className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none placeholder:text-slate-500"
-                      placeholder="Email address"
-                    />
-                    <input
-                      className="rounded-2xl border border-[#073646]/10 bg-[#f7fbfc] px-4 py-3 text-sm outline-none placeholder:text-slate-500"
-                      placeholder="Phone or WhatsApp number"
-                    />
-                    <button className="rounded-2xl bg-[#073646] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646]">
-                      Start Application
-                    </button>
-                  </div>
-
-                  <div className="rounded-2xl border border-[#087d8c]/15 bg-[#087d8c]/8 p-4 text-sm text-[#073646]">
-                    Share your details and our visa experts will guide the next steps.
-                  </div>
+                <div className="bg-white p-4 sm:p-6">
+                  <QuickIntakeForm
+                    sourcePage="/"
+                    interest="Home page quick intake"
+                    subject="Home Quick Intake — Free Consultation"
+                    eyebrow="Quick Intake"
+                    title="Start your free consultation"
+                    submitLabel="Start Application"
+                    footnote="Share your details and our visa experts will guide the next steps."
+                  />
                 </div>
               </div>
             </div>
@@ -360,11 +346,12 @@ export async function HomePage() {
                     variant="scale"
                     className="h-full rounded-3xl border border-white/10 bg-slate-950/80 p-5 sm:p-6"
                   >
-                    <div className="relative mb-5 h-16 w-16 overflow-hidden rounded-full border border-white/10 sm:h-20 sm:w-20">
-                      <Image
-                        src={testimonial.image}
+                    <div className="relative mb-5 h-16 w-16 overflow-hidden rounded-full border border-white/10 bg-white/10 sm:h-20 sm:w-20">
+                      <SafeImage
+                        src={testimonial.image || DEFAULT_FALLBACK_IMAGE}
                         alt={testimonial.name}
                         fill
+                        sizes="80px"
                         className="object-cover"
                       />
                     </div>

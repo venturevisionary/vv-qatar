@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { isWikimediaImage } from "@/lib/country-images";
+import { SafeImage } from "@/components/shared/safe-image";
 
 type CountryImageCardProps = {
   name: string;
@@ -22,14 +21,13 @@ export function CountryImageCard({
   return (
     <Link
       href={href}
-      className="group relative overflow-hidden rounded-[1.25rem] border border-white/60 shadow-lg shadow-[#073646]/10 sm:rounded-[2rem]"
+      className="group relative overflow-hidden rounded-[1.25rem] border border-white/60 bg-[#edf4f6] shadow-lg shadow-[#073646]/10 sm:rounded-[2rem]"
     >
       <div className={`relative ${heightClass}`}>
-        <Image
+        <SafeImage
           src={image}
           alt={`${name} - ${subtitle}`}
           fill
-          unoptimized={isWikimediaImage(image)}
           sizes="(max-width: 768px) 50vw, (max-width: 1280px) 50vw, 25vw"
           className="object-cover transition duration-500 group-hover:scale-105"
         />

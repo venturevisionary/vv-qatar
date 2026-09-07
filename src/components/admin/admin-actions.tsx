@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { showConfirm, showError, showSuccess } from "@/lib/sweetalert";
+
 type TogglePublishButtonProps = {
   endpoint: string;
   id: string;
@@ -33,10 +35,16 @@ export function TogglePublishButton({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        alert(data.error || "Update failed");
+        await showError("Update failed", data.error || "Could not update status.");
         return;
       }
       router.refresh();
+      await showSuccess(
+        published ? "Moved to draft" : "Published",
+        published
+          ? "This item is now unpublished."
+          : "This item is now live."
+      );
     } finally {
       setLoading(false);
     }
@@ -69,7 +77,13 @@ export function DeleteButton({ endpoint, id, label = "Delete" }: DeleteButtonPro
   const [loading, setLoading] = useState(false);
 
   async function onDelete() {
-    if (!confirm("Delete this item permanently?")) return;
+    const ok = await showConfirm(
+      "Delete permanently?",
+      "This action cannot be undone.",
+      "Yes, delete"
+    );
+    if (!ok) return;
+
     setLoading(true);
     try {
       const url = new URL(endpoint, window.location.origin);
@@ -79,10 +93,11 @@ export function DeleteButton({ endpoint, id, label = "Delete" }: DeleteButtonPro
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        alert(data.error || "Delete failed");
+        await showError("Delete failed", data.error || "Could not delete item.");
         return;
       }
       router.refresh();
+      await showSuccess("Deleted", "The item was removed successfully.");
     } finally {
       setLoading(false);
     }
@@ -120,7 +135,10 @@ export function LeadStatusSelect({ id, status, kind }: LeadStatusSelectProps) {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        alert(data.error || "Status update failed");
+        await showError(
+          "Status update failed",
+          data.error || "Could not update lead status."
+        );
         return;
       }
       router.refresh();

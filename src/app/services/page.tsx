@@ -1,11 +1,11 @@
-import Image from "next/image";
-
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/shared/reveal";
+import { SafeImage } from "@/components/shared/safe-image";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent, getServices } from "@/lib/content";
+import { serviceImageForIndex } from "@/lib/media";
 
 export default async function ServicesPage() {
   const [services, page] = await Promise.all([
@@ -38,12 +38,14 @@ export default async function ServicesPage() {
               className="teal-card overflow-hidden rounded-[2rem]"
             >
               <div className="grid h-full md:grid-cols-[0.9fr_1.1fr]">
-                <div className="relative min-h-72">
-                  <Image
-                    src={service.image}
+                <div className="relative min-h-72 overflow-hidden bg-[#edf4f6]">
+                  <SafeImage
+                    src={serviceImageForIndex(index, service.image)}
                     alt={service.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 40vw"
                     className="object-cover"
+                    priority={index < 2}
                   />
                 </div>
                 <div className="p-8">

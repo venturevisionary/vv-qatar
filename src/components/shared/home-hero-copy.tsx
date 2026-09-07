@@ -27,52 +27,84 @@ export function HomeHeroCopy({
   trustStats,
 }: HomeHeroCopyProps) {
   const shouldReduceMotion = useReducedMotion();
+  const mobileStats = trustStats.slice(0, 2);
 
   return (
-    <Stagger eager className="relative z-10 max-w-3xl space-y-6 sm:space-y-8">
-      <StaggerItem>
-        <p className="type-eyebrow inline-flex max-w-full rounded-full border border-[#d4af37]/40 bg-white/10 px-3 py-2 text-[#f4e1a1] sm:px-4">
-          {eyebrow}
+    <Stagger
+      eager
+      className="relative z-10 w-full min-w-0 max-w-3xl space-y-4 sm:space-y-7 md:space-y-8"
+    >
+      <StaggerItem className="min-w-0">
+        <p className="inline-flex max-w-full rounded-full border border-[#d4af37]/45 bg-[#d4af37]/10 px-3 py-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-[#f5dfa1] sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.2em]">
+          <span className="block truncate sm:whitespace-normal sm:overflow-visible">
+            <span className="sm:hidden">Qatar visa & immigration</span>
+            <span className="hidden sm:inline">{eyebrow}</span>
+          </span>
         </p>
       </StaggerItem>
 
-      <StaggerItem className="space-y-4 sm:space-y-5">
-        <p className="font-display text-2xl text-[#f5dfa1] sm:text-3xl">
+      <StaggerItem className="min-w-0 space-y-2.5 sm:space-y-4 md:space-y-5">
+        <p className="font-display text-[1.55rem] leading-none text-[#f5dfa1] sm:text-3xl md:text-4xl">
           Venture Visionary
         </p>
-        <h1 className="font-heading max-w-4xl text-[2rem] leading-tight text-white sm:text-5xl sm:leading-tight lg:text-6xl">
+        <h1 className="font-heading w-full max-w-full text-[1.35rem] font-semibold leading-[1.25] text-balance text-white break-words sm:text-5xl sm:leading-tight lg:text-6xl">
           {title}
         </h1>
-        <p className="type-copy max-w-2xl text-slate-100 sm:!text-lg">
-          {description}
+        <p className="type-copy w-full max-w-full text-[0.875rem] leading-6 text-slate-100/95 break-words sm:line-clamp-none sm:!text-lg sm:leading-8">
+          <span className="line-clamp-3 sm:line-clamp-none">{description}</span>
         </p>
       </StaggerItem>
 
-      <StaggerItem className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-        <HoverLift lift={4}>
+      <StaggerItem className="flex min-w-0 w-full flex-col gap-2.5 sm:flex-row sm:gap-4">
+        <HoverLift lift={4} className="w-full min-w-0 sm:w-auto">
           <Link
             href="/eligibility"
-            className="inline-flex w-full items-center justify-center rounded-full bg-[#087d8c] px-6 py-3.5 text-center text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:text-base"
+            className="inline-flex w-full min-w-0 items-center justify-center rounded-full bg-[#087d8c] px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_12px_28px_rgba(8,125,140,0.35)] transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
           >
-            Check Visa Eligibility
+            <span className="sm:hidden">Check eligibility</span>
+            <span className="hidden sm:inline">Check Visa Eligibility</span>
           </Link>
         </HoverLift>
-        <HoverLift lift={4}>
+        <HoverLift lift={4} className="w-full min-w-0 sm:w-auto">
           <Link
             href={whatsappLink}
-            className="inline-flex w-full items-center justify-center rounded-full border border-white/20 px-6 py-3.5 text-center text-sm font-semibold text-white transition hover:border-[#d4af37] hover:bg-white/10 hover:text-[#f4e1a1] sm:w-auto sm:text-base"
+            className="inline-flex w-full min-w-0 items-center justify-center rounded-full border border-white/25 bg-white/5 px-4 py-2.5 text-center text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#d4af37] hover:bg-white/10 hover:text-[#f4e1a1] sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
           >
-            Chat With Visa Expert
+            <span className="sm:hidden">WhatsApp expert</span>
+            <span className="hidden sm:inline">Chat With Visa Expert</span>
           </Link>
         </HoverLift>
       </StaggerItem>
 
-      <StaggerItem>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <StaggerItem className="min-w-0 w-full">
+        <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:hidden">
+          {mobileStats.map((stat, index) => (
+            <motion.div
+              key={stat.label}
+              className="min-w-0 rounded-xl border border-white/12 bg-white/10 px-2.5 py-2.5 backdrop-blur-md"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                delay: 0.35 + index * 0.06,
+                duration: 0.45,
+                ease: easeSoft,
+              }}
+            >
+              <p className="font-heading text-base leading-none text-white sm:text-lg">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-[10px] leading-snug text-slate-200 break-words">
+                {stat.label}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="hidden w-full min-w-0 grid-cols-2 gap-3 sm:grid sm:gap-4 xl:grid-cols-4">
           {trustStats.map((stat, index) => (
             <motion.div
               key={stat.label}
-              className="rounded-2xl border border-white/10 bg-white/10 p-3 backdrop-blur sm:p-4"
+              className="min-w-0 rounded-2xl border border-white/10 bg-white/10 p-3 backdrop-blur sm:p-4"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
