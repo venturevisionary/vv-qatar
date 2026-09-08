@@ -31,15 +31,60 @@ const bodyFont = Alice({
 export const revalidate = 300;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.website),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.website }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  keywords: [
+    "visa consultancy Qatar",
+    "Venture Visionary",
+    "study visa",
+    "visit visa",
+    "immigration Doha",
+  ],
   icons: {
-    icon: [{ url: siteConfig.favicon, type: "image/png" }],
-    shortcut: siteConfig.favicon,
-    apple: siteConfig.favicon,
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: siteConfig.website,
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.brandLogoAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.name,
+    description: siteConfig.description,
+    images: ["/og.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 

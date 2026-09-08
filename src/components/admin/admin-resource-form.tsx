@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { AdminImageField } from "@/components/admin/admin-image-field";
+import { AdminLinksField } from "@/components/admin/admin-links-field";
 import { AdminRichTextEditor } from "@/components/admin/admin-rich-text-editor";
 import { AdminPanel } from "@/components/admin/admin-ui";
 import { showError, showSuccess } from "@/lib/sweetalert";
@@ -18,9 +19,10 @@ export type AdminField = {
     | "number"
     | "url"
     | "email"
-    | "checkbox"
+    |     "checkbox"
     | "select"
-    | "image";
+    | "image"
+    | "links";
   placeholder?: string;
   required?: boolean;
   options?: Array<{ value: string; label: string }>;
@@ -51,6 +53,8 @@ function toFormValues(
     const raw = initial?.[field.name];
     if (field.type === "checkbox") {
       values[field.name] = Boolean(raw);
+    } else if (field.type === "links") {
+      values[field.name] = raw ? String(raw) : "[]";
     } else if (raw === null || raw === undefined) {
       values[field.name] = "";
     } else {
@@ -94,7 +98,7 @@ export function AdminResourceForm({
       for (const field of fields) {
         if (!field.required) continue;
         const val = values[field.name];
-        if (field.type === "checkbox") continue;
+        if (field.type === "checkbox" || field.type === "links") continue;
         const text =
           field.type === "richtext"
             ? String(val || "")
@@ -158,6 +162,15 @@ export function AdminResourceForm({
               value={String(values[field.name] ?? "")}
               onChange={(url) =>
                 setValues((prev) => ({ ...prev, [field.name]: url }))
+              }
+            />
+          ) : field.type === "links" ? (
+            <AdminLinksField
+              key={field.name}
+              label={field.label}
+              value={String(values[field.name] ?? "[]")}
+              onChange={(json) =>
+                setValues((prev) => ({ ...prev, [field.name]: json }))
               }
             />
           ) : field.type === "richtext" ? (

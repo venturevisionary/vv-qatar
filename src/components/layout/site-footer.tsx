@@ -299,6 +299,18 @@ export async function SiteFooter() {
                   {item.label}
                 </Link>
               ))}
+              <Link
+                href="/sitemap.xml"
+                className="rounded-full border border-[#d4af37]/35 bg-white/[0.04] px-2 py-1 text-[10px] font-medium leading-none text-slate-200 transition hover:border-[#d4af37] hover:bg-[#087d8c]/30 hover:text-[#f5dfa1]"
+              >
+                Sitemap
+              </Link>
+              <Link
+                href="/robots.txt"
+                className="rounded-full border border-[#d4af37]/35 bg-white/[0.04] px-2 py-1 text-[10px] font-medium leading-none text-slate-200 transition hover:border-[#d4af37] hover:bg-[#087d8c]/30 hover:text-[#f5dfa1]"
+              >
+                Robots
+              </Link>
               <a
                 href="#"
                 aria-label="Back to top"

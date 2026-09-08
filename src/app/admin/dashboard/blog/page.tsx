@@ -17,6 +17,7 @@ export default async function AdminBlogPage() {
     { name: "title", label: "Title", required: true },
     { name: "coverImage", label: "Cover image", type: "image" as const },
     { name: "content", label: "Content", type: "richtext" as const, required: true },
+    { name: "links", label: "Useful links", type: "links" as const },
     { name: "isPublished", label: "Published", type: "checkbox" as const },
   ];
 
@@ -68,6 +69,7 @@ export default async function AdminBlogPage() {
                           title: post.title,
                           coverImage: post.coverImage,
                           content: post.content,
+                          links: JSON.stringify(post.links ?? []),
                           isPublished: post.isPublished,
                         }}
                       />

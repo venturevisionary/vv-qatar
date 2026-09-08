@@ -16,3 +16,23 @@ export function excerptFromHtml(input: string, max = 140) {
   if (text.length <= max) return text;
   return `${text.slice(0, max).trim()}…`;
 }
+
+/** Admin HTML or plain-text briefings both render as HTML. */
+export function articleBodyToHtml(content: string) {
+  const trimmed = content.trim();
+  if (!trimmed) return "";
+  const html = /<[a-z][\s\S]*>/i.test(trimmed)
+    ? trimmed
+    : trimmed
+        .split(/\n{2,}/)
+        .map((block) => `<p>${block.replace(/\n/g, "<br />")}</p>`)
+        .join("");
+
+  return html.replace(
+    /<a\s([^>]*href=["'](https?:\/\/[^"']+)["'][^>]*)>/gi,
+    (full, attrs: string) => {
+      if (/\btarget=/i.test(attrs)) return full;
+      return `<a ${attrs} target="_blank" rel="noopener noreferrer">`;
+    }
+  );
+}

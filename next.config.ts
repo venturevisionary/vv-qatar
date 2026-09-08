@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  async redirects() {
+    return [
+      { source: "/sitemap", destination: "/sitemap.xml", permanent: false },
+      { source: "/robots", destination: "/robots.txt", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       {

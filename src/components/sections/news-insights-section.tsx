@@ -61,7 +61,7 @@ export function NewsInsightsSection({ articles }: NewsInsightsSectionProps) {
           <Reveal variant="scale">
             <HoverLift lift={6}>
               <Link
-                href={`/blog#${featured.slug}`}
+                href={`/blog/${featured.slug}`}
                 className="group relative block min-h-[320px] overflow-hidden rounded-[1.5rem] bg-[#073646] sm:min-h-[420px] sm:rounded-[2rem]"
               >
               <Image
@@ -105,7 +105,7 @@ export function NewsInsightsSection({ articles }: NewsInsightsSectionProps) {
               <Reveal key={article.slug} delay={0.08 * (index + 1)} variant="right">
                 <HoverLift lift={5}>
                 <Link
-                  href={`/blog#${article.slug}`}
+                  href={`/blog/${article.slug}`}
                   className="group grid gap-4 rounded-[1.75rem] border border-[#073646]/10 bg-white/80 p-3 transition hover:border-[#087d8c]/35 hover:bg-white sm:grid-cols-[140px_1fr]"
                 >
                   <div className="relative h-40 overflow-hidden rounded-[1.35rem] sm:h-full sm:min-h-[120px]">

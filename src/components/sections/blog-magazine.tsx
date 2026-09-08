@@ -64,9 +64,10 @@ export function BlogMagazine({ articles }: BlogMagazineProps) {
       </Reveal>
 
       <Reveal>
-        <article
+        <Link
+          href={`/blog/${featured.slug}`}
           id={featured.slug}
-          className="grid overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-[#041f29] text-white lg:grid-cols-[1.15fr_0.85fr]"
+          className="grid overflow-hidden rounded-[2rem] border border-[#073646]/10 bg-[#041f29] text-white transition hover:border-[#d4af37]/40 lg:grid-cols-[1.15fr_0.85fr]"
         >
           <div className="relative min-h-[320px] lg:min-h-[520px]">
             <Image
@@ -103,15 +104,12 @@ export function BlogMagazine({ articles }: BlogMagazineProps) {
                 {featured.readTime}
               </span>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex w-fit items-center gap-2 rounded-full bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#073646] hover:bg-white"
-            >
-              Discuss this destination
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#d4af37] px-5 py-3 text-sm font-semibold text-[#073646]">
+              Read full briefing
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </span>
           </div>
-        </article>
+        </Link>
       </Reveal>
 
       <div>
@@ -133,9 +131,9 @@ export function BlogMagazine({ articles }: BlogMagazineProps) {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {remaining.map((article, index) => (
-            <Reveal key={article.slug} delay={index * 0.06}>
-              <article
-                id={article.slug}
+            <Reveal key={article.slug} delay={index * 0.06} className="h-full">
+              <Link
+                href={`/blog/${article.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#073646]/10 bg-white shadow-[0_18px_50px_rgba(7,54,70,0.06)] transition hover:-translate-y-1 hover:border-[#087d8c]/30 hover:shadow-[0_24px_60px_rgba(7,54,70,0.12)]"
               >
                 <div className="relative h-56 overflow-hidden">
@@ -161,7 +159,7 @@ export function BlogMagazine({ articles }: BlogMagazineProps) {
                       {article.readTime}
                     </span>
                   </div>
-                  <h3 className="mt-3 text-2xl font-semibold leading-snug text-[#073646]">
+                  <h3 className="mt-3 text-2xl font-semibold leading-snug text-[#073646] group-hover:text-[#087d8c]">
                     {article.title}
                   </h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
@@ -177,7 +175,7 @@ export function BlogMagazine({ articles }: BlogMagazineProps) {
                     </span>
                   </div>
                 </div>
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>

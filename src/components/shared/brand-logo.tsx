@@ -12,14 +12,12 @@ type BrandLogoProps = {
 
 const sizeConfig = {
   header: {
-    wrap: "h-11 w-[7.75rem] rounded-xl shadow-[0_6px_18px_rgba(0,0,0,0.22)] sm:h-[4.5rem] sm:w-[11.5rem] sm:rounded-2xl sm:shadow-[0_12px_32px_rgba(0,0,0,0.3)] md:h-[5rem] md:w-[13rem]",
-    sizes: "(max-width: 640px) 124px, (max-width: 768px) 184px, 208px",
-    pad: "p-0.5 sm:p-1",
+    wrap: "h-11 w-[8.25rem] sm:h-[4.5rem] sm:w-[12.75rem] md:h-[5rem] md:w-[14.25rem]",
+    sizes: "(max-width: 640px) 132px, (max-width: 768px) 204px, 228px",
   },
   footer: {
-    wrap: "h-14 w-[9.5rem] rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.25)] sm:h-[5.5rem] sm:w-[14.25rem] sm:rounded-2xl sm:shadow-[0_12px_32px_rgba(0,0,0,0.3)] md:h-[6rem] md:w-[15.5rem]",
-    sizes: "(max-width: 640px) 152px, (max-width: 768px) 228px, 248px",
-    pad: "p-1",
+    wrap: "h-16 w-[11rem] sm:h-[5.5rem] sm:w-[15.25rem] md:h-[6rem] md:w-[16.75rem]",
+    sizes: "(max-width: 640px) 176px, (max-width: 768px) 244px, 268px",
   },
 } as const;
 
@@ -33,7 +31,11 @@ export function BrandLogo({
 
   const image = (
     <span
-      className={`relative block shrink-0 overflow-hidden bg-white ring-1 ring-[#d4af37]/40 ${config.wrap} ${className}`}
+      className={`relative block shrink-0 ${config.wrap} ${className}`}
+      style={{
+        filter:
+          "drop-shadow(0 10px 18px rgba(0,0,0,0.32)) drop-shadow(0 0 16px rgba(212,175,55,0.2))",
+      }}
     >
       <Image
         src={siteConfig.brandLogo}
@@ -42,7 +44,8 @@ export function BrandLogo({
         priority={priority}
         sizes={config.sizes}
         quality={100}
-        className={`object-contain object-center ${config.pad}`}
+        unoptimized
+        className="bg-transparent object-contain object-left"
       />
     </span>
   );
@@ -53,7 +56,7 @@ export function BrandLogo({
     <Link
       href={href}
       aria-label={siteConfig.brandLogoAlt}
-      className="group inline-flex min-w-0 items-center transition hover:brightness-[1.04]"
+      className="group inline-flex min-w-0 items-center transition hover:brightness-110"
     >
       {image}
     </Link>
