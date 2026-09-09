@@ -8,6 +8,8 @@ import { PageShell } from "@/components/shared/page-shell";
 import { blogArticles } from "@/data/blog";
 import { getBlogPost, getBlogPosts, getGlobalContent } from "@/lib/content";
 
+export const revalidate = 0;
+
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -50,6 +52,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         description={article.excerpt}
         heroImage={article.image}
         heroImageAlt={article.title}
+        heroVariant="article"
       >
         <BlogArticleView
           article={article}

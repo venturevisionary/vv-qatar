@@ -1,6 +1,8 @@
 export const siteConfig = {
   name: "Venture Visionary",
   brandLogo: "/brand-mark.png",
+  brandMark: "/brand-icon.png?v=5",
+  brandTagline: "Visa & Business Consultancy",
   brandLogoAlt: "Venture Visionary Visa Consultancy",
   favicon: "/favicon.png",
   tagline: "Trusted visa and immigration consultancy from Qatar to the world.",

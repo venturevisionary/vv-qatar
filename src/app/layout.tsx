@@ -96,6 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${displayFont.variable} ${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--background)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">

@@ -12,6 +12,8 @@ type PageHeroProps = {
   description: string;
   image: string;
   imageAlt: string;
+  /** Article covers (infographics) stay fully visible instead of being cropped. */
+  variant?: "default" | "article";
 };
 
 const copyVariants = {
@@ -27,13 +29,50 @@ const copyVariants = {
   },
 };
 
-export function PageHero({
+function ArticleHero({
   eyebrow,
   title,
   description,
   image,
   imageAlt,
-}: PageHeroProps) {
+}: Omit<PageHeroProps, "variant">) {
+  return (
+    <section className="relative isolate overflow-hidden bg-[#073646] text-white">
+      <div className="relative bg-[#052833]">
+        <Image
+          key={image}
+          src={image}
+          alt={imageAlt}
+          width={1920}
+          height={1080}
+          priority
+          sizes="100vw"
+          className="mx-auto block h-auto w-full object-contain object-center"
+        />
+      </div>
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="mb-5 flex items-center gap-3">
+          <span className="h-px w-10 bg-[#d4af37] sm:w-12" />
+          <p className="type-eyebrow text-[#f5dfa1]">{eyebrow}</p>
+        </div>
+        <h1 className="font-heading max-w-4xl text-[2rem] leading-tight sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
+        <p className="type-copy mt-4 max-w-3xl text-slate-100 sm:mt-5 sm:!text-lg">
+          {description}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function DefaultHero({
+  eyebrow,
+  title,
+  description,
+  image,
+  imageAlt,
+}: Omit<PageHeroProps, "variant">) {
   const heroRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -68,6 +107,7 @@ export function PageHero({
           className="absolute inset-0"
         >
           <Image
+            key={image}
             src={image}
             alt={imageAlt}
             fill
@@ -105,9 +145,7 @@ export function PageHero({
           className="mb-5 flex items-center gap-3 sm:mb-6"
         >
           <span className="h-px w-10 bg-[#d4af37] sm:w-12" />
-          <p className="type-eyebrow text-[#f5dfa1]">
-            {eyebrow}
-          </p>
+          <p className="type-eyebrow text-[#f5dfa1]">{eyebrow}</p>
         </motion.div>
 
         <motion.h1
@@ -146,4 +184,11 @@ export function PageHero({
       />
     </section>
   );
+}
+
+export function PageHero({ variant = "default", ...props }: PageHeroProps) {
+  if (variant === "article") {
+    return <ArticleHero {...props} />;
+  }
+  return <DefaultHero {...props} />;
 }

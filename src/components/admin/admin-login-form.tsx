@@ -7,6 +7,8 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 
+import { BrandLogo } from "@/components/shared/brand-logo";
+
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function AdminLoginForm() {
@@ -72,8 +74,8 @@ export function AdminLoginForm() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, ease }}
         >
-          <p className="type-eyebrow text-[#f5dfa1]">Venture Visionary</p>
-          <h1 className="font-display text-5xl leading-tight text-white">
+          <BrandLogo size="footer" href="/" />
+          <h1 className="font-heading mt-8 text-4xl leading-tight text-white sm:text-5xl">
             Admin Control Center
           </h1>
           <p className="max-w-md text-base leading-8 text-slate-300">

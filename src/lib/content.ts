@@ -5,7 +5,7 @@ import type {
 import { cache } from "react";
 
 import { databaseOrFallback } from "@/lib/db-guard";
-import { serviceImageForIndex } from "@/lib/media";
+import { DEFAULT_FALLBACK_IMAGE, resolveMediaUrl, serviceImageForIndex } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import { parseBlogLinks } from "@/lib/blog-links";
@@ -590,7 +590,10 @@ function mapBlogPost(
     slug: post.slug,
     category: post.category?.name ?? matched?.category ?? "Visa Guide",
     excerpt: matched?.excerpt ?? excerptFromHtml(post.content),
-    image: post.coverImage ?? matched?.image ?? fallback[0]?.image ?? "",
+    image: resolveMediaUrl(
+      post.coverImage || matched?.image,
+      fallback[0]?.image ?? DEFAULT_FALLBACK_IMAGE
+    ),
     region: regionTag ?? matched?.region ?? "Global",
     readTime: matched?.readTime ?? estimateReadTime(post.content),
     publishedAt:
@@ -612,14 +615,33 @@ export const getBlogPosts = cache(
       async () => {
         const posts = await prisma.blogPost.findMany({
           where: { isPublished: true },
-          include: { category: true },
+          select: {
+            title: true,
+            slug: true,
+            coverImage: true,
+            tags: true,
+            links: true,
+            publishedAt: true,
+            content: true,
+            category: { select: { name: true } },
+          },
           orderBy: { publishedAt: "desc" },
         });
         return posts.length > 0
-          ? posts.map((post) => mapBlogPost(post, fallback))
+          ? posts.map((post) =>
+              mapBlogPost(
+                {
+                  ...post,
+                  // Listing only needs an excerpt — keep payload small.
+                  content: post.content.slice(0, 1600),
+                },
+                fallback
+              )
+            )
           : fallback;
       },
-      fallback
+      fallback,
+      { skipIfCoolingDown: false, isolateFailure: true, timeoutMs: 12_000 }
     );
   }
 );
@@ -628,14 +650,18 @@ export const getBlogPost = cache(async (slug: string): Promise<BlogArticle | nul
   const fallback =
     staticBlogArticles.find((article) => article.slug === slug) ?? null;
 
-  return databaseOrFallback(async () => {
-    const post = await prisma.blogPost.findFirst({
-      where: { slug, isPublished: true },
-      include: { category: true },
-    });
-    if (!post) return fallback;
-    return mapBlogPost(post, staticBlogArticles);
-  }, fallback);
+  return databaseOrFallback(
+    async () => {
+      const post = await prisma.blogPost.findFirst({
+        where: { slug, isPublished: true },
+        include: { category: true },
+      });
+      if (!post) return fallback;
+      return mapBlogPost(post, staticBlogArticles);
+    },
+    fallback,
+    { skipIfCoolingDown: false, isolateFailure: true, timeoutMs: 12_000 }
+  );
 });
 
 

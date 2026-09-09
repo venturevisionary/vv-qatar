@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -8,8 +7,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Loader2, MessageCircle, X } from "lucide-react";
 
 import { PhoneInputWithCountryCode } from "@/components/shared/phone-input-with-country-code";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { isValidFullPhone } from "@/data/phone-country-codes";
-import { siteConfig } from "@/data/site";
 import {
   WELCOME_POPUP_STORAGE_KEY,
   welcomePopupContent,
@@ -194,18 +193,8 @@ export function WelcomeLeadPopup() {
 
             <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-4 sm:pb-4 sm:pt-4">
               <div className="pr-10">
-                <div className="flex items-start gap-2.5 sm:items-center sm:gap-3">
-                  <span className="relative h-11 w-[7.5rem] shrink-0 sm:h-12 sm:w-[8.25rem]">
-                    <Image
-                      src={siteConfig.brandLogo}
-                      alt=""
-                      fill
-                      unoptimized
-                      className="bg-transparent object-contain object-left"
-                      sizes="132px"
-                    />
-                  </span>
-                  <div className="min-w-0 flex-1">
+                <BrandLogo size="compact" />
+                <div className="mt-3">
                     <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f5dfa1] sm:tracking-[0.22em]">
                       <MessageCircle className="h-3 w-3 shrink-0" />
                       {content.eyebrow}
@@ -216,7 +205,6 @@ export function WelcomeLeadPopup() {
                     >
                       {content.title}
                     </h2>
-                  </div>
                 </div>
                 <p className="mt-2 text-[12.5px] leading-5 text-white/70 sm:mt-2.5 sm:text-[13px]">
                   {content.description}
