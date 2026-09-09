@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import {
   Clock3,
@@ -10,7 +9,7 @@ import {
   Video,
 } from "lucide-react";
 
-import { siteConfig } from "@/data/site";
+import { BrandLogo } from "@/components/shared/brand-logo";
 
 type CalBookingEmbedProps = {
   calLink: string;
@@ -75,24 +74,11 @@ export function CalBookingEmbed({
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(212,175,55,0.12),transparent_42%)]"
         />
 
-        <div className="relative flex items-start gap-3">
-          <span className="relative mt-0.5 h-12 w-[6.75rem] shrink-0 sm:h-14 sm:w-[8rem]">
-            <Image
-              src={siteConfig.brandLogo}
-              alt=""
-              fill
-              sizes="128px"
-              unoptimized
-              className="bg-transparent object-contain object-left"
-            />
-          </span>
-
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#d4af37] sm:text-[11px]">
-              Venture Visionary · Doha
-            </p>
+        <div className="relative space-y-3">
+          <BrandLogo size="compact" />
+          <div className="min-w-0">
             <h3
-              className={`mt-1 font-heading font-semibold leading-snug text-white ${
+              className={`font-heading font-semibold leading-snug text-white ${
                 compact ? "text-lg sm:text-xl" : "text-xl sm:text-2xl"
               }`}
             >

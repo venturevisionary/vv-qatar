@@ -19,6 +19,8 @@ import {
   Users,
 } from "lucide-react";
 
+import { BrandLogo } from "@/components/shared/brand-logo";
+
 const nav = [
   { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/dashboard/leads", label: "Leads", icon: Users },
@@ -48,8 +50,8 @@ export function AdminShell({ userName, userRole, children }: AdminShellProps) {
       <div className="mx-auto flex min-h-screen max-w-[1600px]">
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[#073646]/10 bg-[#041f29] text-white lg:flex">
           <div className="border-b border-white/10 px-5 py-5">
-            <p className="font-display text-xl text-[#f5dfa1]">Venture Visionary</p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            <BrandLogo size="compact" href="/" />
+            <p className="mt-2 text-[11px] uppercase tracking-[0.2em] text-slate-400">
               Admin Panel
             </p>
           </div>

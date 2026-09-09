@@ -6,6 +6,8 @@ import { blogArticles } from "@/data/blog";
 import { pageHeroes } from "@/data/page-heroes";
 import { getBlogPosts, getPageContent } from "@/lib/content";
 
+export const revalidate = 0;
+
 export default async function BlogPage() {
   const [blogPosts, page] = await Promise.all([
     getBlogPosts(blogArticles),

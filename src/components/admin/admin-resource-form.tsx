@@ -276,6 +276,8 @@ type AdminEditButtonProps = {
   title?: string;
   fields: AdminField[];
   initialValues: Record<string, string | boolean | number | null | undefined>;
+  /** Load the full record (including large HTML) only when the editor opens. */
+  fetchOnOpen?: boolean;
   transformBody?: (
     values: Record<string, string | boolean>
   ) => Record<string, unknown>;
@@ -287,15 +289,57 @@ export function AdminEditButton({
   title = "Edit",
   fields,
   initialValues,
+  fetchOnOpen = false,
   transformBody,
 }: AdminEditButtonProps) {
   const [open, setOpen] = useState(false);
+  const [values, setValues] = useState(initialValues);
+  const [loading, setLoading] = useState(false);
+
+  async function openEditor() {
+    setOpen(true);
+    if (!fetchOnOpen) {
+      setValues(initialValues);
+      return;
+    }
+    setLoading(true);
+    try {
+      const res = await fetch(`${endpoint}?id=${encodeURIComponent(id)}`);
+      const data = await res.json().catch(() => ({}));
+      const post = data.post as
+        | {
+            title?: string;
+            coverImage?: string | null;
+            content?: string;
+            links?: unknown;
+            isPublished?: boolean;
+          }
+        | undefined;
+      if (res.ok && post) {
+        setValues({
+          title: post.title ?? "",
+          coverImage: post.coverImage ?? "",
+          content: post.content ?? "",
+          links: JSON.stringify(post.links ?? []),
+          isPublished: Boolean(post.isPublished),
+        });
+      } else {
+        setValues(initialValues);
+        await showError("Could not load post", data.error || "Try again.");
+      }
+    } catch {
+      setValues(initialValues);
+      await showError("Could not load post", "Try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => void openEditor()}
         className="rounded-full border border-[#073646]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#073646] hover:border-[#087d8c]"
       >
         Edit
@@ -318,17 +362,21 @@ export function AdminEditButton({
                 Close
               </button>
             </div>
-            <AdminResourceForm
-              embed
-              method="PATCH"
-              endpoint={endpoint}
-              fields={fields}
-              recordId={id}
-              initialValues={initialValues}
-              transformBody={transformBody}
-              submitLabel="Save changes"
-              onDone={() => setOpen(false)}
-            />
+            {loading ? (
+              <p className="py-10 text-center text-sm text-slate-500">Loading editor…</p>
+            ) : (
+              <AdminResourceForm
+                embed
+                method="PATCH"
+                endpoint={endpoint}
+                fields={fields}
+                recordId={id}
+                initialValues={values}
+                transformBody={transformBody}
+                submitLabel="Save changes"
+                onDone={() => setOpen(false)}
+              />
+            )}
           </div>
         </div>
       ) : null}

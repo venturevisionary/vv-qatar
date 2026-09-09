@@ -83,23 +83,15 @@ export function BlogArticleView({
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.7fr)] lg:items-start">
         <article className="min-w-0 space-y-6">
-          <Reveal className="overflow-hidden rounded-[1.75rem] border border-[#073646]/10 bg-white shadow-[0_18px_50px_rgba(7,54,70,0.06)]">
-            <div className="relative h-56 sm:h-80">
-              <SafeImage
-                src={article.image}
-                alt={article.title}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 65vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#031820]/55 to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full bg-[#073646]/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f5dfa1]">
+          <Reveal
+            eager
+            className="overflow-hidden rounded-[1.75rem] border border-[#073646]/10 bg-white shadow-[0_18px_50px_rgba(7,54,70,0.06)]"
+          >
+            <div className="space-y-5 p-5 sm:p-8">
+              <span className="inline-flex rounded-full bg-[#073646] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f5dfa1]">
                 {article.category}
               </span>
-            </div>
 
-            <div className="space-y-5 p-5 sm:p-8">
               <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                 <span className="inline-flex items-center gap-1.5">
                   <Globe2 className="h-3.5 w-3.5" />

@@ -1,16 +1,44 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 import { requireApiAdmin, slugify } from "@/lib/admin-api";
 import { parseBlogLinks } from "@/lib/blog-links";
 import { prisma } from "@/lib/prisma";
 
-export async function GET() {
+function revalidateBlog(slug?: string | null) {
+  revalidatePath("/blog");
+  revalidatePath("/blog/[slug]", "page");
+  if (slug) revalidatePath(`/blog/${slug}`);
+  revalidatePath("/");
+}
+
+export async function GET(request: Request) {
   const { error } = await requireApiAdmin();
   if (error) return error;
 
+  const id = new URL(request.url).searchParams.get("id");
+  if (id) {
+    const post = await prisma.blogPost.findUnique({
+      where: { id },
+      include: { category: true },
+    });
+    if (!post) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    return NextResponse.json({ post });
+  }
+
   const posts = await prisma.blogPost.findMany({
     orderBy: { updatedAt: "desc" },
-    include: { category: true },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      coverImage: true,
+      isPublished: true,
+      links: true,
+      updatedAt: true,
+    },
     take: 200,
   });
 
@@ -50,6 +78,7 @@ export async function POST(request: Request) {
     },
   });
 
+  revalidateBlog(post.slug);
   return NextResponse.json({ post });
 }
 
@@ -72,6 +101,7 @@ export async function PATCH(request: Request) {
   if (body.links !== undefined) data.links = parseBlogLinks(body.links);
 
   const post = await prisma.blogPost.update({ where: { id }, data });
+  revalidateBlog(post.slug);
   return NextResponse.json({ post });
 }
 
@@ -82,6 +112,11 @@ export async function DELETE(request: Request) {
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
 
+  const existing = await prisma.blogPost.findUnique({
+    where: { id },
+    select: { slug: true },
+  });
   await prisma.blogPost.delete({ where: { id } });
+  revalidateBlog(existing?.slug);
   return NextResponse.json({ ok: true });
 }

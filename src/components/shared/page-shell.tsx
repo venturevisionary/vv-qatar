@@ -8,6 +8,7 @@ type PageShellProps = {
   description: string;
   heroImage: string;
   heroImageAlt: string;
+  heroVariant?: "default" | "article";
   children?: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function PageShell({
   description,
   heroImage,
   heroImageAlt,
+  heroVariant = "default",
   children,
 }: PageShellProps) {
   return (
@@ -27,6 +29,7 @@ export function PageShell({
         description={description}
         image={heroImage}
         imageAlt={heroImageAlt}
+        variant={heroVariant}
       />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">{children}</section>

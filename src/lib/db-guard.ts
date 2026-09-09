@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/prisma";
 
 const PROBE_TIMEOUT_MS = 2_000;
-const QUERY_TIMEOUT_MS = 4_000;
-const COOLDOWN_MS = 60_000;
+const QUERY_TIMEOUT_MS = 8_000;
+const COOLDOWN_MS = 8_000;
 
 type DbState =
   | { kind: "unknown" }
@@ -65,24 +65,40 @@ async function ensureDatabaseReady(): Promise<boolean> {
   return promise;
 }
 
+type DatabaseOrFallbackOptions = {
+  /** When false, still query even if a recent timeout marked the DB down. */
+  skipIfCoolingDown?: boolean;
+  timeoutMs?: number;
+  /** When true, a failure returns fallback without putting the whole site in cooldown. */
+  isolateFailure?: boolean;
+};
+
 /**
  * Runs a Prisma read against the DB, or returns bundled fallback quickly when
  * the database is down / saturated — without waiting on long connection queues.
  */
 export async function databaseOrFallback<T>(
   query: () => Promise<T>,
-  fallback: T
+  fallback: T,
+  options: DatabaseOrFallbackOptions = {}
 ): Promise<T> {
-  const ready = await ensureDatabaseReady();
-  if (!ready) return fallback;
+  const skipIfCoolingDown = options.skipIfCoolingDown ?? true;
+  const timeoutMs = options.timeoutMs ?? QUERY_TIMEOUT_MS;
+
+  if (skipIfCoolingDown) {
+    const ready = await ensureDatabaseReady();
+    if (!ready) return fallback;
+  }
 
   try {
     return await Promise.race([
       query(),
-      rejectAfter(QUERY_TIMEOUT_MS, "Database query timed out"),
+      rejectAfter(timeoutMs, "Database query timed out"),
     ]);
   } catch (error) {
-    markDown(error);
+    if (!options.isolateFailure) {
+      markDown(error);
+    }
     return fallback;
   }
 }

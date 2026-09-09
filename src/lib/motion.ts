@@ -11,8 +11,8 @@ export const duration = {
 
 export const viewportOnce = {
   once: true,
-  amount: 0.15,
-  margin: "0px 0px -10% 0px",
+  amount: "some" as const,
+  margin: "0px 0px -5% 0px",
 } as const;
 
 export const fadeUp = {

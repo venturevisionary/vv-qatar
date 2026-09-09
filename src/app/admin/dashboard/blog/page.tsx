@@ -9,7 +9,14 @@ export default async function AdminBlogPage() {
   await requireAdminSession();
   const posts = await prisma.blogPost.findMany({
     orderBy: { updatedAt: "desc" },
-    include: { category: true },
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      coverImage: true,
+      isPublished: true,
+      links: true,
+    },
     take: 100,
   });
 
@@ -65,10 +72,10 @@ export default async function AdminBlogPage() {
                         id={post.id}
                         title={post.title}
                         fields={fields}
+                        fetchOnOpen
                         initialValues={{
                           title: post.title,
                           coverImage: post.coverImage,
-                          content: post.content,
                           links: JSON.stringify(post.links ?? []),
                           isPublished: post.isPublished,
                         }}

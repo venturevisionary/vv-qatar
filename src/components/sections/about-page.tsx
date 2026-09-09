@@ -5,25 +5,21 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useRef } from "react";
 import {
-  Bell,
   Building2,
-  CalendarDays,
   Eye,
   FileText,
-  FolderOpen,
   Landmark,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
-  Plane,
-  Search,
   ShieldCheck,
   Sparkles,
   UserRound,
 } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
+import { ProcessJourney } from "@/components/sections/process-journey";
 import { Reveal } from "@/components/shared/reveal";
 import {
   aboutCta,
@@ -176,22 +172,6 @@ function WhyIcon({ name }: { name: (typeof aboutWhy.reasons)[number]["icon"] }) 
       return <MessageCircle className={className} />;
     case "shield":
       return <ShieldCheck className={className} />;
-  }
-}
-
-function StepIcon({ name }: { name: (typeof aboutProcess.steps)[number]["icon"] }) {
-  const className = "h-5 w-5";
-  switch (name) {
-    case "calendar":
-      return <CalendarDays className={className} />;
-    case "search":
-      return <Search className={className} />;
-    case "folder":
-      return <FolderOpen className={className} />;
-    case "plane":
-      return <Plane className={className} />;
-    case "bell":
-      return <Bell className={className} />;
   }
 }
 
@@ -657,87 +637,19 @@ export function AboutPageView({
 
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <Reveal className="mx-auto max-w-3xl space-y-3 text-center sm:space-y-4">
-          <p className="type-eyebrow text-[#087d8c]">{process.eyebrow}</p>
-          <h2 className="font-heading text-[1.75rem] sm:text-4xl">
-            <Mobile>{process.titleMobile}</Mobile>
-            <Desktop>{process.title}</Desktop>
-          </h2>
-          <p className="type-copy text-slate-600">
-            <Mobile>{process.descriptionMobile}</Mobile>
-            <Desktop>{process.description}</Desktop>
-          </p>
-        </Reveal>
-
-        {/* Mobile vertical timeline */}
-        <div className="relative mt-10 space-y-5 lg:hidden">
-          <motion.div
-            className="absolute bottom-2 left-[1.35rem] top-2 w-px origin-top bg-gradient-to-b from-[#d4af37] via-[#087d8c] to-[#073646]/20"
-            initial={shouldReduceMotion ? false : { scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 1.1, ease }}
-          />
-          {process.steps.map((step, index) => (
-            <Reveal key={step.number} delay={index * 0.08} variant="left">
-              <div className="relative flex gap-3.5 pl-1">
-                <motion.span
-                  className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#073646] font-display text-sm text-[#f5dfa1] shadow-[0_0_0_4px_rgba(237,244,246,1)]"
-                  whileInView={
-                    shouldReduceMotion
-                      ? undefined
-                      : { scale: [0.7, 1.08, 1] }
-                  }
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: index * 0.05 }}
-                >
-                  {step.number}
-                </motion.span>
-                <div className="flex-1 pb-1">
-                  <div className="mb-1.5 inline-flex items-center gap-2 text-[#087d8c]">
-                    <StepIcon name={step.icon} />
-                    <h3 className="font-heading text-base text-[#073646]">
-                      {step.titleMobile}
-                    </h3>
-                  </div>
-                  <p className="type-copy text-slate-600">{step.descriptionMobile}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Desktop horizontal timeline */}
-        <div className="relative mt-14 hidden lg:block">
-          <motion.div
-            className="absolute left-[6%] right-[6%] top-7 h-px origin-left bg-gradient-to-r from-[#d4af37] via-[#087d8c] to-[#073646]/20"
-            initial={shouldReduceMotion ? false : { scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1.1, ease }}
-          />
-          <div className="grid grid-cols-5 gap-4">
-            {process.steps.map((step, index) => (
-              <Reveal key={step.number} delay={index * 0.08} variant="up">
-                <div className="relative flex flex-col items-center text-center">
-                  <motion.span
-                    className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#d4af37] bg-white font-display text-lg text-[#073646]"
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
-                  >
-                    {step.number}
-                  </motion.span>
-                  <span className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#073646] text-[#f5dfa1]">
-                    <StepIcon name={step.icon} />
-                  </span>
-                  <h3 className="font-heading mt-3 text-base text-[#073646]">
-                    {step.title}
-                  </h3>
-                  <p className="type-meta mt-2 text-slate-600">{step.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        <ProcessJourney steps={process.steps}>
+          <Reveal className="mx-auto max-w-3xl space-y-3 text-center sm:space-y-4">
+            <p className="type-eyebrow text-[#087d8c]">{process.eyebrow}</p>
+            <h2 className="font-heading text-[1.75rem] sm:text-4xl">
+              <Mobile>{process.titleMobile}</Mobile>
+              <Desktop>{process.title}</Desktop>
+            </h2>
+            <p className="type-copy text-slate-600">
+              <Mobile>{process.descriptionMobile}</Mobile>
+              <Desktop>{process.description}</Desktop>
+            </p>
+          </Reveal>
+        </ProcessJourney>
 
         <Reveal className="mt-8 flex flex-col items-center gap-4 sm:mt-10 sm:gap-5">
           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.98 }}>
