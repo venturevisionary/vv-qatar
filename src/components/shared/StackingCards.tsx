@@ -33,15 +33,15 @@ export interface StackingCardsProps {
 }
 
 const MOBILE_BREAKPOINT = 768;
+const STICKY_TOP = "6.5rem";
 
 /**
- * Scroll-pinned stacking cards (visaguy.qa-style services section).
+ * Scroll-stacked service cards (visaguy.qa-style).
  *
- * Desktop (≥768px): each card pins in the viewport; the next card slides up
- * and covers the previous one while the covered card scales down + fades.
+ * Desktop: CSS sticky stack + GSAP scrub (scale / fade / lift) as the next
+ * card covers the previous one.
  *
- * Mobile (<768px): pinning is disabled — cards use a simple fade/slide-in
- * on scroll to avoid janky sticky behavior on small screens.
+ * Mobile: entrance fade/slide — no sticky pin (smoother touch scroll).
  */
 export function StackingCards({
   cards,
@@ -50,12 +50,14 @@ export function StackingCards({
   className = "",
 }: StackingCardsProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const section = sectionRef.current;
+    const header = headerRef.current;
     const cardElements = cardRefs.current.filter(
       (el): el is HTMLElement => el !== null
     );
@@ -64,97 +66,187 @@ export function StackingCards({
       return;
     }
 
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     const isMobile = window.matchMedia(
       `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
     ).matches;
 
     const ctx = gsap.context(() => {
+      if (header && !reduceMotion) {
+        gsap.fromTo(
+          header,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: header,
+              start: "top 88%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      }
+
+      if (reduceMotion) {
+        return;
+      }
+
       if (isMobile) {
-        // Mobile: reveal each card independently to keep touch scrolling fluid.
         cardElements.forEach((card, index) => {
+          const media = card.querySelector("[data-stack-media]");
+          const copy = card.querySelector("[data-stack-copy]");
+
           gsap.fromTo(
             card,
-            { opacity: 0, y: 64, scale: 0.96 },
+            { opacity: 0, y: 72, scale: 0.96 },
             {
               opacity: 1,
               y: 0,
               scale: 1,
-              duration: 0.8,
-              delay: Math.min(index * 0.04, 0.16),
+              duration: 0.85,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: card,
-                start: "top 88%",
+                start: "top 90%",
                 toggleActions: "play none none none",
               },
             }
           );
+
+          if (media) {
+            gsap.fromTo(
+              media,
+              { scale: 1.08, opacity: 0.65 },
+              {
+                scale: 1,
+                opacity: 1,
+                duration: 1.1,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  toggleActions: "play none none none",
+                },
+              }
+            );
+          }
+
+          if (copy) {
+            gsap.fromTo(
+              copy.children,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                stagger: 0.08,
+                delay: 0.12 + index * 0.02,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 88%",
+                  toggleActions: "play none none none",
+                },
+              }
+            );
+          }
         });
         return;
       }
 
-      // Desktop: each card gets its own scroll chapter before the next one
-      // rises over it, creating a deliberate one-at-a-time experience.
+      // Desktop sticky stack polish
       cardElements.forEach((card, index) => {
         const isLast = index === cardElements.length - 1;
+        const media = card.querySelector("[data-stack-media]");
+        const copy = card.querySelector("[data-stack-copy]");
 
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 104px",
-          end: isLast ? "+=35%" : "+=85%",
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (isLast) {
-              return;
-            }
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 80 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
 
-            const progress = self.progress;
-            gsap.set(card, {
-              scale: 1 - progress * 0.055,
-              y: progress * -12,
-              opacity: 1 - progress * 0.38,
-            });
-          },
-        });
-
-        if (index > 0) {
+        if (copy) {
           gsap.fromTo(
-            card,
-            { y: 140, scale: 0.94, opacity: 0 },
+            copy.children,
+            { opacity: 0, y: 22 },
             {
-              y: 0,
-              scale: 1,
               opacity: 1,
-              ease: "power1.out",
+              y: 0,
+              duration: 0.55,
+              stagger: 0.09,
+              ease: "power2.out",
               scrollTrigger: {
                 trigger: card,
-                start: "top 92%",
-                end: "top 58%",
-                scrub: 0.7,
-                invalidateOnRefresh: true,
+                start: "top 85%",
+                toggleActions: "play none none none",
               },
             }
           );
         }
+
+        if (media) {
+          gsap.fromTo(
+            media,
+            { scale: 1.12 },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+
+        if (isLast) return;
+
+        // As the next card covers this one, shrink + dim for depth
+        ScrollTrigger.create({
+          trigger: cardElements[index + 1],
+          start: "top 85%",
+          end: "top 25%",
+          scrub: 0.75,
+          onUpdate: (self) => {
+            const p = self.progress;
+            gsap.set(card, {
+              scale: 1 - p * 0.08,
+              y: p * -28,
+              opacity: 1 - p * 0.45,
+              filter: `brightness(${1 - p * 0.18})`,
+            });
+          },
+        });
       });
     }, section);
 
+    // Sticky needs accurate layout after images/fonts settle
+    const refresh = () => ScrollTrigger.refresh();
+    const refreshTimer = window.setTimeout(refresh, 350);
+    window.addEventListener("load", refresh);
+
     return () => {
-      // Kill only triggers created in this context, then hard-clear leftovers
-      // from this section to avoid Next.js route-change leaks.
+      window.clearTimeout(refreshTimer);
+      window.removeEventListener("load", refresh);
       ctx.revert();
-      ScrollTrigger.getAll().forEach((trigger) => {
-        if (
-          trigger.trigger instanceof HTMLElement &&
-          section.contains(trigger.trigger)
-        ) {
-          trigger.kill();
-        }
-      });
     };
   }, [cards]);
 
@@ -164,50 +256,62 @@ export function StackingCards({
       className={`relative bg-transparent ${className}`}
       aria-label={title}
     >
-      <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pt-20">
+      <div
+        ref={headerRef}
+        className="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 sm:pb-10 sm:pt-16 lg:px-8 lg:pt-20"
+      >
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#087d8c] sm:text-sm sm:tracking-[0.3em]">
           {eyebrow}
         </p>
-        <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-[#073646] sm:mt-4 sm:text-4xl md:text-5xl">
+        <h2 className="font-heading mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-[#073646] sm:mt-4 sm:text-4xl md:text-5xl">
           {title}
         </h2>
+        <p className="mt-3 hidden max-w-xl text-sm text-slate-500 sm:block sm:text-base">
+          Keep scrolling — each service card stacks over the last.
+        </p>
       </div>
 
-      <div className="relative mx-auto max-w-6xl overflow-x-clip px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
         {cards.map((card, index) => (
           <article
             key={`${card.title}-${index}`}
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
-            className="stacking-card relative mb-8 min-h-[460px] overflow-hidden rounded-[1.5rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] sm:mb-10 sm:min-h-[560px] sm:rounded-[2rem] md:mb-20 md:min-h-[calc(100vh-9rem)]"
+            className="stacking-card relative mb-8 min-h-[420px] overflow-hidden rounded-[1.5rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] sm:mb-10 sm:min-h-[520px] sm:rounded-[2rem] md:mb-14 md:min-h-[min(72vh,640px)] md:sticky"
             style={
               {
-                willChange: "transform, opacity",
+                willChange: "transform, opacity, filter",
                 zIndex: index + 1,
+                top: STICKY_TOP,
               } as CSSProperties
             }
           >
             <div className="grid h-full min-h-[inherit] md:grid-cols-[0.95fr_1.05fr]">
               <div className="relative isolate min-h-[220px] overflow-hidden bg-[linear-gradient(135deg,#d7e6ea_0%,#edf4f6_55%,#f7f1df_100%)] sm:min-h-[280px] md:min-h-full">
-                <SafeImage
-                  src={serviceImageForIndex(index, card.image)}
-                  alt={card.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                  priority={index < 2}
-                />
+                <div data-stack-media className="absolute inset-0">
+                  <SafeImage
+                    src={serviceImageForIndex(index, card.image)}
+                    alt={card.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                    priority={index < 2}
+                  />
+                </div>
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073646]/55 via-[#073646]/10 to-transparent md:bg-gradient-to-r md:from-[#073646]/45 md:via-transparent md:to-transparent" />
               </div>
 
-              <div className="flex flex-col justify-center gap-5 p-6 sm:gap-8 sm:p-10 md:p-14 lg:p-16">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#073646] text-base font-semibold text-white sm:h-14 sm:w-14 sm:text-lg">
+              <div
+                data-stack-copy
+                className="flex flex-col justify-center gap-5 p-6 sm:gap-8 sm:p-10 md:p-14 lg:p-16"
+              >
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#073646] text-base font-semibold text-white shadow-[0_10px_28px_rgba(7,54,70,0.25)] sm:h-14 sm:w-14 sm:text-lg">
                   {typeof card.number === "number"
                     ? String(card.number).padStart(2, "0")
                     : card.number}
                 </span>
-                <h3 className="text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl md:text-4xl">
+                <h3 className="font-heading text-2xl font-semibold leading-tight text-[#073646] sm:text-3xl md:text-4xl">
                   {card.title}
                 </h3>
                 <p className="max-w-xl text-sm leading-7 text-slate-600 sm:text-base sm:leading-8 md:text-lg">

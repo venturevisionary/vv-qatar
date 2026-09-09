@@ -195,13 +195,14 @@ export function WelcomeLeadPopup() {
             <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-4 sm:pb-4 sm:pt-4">
               <div className="pr-10">
                 <div className="flex items-start gap-2.5 sm:items-center sm:gap-3">
-                  <span className="relative h-10 w-[6.5rem] shrink-0 overflow-hidden rounded-lg bg-white shadow-[0_8px_24px_rgba(0,0,0,0.25)] ring-1 ring-[#d4af37]/45 sm:h-11 sm:w-[7.25rem] sm:rounded-xl">
+                  <span className="relative h-11 w-[7.5rem] shrink-0 sm:h-12 sm:w-[8.25rem]">
                     <Image
                       src={siteConfig.brandLogo}
                       alt=""
                       fill
-                      className="object-contain p-1"
-                      sizes="116px"
+                      unoptimized
+                      className="bg-transparent object-contain object-left"
+                      sizes="132px"
                     />
                   </span>
                   <div className="min-w-0 flex-1">

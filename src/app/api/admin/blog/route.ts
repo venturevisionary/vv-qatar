@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { requireApiAdmin, slugify } from "@/lib/admin-api";
+import { parseBlogLinks } from "@/lib/blog-links";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
       content,
       coverImage: body.coverImage || null,
       tags: Array.isArray(body.tags) ? body.tags : [],
+      links: parseBlogLinks(body.links),
       isPublished: Boolean(body.isPublished),
       publishedAt: body.isPublished ? new Date() : null,
       authorId: auth.session?.user.id,
@@ -67,6 +69,7 @@ export async function PATCH(request: Request) {
   if (typeof body.title === "string") data.title = body.title.trim();
   if (typeof body.content === "string") data.content = body.content.trim();
   if (typeof body.coverImage === "string") data.coverImage = body.coverImage || null;
+  if (body.links !== undefined) data.links = parseBlogLinks(body.links);
 
   const post = await prisma.blogPost.update({ where: { id }, data });
   return NextResponse.json({ post });

@@ -76,13 +76,14 @@ export function CalBookingEmbed({
         />
 
         <div className="relative flex items-start gap-3">
-          <span className="relative mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white p-1 ring-1 ring-[#d4af37]/35 sm:h-12 sm:w-12">
+          <span className="relative mt-0.5 h-12 w-[6.75rem] shrink-0 sm:h-14 sm:w-[8rem]">
             <Image
               src={siteConfig.brandLogo}
               alt=""
               fill
-              sizes="48px"
-              className="object-contain p-0.5"
+              sizes="128px"
+              unoptimized
+              className="bg-transparent object-contain object-left"
             />
           </span>
 

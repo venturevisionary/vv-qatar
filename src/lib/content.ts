@@ -8,6 +8,7 @@ import { databaseOrFallback } from "@/lib/db-guard";
 import { serviceImageForIndex } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
+import { parseBlogLinks } from "@/lib/blog-links";
 import { getCountryHeroImage } from "@/lib/country-images";
 import {
   allCountries,
@@ -569,6 +570,7 @@ function mapBlogPost(
     content: string;
     coverImage: string | null;
     tags: string[];
+    links?: unknown;
     publishedAt: Date | null;
     category: { name: string } | null;
   },
@@ -579,6 +581,9 @@ function mapBlogPost(
     (tag) =>
       !["visa", "qatar", "guidance", "news", "blog"].includes(tag.toLowerCase())
   );
+
+  const rawContent = post.content?.trim() ?? "";
+  const contentLooksThin = stripHtml(rawContent).length < 400;
 
   return {
     title: post.title,
@@ -592,6 +597,12 @@ function mapBlogPost(
       (post.publishedAt ?? new Date()).toISOString().slice(0, 10) ||
       matched?.publishedAt ||
       new Date().toISOString().slice(0, 10),
+    content: contentLooksThin ? (matched?.content ?? rawContent) : rawContent,
+    takeaways: matched?.takeaways,
+    links: (() => {
+      const saved = parseBlogLinks(post.links);
+      return saved.length ? saved : matched?.links;
+    })(),
   };
 }
 
@@ -612,5 +623,19 @@ export const getBlogPosts = cache(
     );
   }
 );
+
+export const getBlogPost = cache(async (slug: string): Promise<BlogArticle | null> => {
+  const fallback =
+    staticBlogArticles.find((article) => article.slug === slug) ?? null;
+
+  return databaseOrFallback(async () => {
+    const post = await prisma.blogPost.findFirst({
+      where: { slug, isPublished: true },
+      include: { category: true },
+    });
+    if (!post) return fallback;
+    return mapBlogPost(post, staticBlogArticles);
+  }, fallback);
+});
 
 
