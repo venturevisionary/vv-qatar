@@ -7,16 +7,20 @@ export async function GET() {
   const { error } = await requireApiAdmin();
   if (error) return error;
 
-  const [contacts, eligibility, callbacks] = await Promise.all([
+  const [contacts, eligibility, callbacks, newsletter] = await Promise.all([
     prisma.contactInquiry.findMany({ orderBy: { createdAt: "desc" }, take: 100 }),
     prisma.eligibilitySubmission.findMany({
       orderBy: { createdAt: "desc" },
       take: 100,
     }),
     prisma.callbackRequest.findMany({ orderBy: { createdAt: "desc" }, take: 100 }),
+    prisma.newsletterSubscriber.findMany({
+      orderBy: { subscribedAt: "desc" },
+      take: 200,
+    }),
   ]);
 
-  return NextResponse.json({ contacts, eligibility, callbacks });
+  return NextResponse.json({ contacts, eligibility, callbacks, newsletter });
 }
 
 export async function PATCH(request: Request) {
@@ -62,6 +66,8 @@ export async function DELETE(request: Request) {
     await prisma.eligibilitySubmission.delete({ where: { id } });
   } else if (kind === "callback") {
     await prisma.callbackRequest.delete({ where: { id } });
+  } else if (kind === "newsletter") {
+    await prisma.newsletterSubscriber.delete({ where: { id } });
   } else {
     return NextResponse.json({ error: "Invalid kind" }, { status: 400 });
   }

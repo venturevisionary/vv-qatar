@@ -6,21 +6,66 @@ import { AdminPageHeader } from "@/components/admin/admin-ui";
 export default async function AdminLeadsPage() {
   await requireAdminSession();
 
-  const [contacts, eligibility, callbacks] = await Promise.all([
+  const [contacts, eligibility, callbacks, newsletter] = await Promise.all([
     prisma.contactInquiry.findMany({ orderBy: { createdAt: "desc" }, take: 80 }),
     prisma.eligibilitySubmission.findMany({
       orderBy: { createdAt: "desc" },
       take: 80,
     }),
     prisma.callbackRequest.findMany({ orderBy: { createdAt: "desc" }, take: 80 }),
+    prisma.newsletterSubscriber.findMany({
+      orderBy: { subscribedAt: "desc" },
+      take: 200,
+    }),
   ]);
 
   return (
     <div className="space-y-6">
       <AdminPageHeader
         title="Leads"
-        description="Contact inquiries, eligibility checks, and callback requests."
+        description="Contact inquiries, eligibility checks, callbacks, and newsletter subscribers."
       />
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-xl">Newsletter subscribers</h2>
+        <p className="text-sm text-slate-600">
+          Emails submitted from the footer and blog newsletter forms are saved here.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-[#073646]/10 bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-[#edf4f6] text-xs uppercase tracking-[0.14em] text-slate-500">
+              <tr>
+                <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Subscribed</th>
+                <th className="px-4 py-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {newsletter.map((item) => (
+                <tr key={item.id} className="border-t border-[#073646]/8">
+                  <td className="px-4 py-3 font-medium">{item.email}</td>
+                  <td className="px-4 py-3 text-slate-600">
+                    {new Date(item.subscribedAt).toLocaleString()}
+                  </td>
+                  <td className="px-4 py-3">
+                    <DeleteButton
+                      endpoint="/api/admin/leads?kind=newsletter"
+                      id={item.id}
+                    />
+                  </td>
+                </tr>
+              ))}
+              {newsletter.length === 0 && (
+                <tr>
+                  <td className="px-4 py-6 text-slate-500" colSpan={3}>
+                    No newsletter subscribers yet.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="space-y-3">
         <h2 className="font-heading text-xl">Contact inquiries</h2>

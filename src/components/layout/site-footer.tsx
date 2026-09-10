@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUp,
   Clock3,
   Mail,
@@ -11,6 +10,7 @@ import {
 
 import { CalBookingEmbed } from "@/components/shared/cal-booking-embed";
 import { BrandLogo } from "@/components/shared/brand-logo";
+import { NewsletterSubscribeForm } from "@/components/shared/newsletter-subscribe-form";
 import { Reveal } from "@/components/shared/reveal";
 import { SocialLink } from "@/components/shared/social-link";
 import { legalDocumentsNav } from "@/data/legal";
@@ -147,21 +147,7 @@ export async function SiteFooter() {
 
             <div className="mt-8">
               <p className="font-semibold text-white">Subscribe to our newsletter</p>
-              <div className="mt-3 flex rounded-2xl border border-white/10 bg-white/5 p-1.5">
-                <input
-                  type="email"
-                  aria-label="Email address for newsletter"
-                  placeholder="Enter your email"
-                  className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-white outline-none placeholder:text-slate-500"
-                />
-                <button
-                  type="button"
-                  aria-label="Subscribe to newsletter"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d4af37] text-[#073646] hover:bg-white"
-                >
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-              </div>
+              <NewsletterSubscribeForm sourcePage="/footer" variant="footer" />
             </div>
           </Reveal>
 
