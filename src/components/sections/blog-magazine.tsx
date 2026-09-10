@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/shared/reveal";
+import { NewsletterSubscribeForm } from "@/components/shared/newsletter-subscribe-form";
 import { blogCategories, type BlogArticle } from "@/data/blog";
 
 type BlogMagazineProps = {
@@ -197,27 +198,7 @@ export function BlogMagazine({ articles }: BlogMagazineProps) {
                 briefings from our Qatar consultancy team.
               </p>
             </div>
-            <form
-              className="flex flex-col gap-3 sm:flex-row"
-              onSubmit={(event) => event.preventDefault()}
-            >
-              <label className="sr-only" htmlFor="blog-newsletter-email">
-                Email address
-              </label>
-              <input
-                id="blog-newsletter-email"
-                type="email"
-                required
-                placeholder="Your email address"
-                className="w-full rounded-full border border-white/15 bg-white/10 px-5 py-3.5 text-sm text-white outline-none placeholder:text-slate-300 focus:border-[#d4af37]"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-[#d4af37] px-6 py-3.5 text-sm font-semibold text-[#073646] hover:bg-white"
-              >
-                Subscribe
-              </button>
-            </form>
+            <NewsletterSubscribeForm sourcePage="/blog" variant="blog" />
           </div>
         </div>
       </Reveal>

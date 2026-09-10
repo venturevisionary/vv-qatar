@@ -20,6 +20,13 @@ export const welcomeLeadSchema = z.object({
 
 export type WelcomeLeadInput = z.infer<typeof welcomeLeadSchema>;
 
+export const newsletterSubscribeSchema = z.object({
+  email: z.email(),
+  sourcePage: z.string().min(1).max(200).default("/newsletter"),
+});
+
+export type NewsletterSubscribeInput = z.infer<typeof newsletterSubscribeSchema>;
+
 export const eligibilitySubmissionSchema = z.object({
   name: z.string().min(2).max(80),
   contact: z.string().min(5).max(120),

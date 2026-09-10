@@ -17,6 +17,7 @@ type DashboardCounts = {
   contactCount: number;
   eligibilityCount: number;
   callbackCount: number;
+  newsletterCount: number;
   blogCount: number;
   successCount: number;
   testimonialCount: number;
@@ -30,6 +31,7 @@ async function getDashboardCounts(): Promise<DashboardCounts> {
     contactCount: 0,
     eligibilityCount: 0,
     callbackCount: 0,
+    newsletterCount: 0,
     blogCount: 0,
     successCount: 0,
     testimonialCount: 0,
@@ -45,6 +47,7 @@ async function getDashboardCounts(): Promise<DashboardCounts> {
         (SELECT COUNT(*)::int FROM "ContactInquiry") AS "contactCount",
         (SELECT COUNT(*)::int FROM "EligibilitySubmission") AS "eligibilityCount",
         (SELECT COUNT(*)::int FROM "CallbackRequest") AS "callbackCount",
+        (SELECT COUNT(*)::int FROM "NewsletterSubscriber") AS "newsletterCount",
         (SELECT COUNT(*)::int FROM "BlogPost") AS "blogCount",
         (SELECT COUNT(*)::int FROM "SuccessStory") AS "successCount",
         (SELECT COUNT(*)::int FROM "Testimonial") AS "testimonialCount",
@@ -60,6 +63,7 @@ async function getDashboardCounts(): Promise<DashboardCounts> {
       contactCount: Number(row.contactCount) || 0,
       eligibilityCount: Number(row.eligibilityCount) || 0,
       callbackCount: Number(row.callbackCount) || 0,
+      newsletterCount: Number(row.newsletterCount) || 0,
       blogCount: Number(row.blogCount) || 0,
       successCount: Number(row.successCount) || 0,
       testimonialCount: Number(row.testimonialCount) || 0,
@@ -80,6 +84,7 @@ export default async function AdminDashboardPage() {
     contactCount,
     eligibilityCount,
     callbackCount,
+    newsletterCount,
     blogCount,
     successCount,
     testimonialCount,
@@ -93,6 +98,7 @@ export default async function AdminDashboardPage() {
     { label: "Contact inquiries", value: contactCount, href: "/admin/dashboard/leads" },
     { label: "Eligibility checks", value: eligibilityCount, href: "/admin/dashboard/leads" },
     { label: "Callbacks", value: callbackCount, href: "/admin/dashboard/leads" },
+    { label: "Newsletter emails", value: newsletterCount, href: "/admin/dashboard/leads" },
     { label: "Blog posts", value: blogCount, href: "/admin/dashboard/blog" },
     { label: "Success stories", value: successCount, href: "/admin/dashboard/success-stories" },
     { label: "Testimonials", value: testimonialCount, href: "/admin/dashboard/testimonials" },
