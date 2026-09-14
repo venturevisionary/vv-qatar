@@ -43,10 +43,13 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   keywords: [
     "visa consultancy Qatar",
+    "business consultancy Qatar",
+    "company formation Qatar",
     "Venture Visionary",
     "study visa",
     "visit visa",
     "immigration Doha",
+    "QFC company setup",
   ],
   icons: {
     icon: [

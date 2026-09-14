@@ -78,10 +78,10 @@ const pageContent = [
   },
   {
     slug: "services",
-    eyebrow: "Services",
-    title: "Professional visa services built around every stage of your journey.",
+    eyebrow: "Visa & Business Consultancy",
+    title: "Premium services for global mobility and Qatar business setup.",
     description:
-      "Explore profile assessment, document preparation, appointment support, and destination-specific visa guidance.",
+      "From visa pathways to company formation, corporate PRO, HR, IP, and compliance — explore end-to-end consultancy built for entrepreneurs and families in Qatar.",
     ...pageHeroes.services,
   },
   {

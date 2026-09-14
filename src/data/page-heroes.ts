@@ -7,7 +7,7 @@ export const pageHeroes = {
   services: {
     image:
       "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1800&q=85",
-    alt: "Visa consultant supporting a client during a professional meeting",
+    alt: "Business and visa consultants supporting clients in a premium Doha office",
   },
   visaTypes: {
     image:

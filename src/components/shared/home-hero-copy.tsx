@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { BriefcaseBusiness, Plane } from "lucide-react";
 
 import { HoverLift, Stagger, StaggerItem } from "@/components/shared/reveal";
 import { easeSoft } from "@/lib/motion";
@@ -37,7 +38,7 @@ export function HomeHeroCopy({
       <StaggerItem className="min-w-0">
         <p className="inline-flex max-w-full rounded-full border border-[#d4af37]/45 bg-[#d4af37]/10 px-3 py-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-[#f5dfa1] sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.2em]">
           <span className="block truncate sm:whitespace-normal sm:overflow-visible">
-            <span className="sm:hidden">Qatar visa & immigration</span>
+            <span className="sm:hidden">Visa & business consultancy</span>
             <span className="hidden sm:inline">{eyebrow}</span>
           </span>
         </p>
@@ -53,6 +54,22 @@ export function HomeHeroCopy({
         <p className="type-copy w-full max-w-full text-[0.875rem] leading-6 text-slate-100/95 break-words sm:line-clamp-none sm:!text-lg sm:leading-8">
           <span className="line-clamp-3 sm:line-clamp-none">{description}</span>
         </p>
+        <div className="flex flex-wrap gap-2 pt-1 sm:gap-3">
+          <Link
+            href="#visa-consultancy"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5dfa1] transition hover:border-[#d4af37]/55 hover:bg-white/12 sm:px-4 sm:text-xs"
+          >
+            <Plane className="h-3.5 w-3.5" />
+            Visa Consultancy
+          </Link>
+          <Link
+            href="#business-consultancy"
+            className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#d4af37]/15 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5dfa1] transition hover:bg-[#d4af37] hover:text-[#073646] sm:px-4 sm:text-xs"
+          >
+            <BriefcaseBusiness className="h-3.5 w-3.5" />
+            Business Consultancy
+          </Link>
+        </div>
       </StaggerItem>
 
       <StaggerItem className="flex min-w-0 w-full flex-col gap-2.5 sm:flex-row sm:gap-4">
@@ -61,8 +78,17 @@ export function HomeHeroCopy({
             href="/eligibility"
             className="inline-flex w-full min-w-0 items-center justify-center rounded-full bg-[#087d8c] px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_12px_28px_rgba(8,125,140,0.35)] transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
           >
-            <span className="sm:hidden">Check eligibility</span>
-            <span className="hidden sm:inline">Check Visa Eligibility</span>
+            <span className="sm:hidden">Free consult</span>
+            <span className="hidden sm:inline">Free Consultation</span>
+          </Link>
+        </HoverLift>
+        <HoverLift lift={4} className="w-full min-w-0 sm:w-auto">
+          <Link
+            href="/services#business-setup"
+            className="inline-flex w-full min-w-0 items-center justify-center rounded-full border border-[#d4af37]/55 bg-[#d4af37]/12 px-4 py-2.5 text-center text-sm font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
+          >
+            <span className="sm:hidden">Business setup</span>
+            <span className="hidden sm:inline">Explore Business Setup</span>
           </Link>
         </HoverLift>
         <HoverLift lift={4} className="w-full min-w-0 sm:w-auto">
@@ -70,8 +96,7 @@ export function HomeHeroCopy({
             href={whatsappLink}
             className="inline-flex w-full min-w-0 items-center justify-center rounded-full border border-white/25 bg-white/5 px-4 py-2.5 text-center text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#d4af37] hover:bg-white/10 hover:text-[#f4e1a1] sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
           >
-            <span className="sm:hidden">WhatsApp expert</span>
-            <span className="hidden sm:inline">Chat With Visa Expert</span>
+            WhatsApp
           </Link>
         </HoverLift>
       </StaggerItem>

@@ -16,11 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const primaryItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/services", label: "Services", icon: BriefcaseBusiness },
-  { href: "/countries", label: "Countries", icon: Globe2 },
-] as const;
+import { MobileServicesSheet } from "@/components/layout/mobile-services-sheet";
 
 const moreItems = [
   { href: "/about", label: "About Us", icon: Info },
@@ -35,14 +31,45 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function NavIconShell({
+  active,
+  children,
+}: {
+  active: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <span
+      className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+        active
+          ? "border-[#d4af37] bg-[linear-gradient(180deg,#0b7582,#073646)] text-[#f5dfa1] shadow-[0_8px_20px_rgba(212,175,55,0.22)]"
+          : "border-white/10 bg-white/5 text-white"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
 export function MobileBottomNav() {
   const pathname = usePathname() || "/";
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const moreActive = moreItems.some((item) => isActivePath(pathname, item.href));
+  const homeActive = isActivePath(pathname, "/");
+  const countriesActive = isActivePath(pathname, "/countries");
+  const servicesActive =
+    isServicesOpen ||
+    isActivePath(pathname, "/services") ||
+    pathname.startsWith("/visa-types");
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
+      <MobileServicesSheet
+        open={isServicesOpen}
+        onClose={() => setIsServicesOpen(false)}
+      />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(7,54,70,0.18))]" />
 
       <div className="relative mx-auto w-full max-w-lg px-3 pb-[max(0.55rem,env(safe-area-inset-bottom))] pt-1">
@@ -99,36 +126,70 @@ export function MobileBottomNav() {
             className="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,#f5dfa1,transparent)] opacity-70"
           />
 
-          {primaryItems.map((item) => {
-            const active = isActivePath(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
-                  active ? "text-[#f5dfa1]" : "text-slate-200/90"
-                }`}
-              >
-                <motion.span
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
-                    active
-                      ? "border-[#d4af37] bg-[linear-gradient(180deg,#0b7582,#073646)] text-[#f5dfa1] shadow-[0_8px_20px_rgba(212,175,55,0.22)]"
-                      : "border-white/10 bg-white/5 text-white"
-                  }`}
-                >
-                  <item.icon className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                </motion.span>
-                <span className="truncate leading-none">{item.label}</span>
-              </Link>
-            );
-          })}
+          <Link
+            href="/"
+            onClick={() => {
+              setIsMoreOpen(false);
+              setIsServicesOpen(false);
+            }}
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
+              homeActive ? "text-[#f5dfa1]" : "text-slate-200/90"
+            }`}
+          >
+            <motion.span whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}>
+              <NavIconShell active={homeActive}>
+                <Home className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+              </NavIconShell>
+            </motion.span>
+            <span className="truncate leading-none">Home</span>
+          </Link>
+
+          <button
+            type="button"
+            aria-expanded={isServicesOpen}
+            aria-label="Browse services by category"
+            onClick={() => {
+              setIsMoreOpen(false);
+              setIsServicesOpen((open) => !open);
+            }}
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
+              servicesActive ? "text-[#f5dfa1]" : "text-slate-200/90"
+            }`}
+          >
+            <motion.span whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}>
+              <NavIconShell active={servicesActive}>
+                <BriefcaseBusiness className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+              </NavIconShell>
+            </motion.span>
+            <span className="leading-none">Services</span>
+          </button>
+
+          <Link
+            href="/countries"
+            onClick={() => {
+              setIsMoreOpen(false);
+              setIsServicesOpen(false);
+            }}
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
+              countriesActive ? "text-[#f5dfa1]" : "text-slate-200/90"
+            }`}
+          >
+            <motion.span whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}>
+              <NavIconShell active={countriesActive}>
+                <Globe2 className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+              </NavIconShell>
+            </motion.span>
+            <span className="truncate leading-none">Countries</span>
+          </Link>
 
           <button
             type="button"
             aria-expanded={isMoreOpen}
             aria-label="Open more navigation options"
-            onClick={() => setIsMoreOpen((open) => !open)}
+            onClick={() => {
+              setIsServicesOpen(false);
+              setIsMoreOpen((open) => !open);
+            }}
             className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
               isMoreOpen || moreActive ? "text-[#f5dfa1]" : "text-slate-200/90"
             }`}
@@ -137,13 +198,10 @@ export function MobileBottomNav() {
               animate={isMoreOpen && !shouldReduceMotion ? { rotate: 90 } : { rotate: 0 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.9 }}
               transition={{ type: "spring", stiffness: 420, damping: 24 }}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
-                isMoreOpen || moreActive
-                  ? "border-[#d4af37] bg-[linear-gradient(180deg,#0b7582,#073646)] text-[#f5dfa1] shadow-[0_8px_20px_rgba(212,175,55,0.22)]"
-                  : "border-white/10 bg-white/5 text-white"
-              }`}
             >
-              <CircleEllipsis className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+              <NavIconShell active={isMoreOpen || moreActive}>
+                <CircleEllipsis className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
+              </NavIconShell>
             </motion.span>
             <span className="leading-none">More</span>
           </button>
