@@ -14,6 +14,7 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { NewsletterSubscribeForm } from "@/components/shared/newsletter-subscribe-form";
 import { Reveal } from "@/components/shared/reveal";
 import { SocialLink } from "@/components/shared/social-link";
+import { businessServiceCategories } from "@/data/business-services";
 import { legalDocumentsNav } from "@/data/legal";
 import { getGlobalContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
@@ -57,15 +58,15 @@ export async function SiteFooter() {
             <div className="mt-5 flex items-center gap-3">
               <span className="h-px w-10 bg-[#d4af37]" />
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#f5dfa1] sm:text-sm sm:tracking-[0.28em]">
-                Visa guidance simplified
+                Visa & business simplified
               </p>
             </div>
             <h2 className="mt-5 max-w-md text-3xl font-semibold leading-tight sm:mt-6 sm:text-5xl">
-              Visa assistance tailored for you.
+              Consultancy tailored for visas and business growth.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:mt-5 sm:text-base">
-              Qatar-based support for visa applications, appointments, documents, and
-              destination planning—from first consultation to final submission.
+              Qatar-based support for visa applications, company formation, corporate PRO,
+              and compliance — from first consultation to final submission.
             </p>
 
             <Link
@@ -229,8 +230,23 @@ export async function SiteFooter() {
                 href="/services"
                 className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
               >
-                Services
+                All Services
               </Link>
+              <Link
+                href="/services#visa-services"
+                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+              >
+                Visa Consultancy
+              </Link>
+              {businessServiceCategories.slice(0, 4).map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/services#${category.id}`}
+                  className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
+                >
+                  {category.label}
+                </Link>
+              ))}
               <Link
                 href="/countries"
                 className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"

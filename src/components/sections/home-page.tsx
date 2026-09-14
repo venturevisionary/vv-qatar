@@ -2,10 +2,13 @@ import Link from "next/link";
 import {
   BadgeCheck,
   BriefcaseBusiness,
+  Building2,
   ChevronRight,
+  FileBadge2,
   GraduationCap,
   HeartHandshake,
   Plane,
+  Scale,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -17,6 +20,10 @@ import {
   reasons as fallbackReasons,
   trustStats as fallbackTrustStats,
 } from "@/data/site";
+import {
+  businessServiceCategories,
+  businessServices,
+} from "@/data/business-services";
 import { FaqSection } from "@/components/sections/faq-section";
 import { NewsInsightsSection } from "@/components/sections/news-insights-section";
 import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
@@ -27,14 +34,11 @@ import { QuickIntakeForm } from "@/components/shared/quick-intake-form";
 import { HoverLift, Reveal } from "@/components/shared/reveal";
 import { RotatingEarth } from "@/components/shared/rotating-earth";
 import { SafeImage } from "@/components/shared/safe-image";
-import {
-  StackingCards,
-} from "@/components/shared/StackingCards";
+import { StackingCards } from "@/components/shared/StackingCards";
 import {
   getBlogPosts,
   getGlobalContent,
   getHomeCountries,
-  getPageContent,
   getServices,
   getSiteSetting,
   getSuccessStories,
@@ -53,6 +57,46 @@ const visaCategoryIcons = {
   HeartHandshake,
   ShieldCheck,
 } as const;
+
+const businessCategoryIcons = {
+  "business-setup": Building2,
+  "corporate-pro": FileBadge2,
+  hr: Users,
+  "intellectual-property": Scale,
+  support: ShieldCheck,
+  other: BriefcaseBusiness,
+} as const;
+
+const dualPillars = [
+  {
+    id: "visa-consultancy",
+    eyebrow: "Visa Consultancy",
+    title: "Global mobility from Qatar",
+    description:
+      "Study, work, visit, business travel, family, and long-term migration — with document strategy and expert consultation.",
+    href: "/visa-types",
+    cta: "Explore visa pathways",
+    points: [
+      "Country-specific visa guidance",
+      "Embassy-ready document checklists",
+      "Student, work, visit & PR support",
+    ],
+  },
+  {
+    id: "business-consultancy",
+    eyebrow: "Business Consultancy",
+    title: "Qatar company setup & corporate support",
+    description:
+      "Company formation, corporate PRO, HR, IP, and compliance — built for entrepreneurs and investors establishing in Qatar.",
+    href: "/services#business-setup",
+    cta: "Explore business services",
+    points: [
+      "WLL, QFC & free zone formation",
+      "Corporate PRO & licensing",
+      "HR, IP & compliance support",
+    ],
+  },
+] as const;
 
 function SectionTitle({
   eyebrow,
@@ -99,7 +143,6 @@ export async function HomePage() {
     blogPosts,
     faqs,
     homeHero,
-    homePage,
   ] = await Promise.all([
     getGlobalContent(),
     getSiteSetting("trustStats", fallbackTrustStats),
@@ -118,17 +161,17 @@ export async function HomePage() {
         "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
       alt: "Golden desert dunes representing premium travel from Qatar",
     }),
-    getPageContent("home", {
-      eyebrow: "Qatar-based visa, immigration, and education consultancy",
-      title: "Premium visa guidance with a trustworthy digital experience.",
-      description:
-        "Venture Visionary combines clear visa pathways, professional document support, strong trust signals, and a future-ready eligibility journey.",
-      heroImage:
-        "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
-      heroAlt: "Golden desert dunes representing premium travel from Qatar",
-    }),
   ]);
   const { siteConfig } = globalContent;
+
+  // Landing always communicates dual offering, even if CMS still has older visa-only copy.
+  const heroCopy = {
+    eyebrow: "Visa & Business Consultancy in Qatar",
+    title: "Global visas and Qatar business setup under one trusted brand.",
+    description:
+      "From immigration pathways to company formation, corporate PRO, HR, and compliance — Venture Visionary is your premium consultancy for families and investors in Qatar.",
+  };
+
   const stackingServiceCards = services.map((service, index) => ({
     title: service.title,
     description: service.description,
@@ -136,8 +179,21 @@ export async function HomePage() {
     image: serviceImageForIndex(index, service.image),
   }));
 
+  const featuredBusinessServices = businessServiceCategories
+    .filter((category) => category.id !== "other")
+    .map((category) => {
+      const sample = businessServices.find((service) => service.category === category.id);
+      return {
+        ...category,
+        href: `/services#${category.id}`,
+        sampleTitle: sample?.title,
+        count: businessServices.filter((service) => service.category === category.id)
+          .length,
+      };
+    });
+
   const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    "Hello, I want to discuss my visa eligibility."
+    "Hello, I want to discuss visa or business consultancy support."
   )}`;
 
   return (
@@ -147,9 +203,9 @@ export async function HomePage() {
         <div className="mesh-overlay absolute inset-0 opacity-15" />
         <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-5 px-4 py-6 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:px-8 lg:py-24">
           <HomeHeroCopy
-            eyebrow={homePage.eyebrow}
-            title={homePage.title}
-            description={homePage.description}
+            eyebrow={heroCopy.eyebrow}
+            title={heroCopy.title}
+            description={heroCopy.description}
             whatsappLink={whatsappLink}
             trustStats={trustStats}
           />
@@ -173,7 +229,7 @@ export async function HomePage() {
                     eyebrow="Quick Intake"
                     title="Start your free consultation"
                     submitLabel="Start Application"
-                    footnote="Share your details and our visa experts will guide the next steps."
+                    footnote="Tell us if you need visa guidance, business setup, or both — our consultants will guide next steps."
                   />
                 </div>
               </div>
@@ -182,11 +238,60 @@ export async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <section className="border-b border-[#073646]/10 bg-[#041f29] text-white">
+        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <SectionTitle
+            eyebrow="What We Do"
+            title="One consultancy. Two powerful practice areas."
+            description="Venture Visionary is not visa-only. We support global mobility and Qatar business growth with the same premium standard."
+            light
+          />
+          <div className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-2 lg:gap-6">
+            {dualPillars.map((pillar, index) => (
+              <Reveal key={pillar.id} delay={index * 0.08} variant="scale">
+                <Link
+                  href={pillar.href}
+                  className="group flex h-full flex-col rounded-[1.75rem] border border-white/12 bg-white/[0.04] p-6 transition hover:border-[#d4af37]/45 hover:bg-white/[0.07] sm:p-8"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#d4af37]">
+                    {pillar.eyebrow}
+                  </p>
+                  <h3 className="mt-4 font-heading text-2xl text-white sm:text-3xl">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-slate-300 sm:text-base">
+                    {pillar.description}
+                  </p>
+                  <ul className="mt-5 space-y-2">
+                    {pillar.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-sm text-slate-200"
+                      >
+                        <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#d4af37]" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#f5dfa1] group-hover:text-white">
+                    {pillar.cta}
+                    <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="visa-consultancy"
+        className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+      >
         <SectionTitle
-          eyebrow="Core Scope"
-          title="Seven visa categories mapped for high-intent conversion journeys."
-          description="The content structure is built around how clients actually search: country, purpose, document readiness, and consultation urgency."
+          eyebrow="Visa Consultancy"
+          title="Visa pathways mapped for clear next steps."
+          description="Choose your purpose — study, work, visit, business travel, family, or long-term migration — and start with a clear consultation path."
         />
         <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
           {visaCategories.map((category, index) => (
@@ -209,7 +314,7 @@ export async function HomePage() {
                           <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.1} />
                         </div>
                         <span className="rounded-full border border-[#d4af37]/35 bg-white/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
-                          Premium
+                          Visa
                         </span>
                       </div>
 
@@ -236,6 +341,68 @@ export async function HomePage() {
               </Reveal>
             </HoverLift>
           ))}
+        </div>
+      </section>
+
+      <section
+        id="business-consultancy"
+        className="border-y border-[#073646]/10 bg-[linear-gradient(180deg,#f7fbfc_0%,#eef5f7_100%)]"
+      >
+        <div className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <SectionTitle
+            eyebrow="Business Consultancy"
+            title="Qatar business setup, PRO, HR, and compliance — ready when you are."
+            description="Company formation and corporate services for entrepreneurs and investors. Browse by category, then open the full service playbook."
+          />
+          <div className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-2 xl:grid-cols-3">
+            {featuredBusinessServices.map((category, index) => {
+              const Icon = businessCategoryIcons[category.id];
+              return (
+                <HoverLift key={category.id} lift={7}>
+                  <Reveal delay={index * 0.06} variant="scale">
+                    <Link
+                      href={category.href}
+                      className="group flex h-full flex-col rounded-[1.75rem] border border-[#073646]/10 bg-white p-6 shadow-[0_16px_40px_rgba(7,54,70,0.06)] transition hover:border-[#d4af37]/45 sm:p-7"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#073646] text-[#f5dfa1]">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="rounded-full border border-[#087d8c]/20 bg-[#087d8c]/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#087d8c]">
+                          {category.count} services
+                        </span>
+                      </div>
+                      <h3 className="mt-5 font-heading text-xl text-[#073646] sm:text-2xl">
+                        {category.label}
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
+                        {category.description}
+                      </p>
+                      {category.sampleTitle ? (
+                        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+                          Includes {category.sampleTitle}
+                        </p>
+                      ) : null}
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#073646] group-hover:text-[#087d8c]">
+                        View category
+                        <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  </Reveal>
+                </HoverLift>
+              );
+            })}
+          </div>
+          <div className="mt-8 flex justify-center sm:mt-10">
+            <HoverLift lift={4}>
+              <Link
+                href="/services"
+                className="inline-flex rounded-full bg-[#073646] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646] sm:text-base"
+              >
+                View all visa & business services
+              </Link>
+            </HoverLift>
+          </div>
         </div>
       </section>
 
@@ -295,77 +462,78 @@ export async function HomePage() {
         </div>
       </section>
 
-      {/* GSAP scroll-pinned stacking cards — visaguy.qa style services */}
       <StackingCards
         cards={stackingServiceCards}
         eyebrow="Premium Services"
-        title="Scroll through our stacked service experience"
+        title="Visa and business support in one stacked experience"
       />
 
       <section className="border-y border-[#073646]/10 bg-[#073646] text-white">
         <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <SectionTitle
             eyebrow="Premium Experience"
-            title="Priority service framing and process clarity lift trust instantly."
-            description="These blocks mirror how strong visa brands present expert support, premium handling, and end-to-end reassurance."
+            title="Priority handling and process clarity for visas and business setup."
+            description="Expert consultation, document readiness, corporate support, and end-to-end reassurance — presented with the polish clients expect from a premium Qatar consultancy."
             light
           />
           <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-[0.9fr_1.1fr]">
-            <Reveal className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 sm:rounded-[2rem] sm:p-8" variant="left">
-              <p className="text-xs uppercase tracking-[0.25em] text-[#d4af37] sm:text-sm">
-                Premium Features
-              </p>
-              <div className="mt-5 grid gap-3 sm:mt-6 sm:gap-4">
-                {premiumFeatures.map((feature, index) => (
-                  <Reveal key={feature} delay={0.05 * index} variant="up">
-                    <div className="rounded-2xl border border-white/10 bg-black/10 px-4 py-3 text-sm sm:py-4 sm:text-base">
-                      {feature}
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-              <div className="mt-6 space-y-3 sm:mt-8">
-                {processTimeline.map((item, index) => (
-                  <Reveal key={item.title} delay={0.06 * index} variant="right">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="text-sm text-slate-200">{item.title}</span>
-                      <span className="shrink-0 rounded-full bg-[#d4af37] px-3 py-1 text-xs font-semibold text-[#073646]">
-                        {item.week}
-                      </span>
-                    </div>
-                  </Reveal>
+            <Reveal
+              className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 sm:rounded-[2rem] sm:p-8"
+              variant="left"
+            >
+              <p className="type-eyebrow text-[#d4af37]">Premium Features</p>
+              <div className="mt-5 space-y-3">
+                {premiumFeatures.map((feature) => (
+                  <div
+                    key={feature}
+                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 sm:text-base"
+                  >
+                    {feature}
+                  </div>
                 ))}
               </div>
             </Reveal>
-
-            <div className="grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {testimonials.map((testimonial, index) => (
-                <HoverLift key={testimonial.name} lift={6}>
-                  <Reveal
-                    delay={index * 0.09}
-                    variant="scale"
-                    className="h-full rounded-3xl border border-white/10 bg-slate-950/80 p-5 sm:p-6"
+            <Reveal delay={0.1} className="space-y-4" variant="right">
+              <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5 sm:rounded-[2rem] sm:p-8">
+                <p className="type-eyebrow text-[#d4af37]">Process Clarity</p>
+                <div className="mt-5 space-y-3">
+                  {processTimeline.map((item) => (
+                    <div
+                      key={item.title}
+                      className="flex items-start justify-between gap-4 rounded-2xl border border-white/10 bg-black/20 px-4 py-3"
+                    >
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.2em] text-[#f5dfa1]">
+                          {item.week}
+                        </p>
+                        <p className="mt-1 font-semibold text-white">{item.title}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {testimonials.slice(0, 2).map((item) => (
+                  <div
+                    key={item.name}
+                    className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5"
                   >
                     <div className="relative mb-5 h-16 w-16 overflow-hidden rounded-full border border-white/10 bg-white/10 sm:h-20 sm:w-20">
                       <SafeImage
-                        src={testimonial.image || DEFAULT_FALLBACK_IMAGE}
-                        alt={testimonial.name}
+                        src={item.image || DEFAULT_FALLBACK_IMAGE}
+                        alt={item.name}
                         fill
-                        sizes="80px"
                         className="object-cover"
+                        sizes="80px"
                       />
                     </div>
-                    <p className="text-sm leading-7 text-slate-200 sm:text-base">
-                      &ldquo;{testimonial.quote}&rdquo;
-                    </p>
-                    <footer className="mt-5">
-                      <p className="font-semibold text-white">{testimonial.name}</p>
-                      <p className="text-sm text-[#d4af37]">{testimonial.role}</p>
-                    </footer>
-                  </Reveal>
-                </HoverLift>
-              ))}
-            </div>
+                    <p className="text-sm leading-7 text-slate-200">“ {item.quote} ”</p>
+                    <p className="mt-4 font-semibold text-white">{item.name}</p>
+                    <p className="text-sm text-[#f5dfa1]">{item.role}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

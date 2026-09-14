@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { legalDocumentsNav } from "@/data/legal";
+import { getAllBusinessServiceSlugs } from "@/data/business-services";
 import { getSiteUrl } from "@/lib/site-url";
 import {
   getBlogPosts,
@@ -78,9 +79,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
+  const businessServiceRoutes: MetadataRoute.Sitemap =
+    getAllBusinessServiceSlugs().map((slug) => ({
+      url: url(`/services/${slug}`),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
+
   return [
     ...staticRoutes,
     ...visaRoutes,
+    ...businessServiceRoutes,
     ...countryRoutes,
     ...blogRoutes,
     ...embassyRoutes,

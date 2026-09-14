@@ -3,11 +3,12 @@ export const siteConfig = {
   brandLogo: "/brand-mark.png",
   brandMark: "/brand-icon.png?v=5",
   brandTagline: "Visa & Business Consultancy",
-  brandLogoAlt: "Venture Visionary Visa Consultancy",
+  brandLogoAlt: "Venture Visionary Visa & Business Consultancy",
   favicon: "/favicon.png",
-  tagline: "Trusted visa and immigration consultancy from Qatar to the world.",
+  tagline:
+    "Trusted visa and business consultancy from Qatar — global mobility and company setup under one roof.",
   description:
-    "A premium visa and immigration consultancy platform for study, work, visit, business, family, and permanent residency pathways.",
+    "A premium visa and business consultancy platform for immigration pathways, company formation, corporate PRO, HR, IP, and compliance services in Qatar.",
   whatsappNumber: "97433101998",
   contactEmail: "info@vvqatar.com",
   phoneNumber: "+974 3310 1998",
@@ -67,9 +68,9 @@ export const socialLinks = [
 ];
 
 export const trustStats = [
-  { label: "Visa Files Guided", value: "2,500+" },
-  { label: "Destination Countries", value: "35+" },
-  { label: "Returning Client Referrals", value: "68%" },
+  { label: "Visa & Business Files", value: "2,500+" },
+  { label: "Visa Destinations", value: "35+" },
+  { label: "Business Setup Support", value: "Qatar" },
   { label: "Average Response Time", value: "< 15 min" },
 ];
 
@@ -182,10 +183,10 @@ export const serviceSteps = [
 ];
 
 export const reasons = [
-  "Country-specific visa expertise with document strategy",
+  "Visa pathways plus Qatar company formation under one brand",
+  "Country-specific expertise with document and compliance strategy",
   "Fast lead handling through WhatsApp and callback support",
-  "Transparent process, timeline, and checklist communication",
-  "Premium trust design tailored for high-intent conversions",
+  "Premium trust design for high-intent visa and business clients",
 ];
 
 export const serviceHighlights = [
@@ -212,10 +213,11 @@ export const serviceHighlights = [
 ];
 
 export const premiumFeatures = [
-  "Dedicated case handling",
+  "Dedicated visa and business case handling",
   "Priority WhatsApp consultation",
+  "Company formation and corporate PRO support",
   "Embassy-ready document checklist",
-  "Country-specific strategy sessions",
+  "Country and structure-specific strategy sessions",
 ];
 
 export const processTimeline = [
@@ -256,6 +258,11 @@ export const faqs = [
     question: "Which visa types do you support from Qatar?",
     answer:
       "We guide student, work, tourist, visit, business, family, and permanent residency pathways — with country-specific document checklists and consultation support.",
+  },
+  {
+    question: "Do you also help with company formation in Qatar?",
+    answer:
+      "Yes. Alongside visa consultancy, we support business setup including 100% foreign ownership WLL, partnership structures, QFC, free zones, QSTP, Media City, and related corporate PRO services.",
   },
   {
     question: "How fast can I speak with a visa expert?",

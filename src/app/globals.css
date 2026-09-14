@@ -198,6 +198,7 @@ a {
 }
 
 .site-header-chrome {
+  overflow: visible;
   border-bottom: 1px solid rgba(212, 175, 55, 0.28);
   background:
     linear-gradient(180deg, rgba(2, 10, 14, 0.99), rgba(4, 24, 32, 0.98));
