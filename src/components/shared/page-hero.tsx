@@ -87,7 +87,7 @@ function DefaultHero({
   return (
     <section
       ref={heroRef}
-      className="relative isolate min-h-[380px] overflow-hidden border-b border-white/10 text-white sm:min-h-[520px]"
+      className="relative isolate min-h-[300px] overflow-hidden border-b border-white/10 text-white sm:min-h-[520px]"
     >
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -138,11 +138,11 @@ function DefaultHero({
         initial="hidden"
         animate="visible"
         transition={{ staggerChildren: 0.14, delayChildren: 0.08 }}
-        className="relative mx-auto flex min-h-[380px] max-w-7xl flex-col justify-center px-4 py-16 sm:min-h-[520px] sm:px-6 sm:py-24 lg:px-8"
+        className="relative mx-auto flex min-h-[300px] max-w-7xl flex-col justify-center px-4 py-12 sm:min-h-[520px] sm:px-6 sm:py-24 lg:px-8"
       >
         <motion.div
           variants={copyVariants}
-          className="mb-5 flex items-center gap-3 sm:mb-6"
+          className="mb-3.5 flex items-center gap-3 sm:mb-6"
         >
           <span className="h-px w-10 bg-[#d4af37] sm:w-12" />
           <p className="type-eyebrow text-[#f5dfa1]">{eyebrow}</p>
@@ -150,14 +150,14 @@ function DefaultHero({
 
         <motion.h1
           variants={copyVariants}
-          className="font-heading max-w-4xl text-[2rem] leading-tight sm:text-6xl lg:text-7xl"
+          className="font-heading max-w-4xl text-[1.65rem] leading-[1.2] text-balance sm:text-6xl lg:text-7xl"
         >
           {title}
         </motion.h1>
 
         <motion.p
           variants={copyVariants}
-          className="type-copy mt-4 max-w-3xl text-slate-100 sm:mt-6 sm:!text-lg"
+          className="type-copy mt-3 max-w-3xl text-[0.94rem] leading-7 text-slate-100 sm:mt-6 sm:!text-lg"
         >
           {description}
         </motion.p>
@@ -165,7 +165,7 @@ function DefaultHero({
         <motion.div
           variants={copyVariants}
           aria-hidden="true"
-          className="mt-8 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/65 sm:mt-10"
+          className="mt-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/65 sm:mt-10"
         >
           <span className="relative h-8 w-5 rounded-full border border-white/35">
             <motion.span
