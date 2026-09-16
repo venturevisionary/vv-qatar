@@ -28,7 +28,7 @@ export function FloatingWhatsAppButton({
   const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="pointer-events-none fixed bottom-[calc(6.35rem+env(safe-area-inset-bottom))] right-3 z-[55] sm:bottom-8 sm:right-6 md:bottom-8 md:right-6">
+    <div className="pointer-events-none fixed bottom-[calc(7.25rem+env(safe-area-inset-bottom))] right-3 z-[55] sm:bottom-8 sm:right-6 md:bottom-8 md:right-6">
       <motion.a
         href={href}
         target="_blank"
