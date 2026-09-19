@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CountryDirectory } from "@/components/shared/country-directory";
@@ -28,7 +30,15 @@ export default async function EmbassiesPage() {
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
       >
-        <CountryDirectory countries={embassies} mode="embassies" />
+        <Suspense
+          fallback={
+            <div className="rounded-[2rem] border border-[#073646]/10 bg-white p-8 text-sm text-slate-500">
+              Loading embassies…
+            </div>
+          }
+        >
+          <CountryDirectory countries={embassies} mode="embassies" />
+        </Suspense>
         <p className="mt-8 text-center text-xs leading-6 text-slate-500">
           Contact details sourced from the official{" "}
           <a
