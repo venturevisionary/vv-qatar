@@ -12,10 +12,22 @@ import {
   Plane,
 } from "lucide-react";
 
-import type { DirectoryCountry } from "@/lib/countries";
-import { isWikimediaImage } from "@/lib/country-images";
+import { CountryImageCard } from "@/components/shared/country-image-card";
+import { FlagBadge } from "@/components/shared/flag-badge";
 import { QuickIntakeForm } from "@/components/shared/quick-intake-form";
 import { Reveal } from "@/components/shared/reveal";
+import {
+  CONTINENT_META,
+  countriesHrefForContinent,
+  type ContinentId,
+} from "@/lib/continents";
+import type { DirectoryCountry } from "@/lib/countries";
+import { isWikimediaImage } from "@/lib/country-images";
+
+type RelatedCountry = Pick<
+  DirectoryCountry,
+  "slug" | "name" | "image" | "imageLabel"
+>;
 
 type CountryDetailViewProps = {
   country: DirectoryCountry;
@@ -23,6 +35,8 @@ type CountryDetailViewProps = {
     whatsappNumber: string;
     phoneNumber: string;
   };
+  continent?: ContinentId | null;
+  relatedCountries?: RelatedCountry[];
 };
 
 function getCountryVisaContent(country: DirectoryCountry) {
@@ -136,7 +150,12 @@ function getCountryVisaContent(country: DirectoryCountry) {
   };
 }
 
-export function CountryDetailView({ country, contact }: CountryDetailViewProps) {
+export function CountryDetailView({
+  country,
+  contact,
+  continent = null,
+  relatedCountries = [],
+}: CountryDetailViewProps) {
   const content = getCountryVisaContent(country);
   const [audience, setAudience] = useState<"resident" | "citizen">("resident");
   const [openFaq, setOpenFaq] = useState(0);
@@ -144,6 +163,8 @@ export function CountryDetailView({ country, contact }: CountryDetailViewProps) 
   const whatsappLink = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     `Hello, I want help with a ${country.name} visa from Qatar.`
   )}`;
+  const continentLabel = continent ? CONTINENT_META[continent].label : null;
+  const continentHref = countriesHrefForContinent(continent);
 
   return (
     <div className="brand-surface text-[#073646]">
@@ -173,17 +194,24 @@ export function CountryDetailView({ country, contact }: CountryDetailViewProps) 
               <Link href="/countries" className="hover:text-white">
                 Countries
               </Link>
+              {continentLabel ? (
+                <>
+                  <span>/</span>
+                  <Link href={continentHref} className="hover:text-white">
+                    {continentLabel}
+                  </Link>
+                </>
+              ) : null}
               <span>/</span>
               <span>{country.name} Visa From Qatar</span>
             </nav>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#d4af37]/40 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]">
-              <Image
+            <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-[#d4af37]/40 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]">
+              <FlagBadge
                 src={country.flagImage}
                 alt=""
-                width={18}
-                height={12}
-                className="rounded-sm object-cover"
+                size="sm"
+                className="border-white/40"
               />
               {content.badge}
             </div>
@@ -444,6 +472,56 @@ export function CountryDetailView({ country, contact }: CountryDetailViewProps) 
             </div>
           </div>
         </Reveal>
+
+        {relatedCountries.length > 0 ? (
+          <Reveal delay={0.15}>
+            <div id="related" className="teal-card rounded-[2rem] p-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#087d8c]">
+                    {continentLabel ?? "Destinations"}
+                  </p>
+                  <h2 className="mt-2 text-3xl font-semibold text-[#073646]">
+                    {continentLabel
+                      ? `More countries in ${continentLabel}`
+                      : "More visa destinations"}
+                  </h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">
+                    Stay in this continent, or browse the full world directory anytime.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {continent ? (
+                    <Link
+                      href={continentHref}
+                      className="rounded-full border border-[#073646]/12 bg-white px-4 py-2 text-sm font-semibold text-[#073646] transition hover:border-[#d4af37]"
+                    >
+                      View all in {continentLabel}
+                    </Link>
+                  ) : null}
+                  <Link
+                    href="/countries"
+                    className="rounded-full bg-[#073646] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#087d8c]"
+                  >
+                    Show all countries
+                  </Link>
+                </div>
+              </div>
+
+              <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                {relatedCountries.map((item) => (
+                  <CountryImageCard
+                    key={item.slug}
+                    name={item.name}
+                    image={item.image}
+                    subtitle={item.imageLabel}
+                    href={`/countries/${item.slug}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        ) : null}
 
         <Reveal delay={0.16}>
           <div className="rounded-[2rem] bg-[#073646] p-8 text-white md:p-12">

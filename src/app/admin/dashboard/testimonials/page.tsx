@@ -14,28 +14,45 @@ export default async function AdminTestimonialsPage() {
 
   const fields = [
     { name: "clientName", label: "Client name", required: true },
-    { name: "role", label: "Role / visa note" },
+    {
+      name: "pillar",
+      label: "Show on",
+      type: "select" as const,
+      required: true,
+      options: [
+        { value: "general", label: "Everywhere (general)" },
+        { value: "business", label: "Business consultancy / service pages" },
+        { value: "visa", label: "Visa consultancy" },
+      ],
+    },
+    { name: "role", label: "Role / note", placeholder: "e.g. LLC client · Doha" },
     { name: "rating", label: "Rating (1-5)", type: "number" as const },
     { name: "clientImage", label: "Client photo", type: "image" as const },
-    { name: "message", label: "Message", type: "richtext" as const, required: true },
+    { name: "message", label: "Review message", type: "richtext" as const, required: true },
     { name: "isPublished", label: "Published", type: "checkbox" as const },
   ];
 
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Testimonials"
-        description="Edit client feedback shown on the homepage."
+        title="Testimonials / Reviews"
+        description="Publish client reviews for the homepage and the carousel at the bottom of service pages."
       />
 
-      <AdminCreateFormCard title="Add testimonial" endpoint="/api/admin/testimonials" fields={fields} />
+      <AdminCreateFormCard
+        title="Add review"
+        description="Business reviews appear on service detail pages in a carousel."
+        endpoint="/api/admin/testimonials"
+        fields={fields}
+      />
 
-      <AdminPanel title="All testimonials">
+      <AdminPanel title="All reviews">
         <div className="overflow-x-auto rounded-xl border border-[#073646]/10">
           <table className="min-w-full text-left text-sm">
             <thead className="bg-[#f7fbfc] text-[11px] uppercase tracking-[0.14em] text-[#087d8c]">
               <tr>
                 <th className="px-4 py-3">Client</th>
+                <th className="px-4 py-3">Show on</th>
                 <th className="px-4 py-3">Rating</th>
                 <th className="px-4 py-3">Message</th>
                 <th className="px-4 py-3">Status</th>
@@ -46,6 +63,7 @@ export default async function AdminTestimonialsPage() {
               {items.map((item) => (
                 <tr key={item.id} className="border-t border-[#073646]/8">
                   <td className="px-4 py-3 font-medium">{item.clientName}</td>
+                  <td className="px-4 py-3 capitalize">{item.pillar || "general"}</td>
                   <td className="px-4 py-3">{item.rating}/5</td>
                   <td className="max-w-md truncate px-4 py-3 text-slate-600">{item.message}</td>
                   <td className="px-4 py-3">
@@ -64,6 +82,7 @@ export default async function AdminTestimonialsPage() {
                         fields={fields}
                         initialValues={{
                           clientName: item.clientName,
+                          pillar: item.pillar || "general",
                           role: item.role,
                           rating: item.rating,
                           clientImage: item.clientImage,
@@ -76,6 +95,13 @@ export default async function AdminTestimonialsPage() {
                   </td>
                 </tr>
               ))}
+              {items.length === 0 && (
+                <tr>
+                  <td className="px-4 py-6 text-slate-500" colSpan={6}>
+                    No reviews yet.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

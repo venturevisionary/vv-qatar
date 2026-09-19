@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { AdminBlogCategoryField } from "@/components/admin/admin-blog-category-field";
 import { AdminImageField } from "@/components/admin/admin-image-field";
 import { AdminLinksField } from "@/components/admin/admin-links-field";
 import { AdminRichTextEditor } from "@/components/admin/admin-rich-text-editor";
@@ -19,10 +20,11 @@ export type AdminField = {
     | "number"
     | "url"
     | "email"
-    |     "checkbox"
+    | "checkbox"
     | "select"
     | "image"
-    | "links";
+    | "links"
+    | "blog-category";
   placeholder?: string;
   required?: boolean;
   options?: Array<{ value: string; label: string }>;
@@ -55,6 +57,11 @@ function toFormValues(
       values[field.name] = Boolean(raw);
     } else if (field.type === "links") {
       values[field.name] = raw ? String(raw) : "[]";
+    } else if (field.type === "blog-category") {
+      values[field.name] =
+        raw === null || raw === undefined || raw === ""
+          ? "Visa Consultancy"
+          : String(raw);
     } else if (raw === null || raw === undefined) {
       values[field.name] = "";
     } else {
@@ -153,7 +160,17 @@ export function AdminResourceForm({
     <form onSubmit={onSubmit}>
       <div className="grid gap-3 sm:grid-cols-2">
         {fields.map((field) =>
-          field.type === "image" ? (
+          field.type === "blog-category" ? (
+            <AdminBlogCategoryField
+              key={field.name}
+              label={field.label}
+              required={field.required}
+              value={String(values[field.name] ?? "Visa Consultancy")}
+              onChange={(categoryName) =>
+                setValues((prev) => ({ ...prev, [field.name]: categoryName }))
+              }
+            />
+          ) : field.type === "image" ? (
             <AdminImageField
               key={field.name}
               label={field.label}
@@ -313,6 +330,7 @@ export function AdminEditButton({
             content?: string;
             links?: unknown;
             isPublished?: boolean;
+            category?: { name?: string | null } | null;
           }
         | undefined;
       if (res.ok && post) {
@@ -320,6 +338,7 @@ export function AdminEditButton({
           title: post.title ?? "",
           coverImage: post.coverImage ?? "",
           content: post.content ?? "",
+          category: post.category?.name ?? "Visa Consultancy",
           links: JSON.stringify(post.links ?? []),
           isPublished: Boolean(post.isPublished),
         });

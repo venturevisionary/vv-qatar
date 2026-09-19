@@ -62,8 +62,8 @@ iframe {
   }
 
   .success-story-card {
-    width: min(78vw, 280px);
-    height: 360px;
+    width: min(62vw, 220px);
+    height: 300px;
   }
 
   .success-story-fade {
@@ -199,23 +199,23 @@ a {
 
 .site-header-chrome {
   overflow: visible;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
   background:
     linear-gradient(180deg, rgba(2, 10, 14, 0.99), rgba(4, 24, 32, 0.98));
   box-shadow:
     0 12px 40px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(212, 175, 55, 0.18);
+    0 1px 0 rgba(212, 175, 55, 0.12);
   backdrop-filter: blur(18px);
 }
 
 .site-header-accent {
-  height: 3px;
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(212, 175, 55, 0.15) 12%,
+    rgba(212, 175, 55, 0.12) 12%,
     #d4af37 50%,
-    rgba(212, 175, 55, 0.15) 88%,
+    rgba(212, 175, 55, 0.12) 88%,
     transparent 100%
   );
 }
@@ -366,13 +366,23 @@ a {
 }
 
 .success-story-track {
-  animation: success-story-scroll 38s linear infinite;
+  animation: success-story-scroll 52s linear infinite;
   will-change: transform;
 }
 
 .success-story-track-reverse {
   animation-direction: reverse;
-  animation-duration: 44s;
+  animation-duration: 58s;
+}
+
+@media (min-width: 640px) {
+  .success-story-track {
+    animation-duration: 38s;
+  }
+
+  .success-story-track-reverse {
+    animation-duration: 44s;
+  }
 }
 
 .success-story-marquee:hover .success-story-track {

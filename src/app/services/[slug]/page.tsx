@@ -9,6 +9,7 @@ import {
   getAllBusinessServiceSlugs,
   getBusinessService,
 } from "@/data/business-services";
+import { getSuccessStories } from "@/lib/content";
 
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -41,6 +42,8 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const businessStories = await getSuccessStories("business");
+
   const relatedServices = businessServices
     .filter((item) => item.category === service.category && item.slug !== service.slug)
     .slice(0, 3)
@@ -56,7 +59,11 @@ export default async function ServiceDetailPage({
     <>
       <SiteHeader />
       <main className="brand-surface flex-1 text-[#073646]">
-        <BusinessServiceView service={service} relatedServices={relatedServices} />
+        <BusinessServiceView
+          service={service}
+          relatedServices={relatedServices}
+          successStories={businessStories}
+        />
       </main>
       <SiteFooter />
     </>

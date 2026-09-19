@@ -20,7 +20,7 @@ export function RotatingEarth() {
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.72, rotate: -8 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 sm:h-80 sm:w-80 lg:h-[390px] lg:w-[390px]"
+        className="absolute left-1/2 top-1/2 h-[148px] w-[148px] -translate-x-1/2 -translate-y-1/2 sm:h-80 sm:w-80 lg:h-[390px] lg:w-[390px]"
       >
         <div className="rotating-earth-sphere absolute inset-0 rounded-full" />
 
@@ -28,18 +28,18 @@ export function RotatingEarth() {
           aria-hidden="true"
           animate={shouldReduceMotion ? undefined : { rotate: 360 }}
           transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-          className="absolute -inset-7 rounded-full border border-[#d4af37]/30"
+          className="absolute -inset-4 rounded-full border border-[#d4af37]/30 sm:-inset-7"
         >
-          <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5dfa1] shadow-[0_0_20px_rgba(212,175,55,0.95)]" />
+          <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f5dfa1] shadow-[0_0_20px_rgba(212,175,55,0.95)] sm:h-2.5 sm:w-2.5" />
         </motion.div>
 
         <motion.div
           aria-hidden="true"
           animate={shouldReduceMotion ? undefined : { rotate: -360 }}
           transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
-          className="absolute -inset-12 rotate-[58deg] rounded-[50%] border border-[#8edce5]/20"
+          className="absolute -inset-8 rotate-[58deg] rounded-[50%] border border-[#8edce5]/20 sm:-inset-12"
         >
-          <span className="absolute right-[12%] top-[8%] h-2 w-2 rounded-full bg-[#8edce5] shadow-[0_0_16px_rgba(142,220,229,0.9)]" />
+          <span className="absolute right-[12%] top-[8%] h-1.5 w-1.5 rounded-full bg-[#8edce5] shadow-[0_0_16px_rgba(142,220,229,0.9)] sm:h-2 sm:w-2" />
         </motion.div>
       </motion.div>
 

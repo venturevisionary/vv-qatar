@@ -11,14 +11,22 @@ import { easeSoft } from "@/lib/motion";
 
 type SuccessStoriesGalleryProps = {
   stories: SuccessStory[];
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 };
 
 function StoryCard({ story }: { story: SuccessStory }) {
   const shouldReduceMotion = useReducedMotion();
+  const badge =
+    story.badgeLabel ||
+    (story.pillar === "business" ? "Setup complete" : "Visa approved");
 
   return (
     <motion.article
-      className="success-story-card group relative h-[360px] w-[240px] shrink-0 overflow-hidden rounded-[1.5rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px] sm:rounded-[2rem]"
+      className="success-story-card group relative h-[280px] w-[200px] shrink-0 overflow-hidden rounded-[1.25rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px] sm:rounded-[2rem]"
       whileHover={
         shouldReduceMotion
           ? undefined
@@ -27,29 +35,31 @@ function StoryCard({ story }: { story: SuccessStory }) {
     >
       <Image
         src={story.image}
-        alt={`${story.name}, ${story.destination} visa journey`}
+        alt={`${story.name}, ${story.destination}`}
         fill
-        sizes="(max-width: 640px) 280px, 320px"
+        sizes="(max-width: 640px) 200px, 320px"
         className="object-cover transition duration-700 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#031c24] via-[#031c24]/25 to-transparent" />
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-5">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#031c24]/70 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md">
-          <BadgeCheck className="h-4 w-4 text-[#f5d878]" />
-          Visa approved
+      <div className="absolute inset-0 bg-gradient-to-t from-[#031c24] via-[#031c24]/3 to-transparent" />
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3 sm:gap-3 sm:p-5">
+        <span className="inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full border border-white/20 bg-[#031c24]/70 px-2.5 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md sm:max-w-none sm:gap-2 sm:px-3 sm:py-2 sm:text-xs">
+          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#f5d878] sm:h-4 sm:w-4" />
+          <span className="truncate">{badge}</span>
         </span>
-        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/90 text-xl shadow-lg">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/90 text-base shadow-lg sm:h-11 sm:w-11 sm:text-xl">
           {story.flag}
         </span>
       </div>
-      <div className="absolute inset-x-0 bottom-0 p-6">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#087d8c] px-3 py-1.5 text-xs font-semibold text-white">
-          <MapPin className="h-3.5 w-3.5" />
+      <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-6">
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#087d8c] px-2.5 py-1 text-[10px] font-semibold text-white sm:mb-3 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
+          <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           {story.destination}
         </div>
-        <h3 className="font-heading text-2xl text-white">{story.name}</h3>
-        <p className="mt-1 text-sm font-semibold text-[#f5d878]">{story.visaType}</p>
-        <p className="type-meta mt-3 line-clamp-2 text-slate-200">
+        <h3 className="font-heading text-lg text-white sm:text-2xl">{story.name}</h3>
+        <p className="mt-0.5 text-xs font-semibold text-[#f5d878] sm:mt-1 sm:text-sm">
+          {story.visaType}
+        </p>
+        <p className="type-meta mt-2 hidden line-clamp-2 text-slate-200 sm:mt-3 sm:block">
           {story.story.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}
         </p>
       </div>
@@ -67,15 +77,15 @@ function StoryTrack({
   const repeatedStories = [...stories, ...stories];
 
   return (
-    <div className="success-story-marquee overflow-hidden py-3">
+    <div className="success-story-marquee overflow-hidden py-2 sm:py-3">
       <div
-        className={`success-story-track flex w-max gap-5 px-2 ${
+        className={`success-story-track flex w-max gap-3 px-2 sm:gap-5 ${
           reverse ? "success-story-track-reverse" : ""
         }`}
       >
         {repeatedStories.map((story, index) => (
           <div
-            key={`${story.name}-${index}`}
+            key={`${story.name}-${story.countrySlug}-${index}`}
             aria-hidden={index >= stories.length}
           >
             <StoryCard story={story} />
@@ -88,6 +98,11 @@ function StoryTrack({
 
 export function SuccessStoriesGallery({
   stories,
+  eyebrow = "Our Success Stories",
+  title = "Real journeys. New destinations. Life-changing moments.",
+  description = "Meet some of the people who moved forward with a clear visa plan and dedicated guidance from our Doha team.",
+  ctaHref = "/contact",
+  ctaLabel = "Start your story",
 }: SuccessStoriesGalleryProps) {
   const midpoint = Math.ceil(stories.length / 2);
   const firstRow = stories.slice(0, midpoint);
@@ -98,51 +113,58 @@ export function SuccessStoriesGallery({
   return (
     <section
       id="success-stories"
-      className="relative overflow-x-clip overflow-y-visible bg-[#041f29] py-16 text-white lg:py-20"
+      className="relative overflow-x-clip overflow-y-visible bg-[#041f29] py-12 text-white sm:py-16 lg:py-20"
     >
       <div className="mesh-overlay absolute inset-0 opacity-20" />
       <FloatOrb className="absolute -left-40 top-12 h-80 w-80 rounded-full bg-[#087d8c]/25 blur-3xl" durationSec={9} />
       <FloatOrb className="absolute -right-32 bottom-8 h-72 w-72 rounded-full bg-[#d4af37]/15 blur-3xl" durationSec={11} />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8">
         <Reveal className="max-w-3xl" variant="blur">
-          <p className="type-eyebrow text-[#d4af37]">
-            Our Success Stories
-          </p>
-          <h2 className="font-heading mt-3 text-2xl text-white sm:text-5xl">
-            Real journeys. New destinations. Life-changing moments.
+          <p className="type-eyebrow text-[#d4af37]">{eyebrow}</p>
+          <h2 className="font-heading mt-2 text-xl text-white sm:mt-3 sm:text-5xl">
+            <span className="sm:hidden">Success stories</span>
+            <span className="hidden sm:inline">{title}</span>
           </h2>
-          <p className="type-copy mt-3 max-w-2xl text-slate-300 sm:mt-4">
-            Meet some of the people who moved forward with a clear visa plan
-            and dedicated guidance from our Doha team.
+          <p className="type-copy mt-2 hidden max-w-2xl text-slate-300 sm:mt-4 sm:block">
+            {description}
           </p>
         </Reveal>
 
-        <Reveal delay={0.12} className="flex flex-wrap gap-3">
+        <Reveal delay={0.12} className="hidden flex-wrap gap-3 sm:flex">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-slate-200 backdrop-blur">
             <ShieldCheck className="h-4 w-4 text-[#d4af37]" />
             Client privacy protected
           </span>
           <HoverLift lift={3}>
             <Link
-              href="/contact"
+              href={ctaHref}
               className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-5 py-2 text-sm font-semibold text-[#073646] hover:bg-white"
             >
-              Start your story
+              {ctaLabel}
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </HoverLift>
         </Reveal>
       </div>
 
-      <Reveal className="relative mt-10">
-        <div className="success-story-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-32" />
-        <div className="success-story-fade success-story-fade-right pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-32" />
-        <StoryTrack stories={firstRow} />
-        {secondRow.length > 0 && (
-          <StoryTrack stories={secondRow} reverse />
-        )}
+      <Reveal className="relative mt-6 sm:mt-10">
+        <div className="success-story-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-32" />
+        <div className="success-story-fade success-story-fade-right pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-32" />
+        {/* Same dual-row marquee motion on mobile + desktop */}
+        <StoryTrack stories={firstRow.length > 0 ? firstRow : stories} />
+        {secondRow.length > 0 ? <StoryTrack stories={secondRow} reverse /> : null}
       </Reveal>
+
+      <div className="relative mx-auto mt-5 flex justify-center px-4 sm:hidden">
+        <Link
+          href={ctaHref}
+          className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-4 py-2 text-xs font-semibold text-[#073646]"
+        >
+          {ctaLabel}
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
     </section>
   );
 }

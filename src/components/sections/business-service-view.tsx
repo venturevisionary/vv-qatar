@@ -16,8 +16,10 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 
 import { HoverLift, Reveal, Stagger, StaggerItem } from "@/components/shared/reveal";
+import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
 import { SafeImage } from "@/components/shared/safe-image";
 import type { BusinessService } from "@/data/business-services";
+import type { SuccessStory } from "@/data/success-stories";
 import { siteConfig } from "@/data/site";
 import { easeSoft } from "@/lib/motion";
 
@@ -32,6 +34,7 @@ type RelatedService = {
 type BusinessServiceViewProps = {
   service: BusinessService;
   relatedServices?: RelatedService[];
+  successStories?: SuccessStory[];
 };
 
 function deriveProcessSteps(service: BusinessService) {
@@ -96,6 +99,7 @@ const whyIcons = [ShieldCheck, TimerReset, BadgeCheck, Sparkles, FileCheck2, Cli
 export function BusinessServiceView({
   service,
   relatedServices = [],
+  successStories = [],
 }: BusinessServiceViewProps) {
   const shouldReduceMotion = useReducedMotion();
   const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -540,6 +544,16 @@ export function BusinessServiceView({
             ))}
           </div>
         </section>
+      ) : null}
+
+      {successStories.length ? (
+        <SuccessStoriesGallery
+          stories={successStories}
+          eyebrow="Success Stories"
+          title="Clients who moved forward with this kind of support."
+          description={`Real business consultancy journeys — the same success stories you manage from admin, shown here for ${service.title}.`}
+          ctaLabel="Start your story"
+        />
       ) : null}
 
       {/* Final CTA */}

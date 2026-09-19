@@ -9,6 +9,7 @@ import { DEFAULT_FALLBACK_IMAGE, resolveMediaUrl, serviceImageForIndex } from "@
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import { parseBlogLinks } from "@/lib/blog-links";
+import { getBlogPillar, pillarLabel } from "@/lib/blog-categories";
 import { getCountryHeroImage } from "@/lib/country-images";
 import {
   allCountries,
@@ -280,8 +281,10 @@ function mapCountry(country: DatabaseCountry): DirectoryCountry {
     capital: country.capital ?? "Not listed",
     region: country.region ?? "Other",
     subregion: country.subregion ?? "Global",
+    latlng:
+      allCountries.find((item) => item.slug === country.slug)?.latlng ?? [0, 0],
     flag: code.length === 2 ? flagFromCode(code) : "🌍",
-    flagImage: country.flagImage ?? "https://flagcdn.com/w80/un.png",
+    flagImage: country.flagImage ?? "https://flagcdn.com/w160/un.png",
     image: hero.image,
     imageLabel: hero.label,
     overview: country.overview,
@@ -313,8 +316,9 @@ function mapExtraEmbassyCountry(slug: string): DirectoryCountry | undefined {
     capital: slug === "kosovo" ? "Pristina" : "Ramallah",
     region: slug === "kosovo" ? "Europe" : "Asia",
     subregion: slug === "kosovo" ? "Southeast Europe" : "Western Asia",
+    latlng: slug === "kosovo" ? [42.67, 21.17] : [31.9, 35.2],
     flag: "",
-    flagImage: `https://flagcdn.com/w80/${code}.png`,
+    flagImage: `https://flagcdn.com/w160/${code}.png`,
     image: `https://flagcdn.com/w1280/${code}.jpg`,
     imageLabel: `${entry.countryName} diplomatic mission`,
   };
@@ -492,70 +496,121 @@ export async function getEmbassy(countrySlug: string): Promise<EmbassyContent | 
   );
 }
 
-export const getTestimonials = cache(async () => {
-  return databaseOrFallback(
-    async () => {
-      const records = await prisma.testimonial.findMany({
-        where: { isPublished: true },
-        orderBy: { createdAt: "desc" },
-      });
-      return records.length > 0
-        ? records.map((testimonial) => ({
-            name: testimonial.clientName,
-            role: testimonial.role ?? "Visa Client",
-            quote: testimonial.message,
-            image: testimonial.clientImage ?? "",
-          }))
-        : testimonials;
-    },
-    testimonials
-  );
-});
+export type TestimonialContent = {
+  name: string;
+  role: string;
+  quote: string;
+  image: string;
+  rating?: number;
+  pillar?: string;
+};
 
-export const getSuccessStories = cache(async (): Promise<SuccessStoryContent[]> => {
-  return databaseOrFallback(
-    async () => {
-      const records = await prisma.successStory.findMany({
-        where: { isPublished: true },
-        include: {
-          country: {
-            select: {
-              name: true,
-              slug: true,
-              isoCode: true,
+export const getTestimonials = cache(
+  async (pillar?: "visa" | "business" | "general"): Promise<TestimonialContent[]> => {
+    return databaseOrFallback(
+      async () => {
+        const records = await prisma.testimonial.findMany({
+          where: {
+            isPublished: true,
+            ...(pillar
+              ? {
+                  OR: [{ pillar }, { pillar: "general" }],
+                }
+              : {}),
+          },
+          orderBy: { createdAt: "desc" },
+        });
+        if (records.length === 0) {
+          return testimonials.map((item) => ({
+            ...item,
+            rating: 5,
+            pillar: "general",
+          }));
+        }
+        return records.map((testimonial) => ({
+          name: testimonial.clientName,
+          role: testimonial.role ?? "Client",
+          quote: testimonial.message,
+          image: testimonial.clientImage ?? "",
+          rating: testimonial.rating,
+          pillar: testimonial.pillar,
+        }));
+      },
+      testimonials.map((item) => ({
+        ...item,
+        rating: 5,
+        pillar: "general" as const,
+      }))
+    );
+  }
+);
+
+export const getSuccessStories = cache(
+  async (
+    pillar?: "visa" | "business"
+  ): Promise<SuccessStoryContent[]> => {
+    return databaseOrFallback(
+      async () => {
+        const records = await prisma.successStory.findMany({
+          where: {
+            isPublished: true,
+            ...(pillar ? { pillar } : {}),
+          },
+          include: {
+            country: {
+              select: {
+                name: true,
+                slug: true,
+                isoCode: true,
+              },
             },
           },
-        },
-        orderBy: { createdAt: "desc" },
-      });
+          orderBy: { createdAt: "desc" },
+        });
 
-      if (records.length === 0) {
-        return staticSuccessStories;
-      }
+        if (records.length === 0) {
+          return pillar
+            ? staticSuccessStories.filter(
+                (story) => (story.pillar ?? "visa") === pillar
+              )
+            : staticSuccessStories;
+        }
 
-      return records.map((story) => {
-        const fallback = staticSuccessStories.find(
-          (item) => item.countrySlug === story.country.slug
-        );
+        return records.map((story) => {
+          const fallback = staticSuccessStories.find(
+            (item) => item.countrySlug === story.country.slug
+          );
+          const storyPillar =
+            story.pillar === "business" ? "business" : "visa";
 
-        return {
-          name: story.clientName,
-          destination: story.country.name,
-          countrySlug: story.country.slug,
-          flag: story.country.isoCode
-            ? flagFromCode(story.country.isoCode)
-            : (fallback?.flag ?? "🌍"),
-          visaType: story.visaType,
-          title: story.title,
-          story: story.story,
-          image: story.image ?? fallback?.image ?? "",
-        };
-      });
-    },
-    staticSuccessStories
-  );
-});
-
+          return {
+            name: story.clientName,
+            destination: story.country.name,
+            countrySlug: story.country.slug,
+            flag: story.country.isoCode
+              ? flagFromCode(story.country.isoCode)
+              : (fallback?.flag ?? "🌍"),
+            visaType: story.visaType,
+            title: story.title,
+            story: story.story,
+            image: story.image ?? fallback?.image ?? "",
+            pillar: storyPillar as "visa" | "business",
+            badgeLabel:
+              story.badgeLabel ||
+              (storyPillar === "business"
+                ? "Setup complete"
+                : "Visa approved"),
+          };
+        });
+      },
+      pillar
+        ? staticSuccessStories.filter(
+            (story) => (story.pillar ?? "visa") === pillar
+          )
+        : staticSuccessStories
+    );
+  }
+);
 export type BlogCardContent = BlogArticle;
 
 function estimateReadTime(content: string) {
@@ -585,10 +640,14 @@ function mapBlogPost(
   const rawContent = post.content?.trim() ?? "";
   const contentLooksThin = stripHtml(rawContent).length < 400;
 
+  const rawCategory = post.category?.name ?? matched?.category ?? "Visa Consultancy";
+  const pillar = getBlogPillar(rawCategory);
+  const category = pillar ? pillarLabel(pillar) : rawCategory;
+
   return {
     title: post.title,
     slug: post.slug,
-    category: post.category?.name ?? matched?.category ?? "Visa Guide",
+    category,
     excerpt: matched?.excerpt ?? excerptFromHtml(post.content),
     image: resolveMediaUrl(
       post.coverImage || matched?.image,
@@ -609,57 +668,50 @@ function mapBlogPost(
   };
 }
 
-export const getBlogPosts = cache(
-  async (fallback: BlogArticle[] = staticBlogArticles): Promise<BlogArticle[]> => {
-    return databaseOrFallback(
-      async () => {
-        const posts = await prisma.blogPost.findMany({
-          where: { isPublished: true },
-          select: {
-            title: true,
-            slug: true,
-            coverImage: true,
-            tags: true,
-            links: true,
-            publishedAt: true,
-            content: true,
-            category: { select: { name: true } },
+export const getBlogPosts = cache(async (): Promise<BlogArticle[]> => {
+  return databaseOrFallback(
+    async () => {
+      const posts = await prisma.blogPost.findMany({
+        where: { isPublished: true },
+        select: {
+          title: true,
+          slug: true,
+          coverImage: true,
+          tags: true,
+          links: true,
+          publishedAt: true,
+          content: true,
+          category: { select: { name: true } },
+        },
+        orderBy: { publishedAt: "desc" },
+      });
+      // Only published CMS posts — never inject bundled/static demo articles.
+      return posts.map((post) =>
+        mapBlogPost(
+          {
+            ...post,
+            content: post.content.slice(0, 1600),
           },
-          orderBy: { publishedAt: "desc" },
-        });
-        return posts.length > 0
-          ? posts.map((post) =>
-              mapBlogPost(
-                {
-                  ...post,
-                  // Listing only needs an excerpt — keep payload small.
-                  content: post.content.slice(0, 1600),
-                },
-                fallback
-              )
-            )
-          : fallback;
-      },
-      fallback,
-      { skipIfCoolingDown: false, isolateFailure: true, timeoutMs: 12_000 }
-    );
-  }
-);
+          staticBlogArticles
+        )
+      );
+    },
+    [],
+    { skipIfCoolingDown: false, isolateFailure: true, timeoutMs: 12_000 }
+  );
+});
 
 export const getBlogPost = cache(async (slug: string): Promise<BlogArticle | null> => {
-  const fallback =
-    staticBlogArticles.find((article) => article.slug === slug) ?? null;
-
   return databaseOrFallback(
     async () => {
       const post = await prisma.blogPost.findFirst({
         where: { slug, isPublished: true },
         include: { category: true },
       });
-      if (!post) return fallback;
+      if (!post) return null;
       return mapBlogPost(post, staticBlogArticles);
     },
-    fallback,
+    null,
     { skipIfCoolingDown: false, isolateFailure: true, timeoutMs: 12_000 }
   );
 });

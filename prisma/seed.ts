@@ -542,11 +542,8 @@ async function main() {
   );
 
   const blogCategoriesSeed = [
-    { name: "Study Abroad", slug: "study-abroad" },
-    { name: "Visit Visa", slug: "visit-visa" },
-    { name: "Migration", slug: "migration" },
-    { name: "Travel Briefing", slug: "travel-briefing" },
-    { name: "Business Visa", slug: "business-visa" },
+    { name: "Visa Consultancy", slug: "visa-consultancy" },
+    { name: "Business Consultancy", slug: "business-consultancy" },
   ];
 
   const categories = await Promise.all(
