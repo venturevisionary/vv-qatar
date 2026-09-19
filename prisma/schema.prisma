@@ -152,6 +152,10 @@ model SuccessStory {
   id          String   @id @default(cuid())
   clientName  String
   countryId   String
+  /** visa | business — which consultancy pillar this story belongs to */
+  pillar      String   @default("visa")
+  /** Custom badge, e.g. "Visa approved" or "Company setup complete" */
+  badgeLabel  String?
   visaType    String
   title       String
   story       String
@@ -170,6 +174,8 @@ model Testimonial {
   rating      Int
   message     String
   source      String   @default("manual")
+  /** visa | business | general — where this review should appear */
+  pillar      String   @default("general")
   isPublished Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt

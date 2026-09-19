@@ -152,7 +152,7 @@ export async function HomePage() {
     getSiteSetting("premiumFeatures", fallbackPremiumFeatures),
     getSiteSetting("processTimeline", fallbackProcessTimeline),
     getTestimonials(),
-    getSuccessStories(),
+    getSuccessStories("visa"),
     getBlogPosts(),
     getSiteSetting("faqs", fallbackFaqs),
     getSiteSetting("homeHero", {
@@ -197,10 +197,10 @@ export async function HomePage() {
 
   return (
     <div className="brand-surface text-[#073646]">
-      <section className="hero-grid relative overflow-x-clip overflow-y-hidden">
+      <section className="hero-grid relative -mt-[var(--site-header-height)] min-h-[min(100svh,920px)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)]">
         <HomeHeroBackground image={homeHero.image} alt={homeHero.alt} />
-        <div className="mesh-overlay absolute inset-0 opacity-15" />
-        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-5 px-4 py-6 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:px-8 lg:py-24">
+        <div className="mesh-overlay pointer-events-none absolute inset-0 opacity-15" />
+        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-6 px-4 pb-8 pt-4 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-12">
           <HomeHeroCopy
             eyebrow={heroCopy.eyebrow}
             title={heroCopy.title}
@@ -215,7 +215,7 @@ export async function HomePage() {
             eager
             className="relative z-10 w-full min-w-0"
           >
-            <div className="gold-glow teal-card w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#d4af37]/20 sm:rounded-[2rem]">
+            <div className="gold-glow teal-card w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#d4af37]/25 shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:rounded-[2rem]">
               <div className="grid w-full min-w-0 gap-0 lg:grid-cols-[0.95fr_1.05fr]">
                 <div className="relative hidden min-h-56 sm:block sm:min-h-72">
                   <RotatingEarth />
@@ -440,7 +440,12 @@ export async function HomePage() {
         </div>
       </section>
 
-      <SuccessStoriesGallery stories={successStories} />
+      <SuccessStoriesGallery
+        stories={successStories}
+        eyebrow="Our Success Stories"
+        title="Real journeys. New destinations. Life-changing moments."
+        description="Meet some of the people who moved forward with a clear visa plan and dedicated guidance from our Doha team."
+      />
 
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <SectionTitle

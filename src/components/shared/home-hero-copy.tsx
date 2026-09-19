@@ -33,7 +33,7 @@ export function HomeHeroCopy({
   return (
     <Stagger
       eager
-      className="relative z-10 w-full min-w-0 max-w-3xl space-y-4 sm:space-y-7 md:space-y-8"
+      className="relative z-10 w-full min-w-0 max-w-3xl space-y-3.5 sm:space-y-7 md:space-y-8"
     >
       <StaggerItem className="min-w-0">
         <p className="inline-flex max-w-full rounded-full border border-[#d4af37]/45 bg-[#d4af37]/10 px-3 py-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-[#f5dfa1] sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.2em]">

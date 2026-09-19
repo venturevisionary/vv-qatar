@@ -3,6 +3,7 @@ import { ArrowRight, BriefcaseBusiness, Plane } from "lucide-react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { SafeImage } from "@/components/shared/safe-image";
@@ -13,17 +14,20 @@ import {
   toBusinessServiceCard,
 } from "@/data/business-services";
 import { pageHeroes } from "@/data/page-heroes";
-import { getPageContent } from "@/lib/content";
+import { getPageContent, getSuccessStories } from "@/lib/content";
 
 export default async function ServicesPage() {
-  const page = await getPageContent("services", {
-    eyebrow: "Visa & Business Consultancy",
-    title: "Premium services for global mobility and Qatar business setup.",
-    description:
-      "From visa pathways to company formation, corporate PRO, HR, IP, and compliance — explore end-to-end consultancy built for entrepreneurs and families in Qatar.",
-    heroImage: pageHeroes.services.image,
-    heroAlt: pageHeroes.services.alt,
-  });
+  const [page, businessStories] = await Promise.all([
+    getPageContent("services", {
+      eyebrow: "Visa & Business Consultancy",
+      title: "Premium services for global mobility and Qatar business setup.",
+      description:
+        "From visa pathways to company formation, corporate PRO, HR, IP, and compliance — explore end-to-end consultancy built for entrepreneurs and families in Qatar.",
+      heroImage: pageHeroes.services.image,
+      heroAlt: pageHeroes.services.alt,
+    }),
+    getSuccessStories("business"),
+  ]);
 
   const visaServices = getVisaServiceHighlights();
 
@@ -167,6 +171,13 @@ export default async function ServicesPage() {
           );
         })}
       </PageShell>
+      <SuccessStoriesGallery
+        stories={businessStories}
+        eyebrow="Business Success Stories"
+        title="Founders who built with clarity in Qatar."
+        description="Company setup, PRO, and corporate journeys guided by Venture Visionary — customized from our admin desk."
+        ctaLabel="Start your setup"
+      />
       <SiteFooter />
     </>
   );

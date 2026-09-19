@@ -22,17 +22,37 @@ export default async function AdminSuccessStoriesPage() {
   const countryOptions = countries.map((c) => ({ value: c.id, label: c.name }));
   const fields = [
     { name: "clientName", label: "Client name", required: true },
-    { name: "visaType", label: "Visa type", required: true },
-    { name: "title", label: "Title", required: true },
+    {
+      name: "pillar",
+      label: "Category",
+      type: "select" as const,
+      required: true,
+      options: [
+        { value: "visa", label: "Visa Consultancy" },
+        { value: "business", label: "Business Consultancy" },
+      ],
+    },
+    {
+      name: "badgeLabel",
+      label: "Badge text",
+      placeholder: "e.g. Visa approved / Setup complete",
+    },
+    {
+      name: "visaType",
+      label: "Outcome / service type",
+      required: true,
+      placeholder: "e.g. Student Visa or LLC Formation",
+    },
+    { name: "title", label: "Story title", required: true },
     {
       name: "countryId",
-      label: "Country",
+      label: "Country / location",
       type: "select" as const,
       required: true,
       options: countryOptions,
     },
-    { name: "image", label: "Story image", type: "image" as const },
-    { name: "story", label: "Story", type: "richtext" as const, required: true },
+    { name: "image", label: "Client / story image", type: "image" as const },
+    { name: "story", label: "Short story", type: "richtext" as const, required: true },
     { name: "isPublished", label: "Published", type: "checkbox" as const },
   ];
 
@@ -40,12 +60,12 @@ export default async function AdminSuccessStoriesPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Success Stories"
-        description="Create, edit, and publish client journeys for the homepage gallery. Upload images via ImgBB."
+        description="Post Visa or Business consultancy stories with custom names, badge text, and photos for the homepage gallery."
       />
 
       <AdminCreateFormCard
         title="Add success story"
-        description="New stories stay draft until you publish."
+        description="Pick Visa or Business, customize the badge, and publish when ready."
         endpoint="/api/admin/success-stories"
         fields={fields}
       />
@@ -56,8 +76,9 @@ export default async function AdminSuccessStoriesPage() {
             <thead className="bg-[#f7fbfc] text-[11px] uppercase tracking-[0.14em] text-[#087d8c]">
               <tr>
                 <th className="px-4 py-3">Client</th>
+                <th className="px-4 py-3">Category</th>
                 <th className="px-4 py-3">Country</th>
-                <th className="px-4 py-3">Visa</th>
+                <th className="px-4 py-3">Outcome</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
@@ -66,6 +87,17 @@ export default async function AdminSuccessStoriesPage() {
               {stories.map((story) => (
                 <tr key={story.id} className="border-t border-[#073646]/8">
                   <td className="px-4 py-3 font-medium">{story.clientName}</td>
+                  <td className="px-4 py-3">
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                        story.pillar === "business"
+                          ? "bg-[#d4af37]/20 text-[#073646]"
+                          : "bg-[#087d8c]/12 text-[#087d8c]"
+                      }`}
+                    >
+                      {story.pillar === "business" ? "Business" : "Visa"}
+                    </span>
+                  </td>
                   <td className="px-4 py-3">{story.country.name}</td>
                   <td className="px-4 py-3">{story.visaType}</td>
                   <td className="px-4 py-3">
@@ -84,6 +116,8 @@ export default async function AdminSuccessStoriesPage() {
                         fields={fields}
                         initialValues={{
                           clientName: story.clientName,
+                          pillar: story.pillar || "visa",
+                          badgeLabel: story.badgeLabel ?? "",
                           visaType: story.visaType,
                           title: story.title,
                           countryId: story.countryId,
@@ -99,7 +133,7 @@ export default async function AdminSuccessStoriesPage() {
               ))}
               {stories.length === 0 && (
                 <tr>
-                  <td className="px-4 py-6 text-slate-500" colSpan={5}>
+                  <td className="px-4 py-6 text-slate-500" colSpan={6}>
                     No success stories yet.
                   </td>
                 </tr>

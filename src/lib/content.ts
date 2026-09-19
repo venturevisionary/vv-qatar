@@ -496,70 +496,121 @@ export async function getEmbassy(countrySlug: string): Promise<EmbassyContent | 
   );
 }
 
-export const getTestimonials = cache(async () => {
-  return databaseOrFallback(
-    async () => {
-      const records = await prisma.testimonial.findMany({
-        where: { isPublished: true },
-        orderBy: { createdAt: "desc" },
-      });
-      return records.length > 0
-        ? records.map((testimonial) => ({
-            name: testimonial.clientName,
-            role: testimonial.role ?? "Visa Client",
-            quote: testimonial.message,
-            image: testimonial.clientImage ?? "",
-          }))
-        : testimonials;
-    },
-    testimonials
-  );
-});
+export type TestimonialContent = {
+  name: string;
+  role: string;
+  quote: string;
+  image: string;
+  rating?: number;
+  pillar?: string;
+};
 
-export const getSuccessStories = cache(async (): Promise<SuccessStoryContent[]> => {
-  return databaseOrFallback(
-    async () => {
-      const records = await prisma.successStory.findMany({
-        where: { isPublished: true },
-        include: {
-          country: {
-            select: {
-              name: true,
-              slug: true,
-              isoCode: true,
+export const getTestimonials = cache(
+  async (pillar?: "visa" | "business" | "general"): Promise<TestimonialContent[]> => {
+    return databaseOrFallback(
+      async () => {
+        const records = await prisma.testimonial.findMany({
+          where: {
+            isPublished: true,
+            ...(pillar
+              ? {
+                  OR: [{ pillar }, { pillar: "general" }],
+                }
+              : {}),
+          },
+          orderBy: { createdAt: "desc" },
+        });
+        if (records.length === 0) {
+          return testimonials.map((item) => ({
+            ...item,
+            rating: 5,
+            pillar: "general",
+          }));
+        }
+        return records.map((testimonial) => ({
+          name: testimonial.clientName,
+          role: testimonial.role ?? "Client",
+          quote: testimonial.message,
+          image: testimonial.clientImage ?? "",
+          rating: testimonial.rating,
+          pillar: testimonial.pillar,
+        }));
+      },
+      testimonials.map((item) => ({
+        ...item,
+        rating: 5,
+        pillar: "general" as const,
+      }))
+    );
+  }
+);
+
+export const getSuccessStories = cache(
+  async (
+    pillar?: "visa" | "business"
+  ): Promise<SuccessStoryContent[]> => {
+    return databaseOrFallback(
+      async () => {
+        const records = await prisma.successStory.findMany({
+          where: {
+            isPublished: true,
+            ...(pillar ? { pillar } : {}),
+          },
+          include: {
+            country: {
+              select: {
+                name: true,
+                slug: true,
+                isoCode: true,
+              },
             },
           },
-        },
-        orderBy: { createdAt: "desc" },
-      });
+          orderBy: { createdAt: "desc" },
+        });
 
-      if (records.length === 0) {
-        return staticSuccessStories;
-      }
+        if (records.length === 0) {
+          return pillar
+            ? staticSuccessStories.filter(
+                (story) => (story.pillar ?? "visa") === pillar
+              )
+            : staticSuccessStories;
+        }
 
-      return records.map((story) => {
-        const fallback = staticSuccessStories.find(
-          (item) => item.countrySlug === story.country.slug
-        );
+        return records.map((story) => {
+          const fallback = staticSuccessStories.find(
+            (item) => item.countrySlug === story.country.slug
+          );
+          const storyPillar =
+            story.pillar === "business" ? "business" : "visa";
 
-        return {
-          name: story.clientName,
-          destination: story.country.name,
-          countrySlug: story.country.slug,
-          flag: story.country.isoCode
-            ? flagFromCode(story.country.isoCode)
-            : (fallback?.flag ?? "🌍"),
-          visaType: story.visaType,
-          title: story.title,
-          story: story.story,
-          image: story.image ?? fallback?.image ?? "",
-        };
-      });
-    },
-    staticSuccessStories
-  );
-});
-
+          return {
+            name: story.clientName,
+            destination: story.country.name,
+            countrySlug: story.country.slug,
+            flag: story.country.isoCode
+              ? flagFromCode(story.country.isoCode)
+              : (fallback?.flag ?? "🌍"),
+            visaType: story.visaType,
+            title: story.title,
+            story: story.story,
+            image: story.image ?? fallback?.image ?? "",
+            pillar: storyPillar as "visa" | "business",
+            badgeLabel:
+              story.badgeLabel ||
+              (storyPillar === "business"
+                ? "Setup complete"
+                : "Visa approved"),
+          };
+        });
+      },
+      pillar
+        ? staticSuccessStories.filter(
+            (story) => (story.pillar ?? "visa") === pillar
+          )
+        : staticSuccessStories
+    );
+  }
+);
 export type BlogCardContent = BlogArticle;
 
 function estimateReadTime(content: string) {

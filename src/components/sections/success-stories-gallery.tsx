@@ -11,10 +11,18 @@ import { easeSoft } from "@/lib/motion";
 
 type SuccessStoriesGalleryProps = {
   stories: SuccessStory[];
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
 };
 
 function StoryCard({ story }: { story: SuccessStory }) {
   const shouldReduceMotion = useReducedMotion();
+  const badge =
+    story.badgeLabel ||
+    (story.pillar === "business" ? "Setup complete" : "Visa approved");
 
   return (
     <motion.article
@@ -27,7 +35,7 @@ function StoryCard({ story }: { story: SuccessStory }) {
     >
       <Image
         src={story.image}
-        alt={`${story.name}, ${story.destination} visa journey`}
+        alt={`${story.name}, ${story.destination}`}
         fill
         sizes="(max-width: 640px) 280px, 320px"
         className="object-cover transition duration-700 group-hover:scale-105"
@@ -36,7 +44,7 @@ function StoryCard({ story }: { story: SuccessStory }) {
       <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-5">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#031c24]/70 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md">
           <BadgeCheck className="h-4 w-4 text-[#f5d878]" />
-          Visa approved
+          {badge}
         </span>
         <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/90 text-xl shadow-lg">
           {story.flag}
@@ -75,7 +83,7 @@ function StoryTrack({
       >
         {repeatedStories.map((story, index) => (
           <div
-            key={`${story.name}-${index}`}
+            key={`${story.name}-${story.countrySlug}-${index}`}
             aria-hidden={index >= stories.length}
           >
             <StoryCard story={story} />
@@ -88,6 +96,11 @@ function StoryTrack({
 
 export function SuccessStoriesGallery({
   stories,
+  eyebrow = "Our Success Stories",
+  title = "Real journeys. New destinations. Life-changing moments.",
+  description = "Meet some of the people who moved forward with a clear visa plan and dedicated guidance from our Doha team.",
+  ctaHref = "/contact",
+  ctaLabel = "Start your story",
 }: SuccessStoriesGalleryProps) {
   const midpoint = Math.ceil(stories.length / 2);
   const firstRow = stories.slice(0, midpoint);
@@ -106,15 +119,12 @@ export function SuccessStoriesGallery({
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:px-8">
         <Reveal className="max-w-3xl" variant="blur">
-          <p className="type-eyebrow text-[#d4af37]">
-            Our Success Stories
-          </p>
+          <p className="type-eyebrow text-[#d4af37]">{eyebrow}</p>
           <h2 className="font-heading mt-3 text-2xl text-white sm:text-5xl">
-            Real journeys. New destinations. Life-changing moments.
+            {title}
           </h2>
           <p className="type-copy mt-3 max-w-2xl text-slate-300 sm:mt-4">
-            Meet some of the people who moved forward with a clear visa plan
-            and dedicated guidance from our Doha team.
+            {description}
           </p>
         </Reveal>
 
@@ -125,10 +135,10 @@ export function SuccessStoriesGallery({
           </span>
           <HoverLift lift={3}>
             <Link
-              href="/contact"
+              href={ctaHref}
               className="inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-5 py-2 text-sm font-semibold text-[#073646] hover:bg-white"
             >
-              Start your story
+              {ctaLabel}
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </HoverLift>
@@ -139,9 +149,7 @@ export function SuccessStoriesGallery({
         <div className="success-story-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-32" />
         <div className="success-story-fade success-story-fade-right pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-32" />
         <StoryTrack stories={firstRow} />
-        {secondRow.length > 0 && (
-          <StoryTrack stories={secondRow} reverse />
-        )}
+        {secondRow.length > 0 ? <StoryTrack stories={secondRow} reverse /> : null}
       </Reveal>
     </section>
   );
