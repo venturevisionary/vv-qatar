@@ -11,7 +11,12 @@ import {
   MapPinned,
   Search,
 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
+import {
+  ContinentWorldMap,
+  type ContinentId as MapContinentId,
+} from "@/components/layout/continent-world-map";
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import {
   CONTINENT_META,
@@ -23,6 +28,7 @@ import {
 } from "@/lib/continents";
 import type { DirectoryCountry } from "@/lib/countries";
 import type { EmbassyDirectoryItem } from "@/lib/content";
+import { easeSoft } from "@/lib/motion";
 
 const PAGE_SIZE = 20;
 
@@ -122,6 +128,22 @@ export function CountryDirectory({
     continent === "All"
       ? "All countries"
       : CONTINENT_META[continent]?.label ?? continent;
+
+  const shouldReduceMotion = useReducedMotion();
+  const [featuredSlug, setFeaturedSlug] = useState<string | null>(null);
+
+  const mapContinent: ContinentId =
+    continent === "All" ? "Asia" : continent;
+
+  const mapCountries = useMemo(() => {
+    return filteredCountries
+      .filter((country): country is DirectoryCountry => "latlng" in country)
+      .slice(0, 8) as DirectoryCountry[];
+  }, [filteredCountries]);
+
+  useEffect(() => {
+    setFeaturedSlug(mapCountries[0]?.slug ?? null);
+  }, [mapContinent, mapCountries]);
 
   return (
     <div className="space-y-8">
@@ -230,16 +252,57 @@ export function CountryDirectory({
         </div>
       </div>
 
+      {/* Same continent zoom / pin animation on mobile + desktop */}
+      {mode === "countries" ? (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mapContinent}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.35, ease: easeSoft }}
+            className="relative min-h-[280px] h-[280px] overflow-hidden rounded-[1.5rem] border border-[#d4af37]/25 bg-[#082a36] shadow-[0_20px_50px_rgba(7,54,70,0.18)] sm:h-[380px] sm:min-h-[380px] sm:rounded-[2rem]"
+          >
+            <ContinentWorldMap
+              active={mapContinent as MapContinentId}
+              onSelect={(id) => selectContinent(id)}
+              markers={mapCountries}
+              ambientMarkers={
+                filteredCountries
+                  .filter(
+                    (country): country is DirectoryCountry => "latlng" in country
+                  )
+                  .slice(8, 48) as DirectoryCountry[]
+              }
+              highlightedSlug={featuredSlug}
+              onMarkerHover={setFeaturedSlug}
+              priority
+              className="h-full w-full"
+            />
+          </motion.div>
+        </AnimatePresence>
+      ) : null}
+
       {mode === "countries" ? (
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {pageItems.map((country) => (
-            <CountryImageCard
+          {pageItems.map((country, index) => (
+            <motion.div
               key={country.slug}
-              name={country.name}
-              image={country.image}
-              subtitle={country.imageLabel}
-              href={`/countries/${country.slug}`}
-            />
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                delay: shouldReduceMotion ? 0 : Math.min(index * 0.04, 0.28),
+                duration: 0.35,
+                ease: easeSoft,
+              }}
+            >
+              <CountryImageCard
+                name={country.name}
+                image={country.image}
+                subtitle={country.imageLabel}
+                href={`/countries/${country.slug}`}
+              />
+            </motion.div>
           ))}
         </div>
       ) : (

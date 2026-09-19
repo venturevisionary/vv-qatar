@@ -93,13 +93,13 @@ export const CONTINENT_CAMERA: Record<
   ContinentId,
   { scale: number; x: number; y: number }
 > = {
-  Asia: { scale: 2.05, x: 71, y: 36 },
-  Europe: { scale: 2.65, x: 51, y: 26 },
-  Africa: { scale: 2.2, x: 52, y: 54 },
-  "North America": { scale: 2.05, x: 24, y: 36 },
-  "South America": { scale: 2.3, x: 30, y: 66 },
-  Oceania: { scale: 2.45, x: 82, y: 66 },
-  Antarctica: { scale: 1.95, x: 50, y: 88 },
+  Asia: { scale: 1.85, x: 71, y: 36 },
+  Europe: { scale: 2.35, x: 51, y: 26 },
+  Africa: { scale: 1.95, x: 52, y: 54 },
+  "North America": { scale: 1.85, x: 24, y: 36 },
+  "South America": { scale: 2.05, x: 30, y: 66 },
+  Oceania: { scale: 2.15, x: 82, y: 66 },
+  Antarctica: { scale: 1.75, x: 50, y: 88 },
 };
 
 /** Project lat/lng onto the official map viewBox (equirectangular fit). */

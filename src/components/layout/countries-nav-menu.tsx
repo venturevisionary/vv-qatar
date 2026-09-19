@@ -230,7 +230,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                   </Link>
                 </div>
 
-                <div className="relative mb-4 min-h-[320px] overflow-hidden rounded-[1.35rem] border border-[#d4af37]/4 bg-[#082a36] shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:min-h-[380px] lg:min-h-[400px]">
+                <div className="relative mb-4 h-[320px] overflow-hidden rounded-[1.35rem] border border-[#d4af37]/4 bg-[#082a36] shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:h-[380px] lg:h-[400px]">
                   <ContinentWorldMap
                     active={activeContinent}
                     onSelect={setActiveContinent}
@@ -238,7 +238,8 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                     ambientMarkers={activeCountries.slice(PREVIEW_COUNT)}
                     highlightedSlug={featuredSlug}
                     onMarkerHover={setFeaturedSlug}
-                    className="absolute inset-0 h-full w-full"
+                    priority
+                    className="h-full w-full"
                   />
                 </div>
 
@@ -322,11 +323,12 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                 </div>
               </div>
 
-              <div className="hidden border-t border-white/10 p-4 lg:block lg:border-l lg:border-t-0 lg:border-white/10 lg:p-5">
+              <div className="border-t border-white/10 p-4 lg:border-l lg:border-t-0 lg:border-white/10 lg:p-5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]/90">
                   Continent focus
                 </p>
-                <div className="relative mt-3 overflow-hidden rounded-[1.35rem] border border-white/12">
+                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="relative overflow-hidden rounded-[1.35rem] border border-white/12">
                   <div className="relative aspect-[5/3]">
                     <SafeImage
                       key={activeContinent}
@@ -353,7 +355,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                 {featuredCountry ? (
                   <Link
                     href={`/countries/${featuredCountry.slug}`}
-                    className="group mt-3 block overflow-hidden rounded-[1.35rem] border border-white/12 bg-black/25"
+                    className="group block overflow-hidden rounded-[1.35rem] border border-white/12 bg-black/25"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <SafeImage
@@ -388,6 +390,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                     </div>
                   </Link>
                 ) : null}
+                </div>
               </div>
             </div>
           </div>

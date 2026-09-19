@@ -62,8 +62,8 @@ iframe {
   }
 
   .success-story-card {
-    width: min(78vw, 280px);
-    height: 360px;
+    width: min(62vw, 220px);
+    height: 300px;
   }
 
   .success-story-fade {
@@ -366,13 +366,23 @@ a {
 }
 
 .success-story-track {
-  animation: success-story-scroll 38s linear infinite;
+  animation: success-story-scroll 52s linear infinite;
   will-change: transform;
 }
 
 .success-story-track-reverse {
   animation-direction: reverse;
-  animation-duration: 44s;
+  animation-duration: 58s;
+}
+
+@media (min-width: 640px) {
+  .success-story-track {
+    animation-duration: 38s;
+  }
+
+  .success-story-track-reverse {
+    animation-duration: 44s;
+  }
 }
 
 .success-story-marquee:hover .success-story-track {

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 
 import {
   CONTINENT_CAMERA,
@@ -39,6 +39,8 @@ type ContinentWorldMapProps = {
   highlightedSlug?: string | null;
   onMarkerHover?: (slug: string | null) => void;
   className?: string;
+  /** Prefer eager load when map is inside sheets / overlays */
+  priority?: boolean;
 };
 
 const MAP_W = 950;
@@ -85,6 +87,15 @@ const continentHotspots: Record<
   },
 };
 
+function hasCoords(item: MapMarkerCountry) {
+  return (
+    Array.isArray(item.latlng) &&
+    Number.isFinite(item.latlng[0]) &&
+    Number.isFinite(item.latlng[1]) &&
+    (item.latlng[0] !== 0 || item.latlng[1] !== 0)
+  );
+}
+
 export function ContinentWorldMap({
   active,
   onSelect,
@@ -93,26 +104,28 @@ export function ContinentWorldMap({
   highlightedSlug = null,
   onMarkerHover,
   className = "",
+  priority = false,
 }: ContinentWorldMapProps) {
   const shouldReduceMotion = useReducedMotion();
+  const reactId = useId().replace(/:/g, "");
+  const fillId = `continentActiveFill-${reactId}`;
+  const glowId = `continentGlow-${reactId}`;
   const camera = CONTINENT_CAMERA[active];
   const meta = CONTINENT_META[active];
 
   const pinPoints = useMemo(
     () =>
-      markers
-        .filter((item) => item.latlng[0] !== 0 || item.latlng[1] !== 0)
-        .map((item) => ({
-          ...item,
-          ...projectLatLng(item.latlng[0], item.latlng[1], MAP_W, MAP_H),
-        })),
+      markers.filter(hasCoords).map((item) => ({
+        ...item,
+        ...projectLatLng(item.latlng[0], item.latlng[1], MAP_W, MAP_H),
+      })),
     [markers]
   );
 
   const ambientPoints = useMemo(
     () =>
       ambientMarkers
-        .filter((item) => item.latlng[0] !== 0 || item.latlng[1] !== 0)
+        .filter(hasCoords)
         .slice(0, 40)
         .map((item) => ({
           ...item,
@@ -123,31 +136,33 @@ export function ContinentWorldMap({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#082a36] ${className}`}
+      className={`relative isolate overflow-hidden bg-[#082a36] ${className}`}
       role="img"
       aria-label={`Official world map focusing on ${meta.label}`}
     >
-      {/* Soft depth only — do not tint over the official map */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,223,161,0.08),transparent_58%)]"
       />
 
       <motion.div
-        className="absolute inset-[-4%] origin-center will-change-transform"
+        className="absolute inset-0 origin-center will-change-transform"
         animate={shouldReduceMotion ? { scale: 1 } : { scale: camera.scale }}
         transition={{ type: "spring", stiffness: 130, damping: 26, mass: 0.9 }}
         style={{ transformOrigin: `${camera.x}% ${camera.y}%` }}
       >
-        <div className="relative h-full w-full">
-          <Image
+        {/* Explicit size — avoids Next/Image fill collapsing in overlay sheets */}
+        <div className="absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src={OFFICIAL_WORLD_MAP}
-            alt="Official world map"
-            fill
-            sizes="(max-width: 768px) 100vw, 900px"
-            className="object-contain object-center"
-            priority={false}
-            unoptimized
+            alt=""
+            width={1280}
+            height={836}
+            decoding="async"
+            fetchPriority={priority ? "high" : "auto"}
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center select-none"
+            draggable={false}
           />
 
           <svg
@@ -156,17 +171,11 @@ export function ContinentWorldMap({
             preserveAspectRatio="xMidYMid meet"
           >
             <defs>
-              <linearGradient
-                id="continentActiveFill"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
+              <linearGradient id={fillId} x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#f5dfa1" stopOpacity="0.28" />
                 <stop offset="100%" stopColor="#d4af37" stopOpacity="0.14" />
               </linearGradient>
-              <filter id="continentGlow" x="-18%" y="-18%" width="136%" height="136%">
+              <filter id={glowId} x="-18%" y="-18%" width="136%" height="136%">
                 <feGaussianBlur stdDeviation="4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
@@ -184,9 +193,7 @@ export function ContinentWorldMap({
                   d={hotspot.d}
                   initial={false}
                   animate={{
-                    fill: isActive
-                      ? "url(#continentActiveFill)"
-                      : "rgba(0,0,0,0)",
+                    fill: isActive ? `url(#${fillId})` : "rgba(0,0,0,0)",
                     stroke: isActive
                       ? "rgba(212,175,55,0.9)"
                       : "rgba(255,255,255,0)",
@@ -194,9 +201,7 @@ export function ContinentWorldMap({
                   }}
                   transition={{ duration: 0.35, ease: easeSoft }}
                   filter={
-                    isActive && !shouldReduceMotion
-                      ? "url(#continentGlow)"
-                      : undefined
+                    isActive && !shouldReduceMotion ? `url(#${glowId})` : undefined
                   }
                   className={onSelect ? "cursor-pointer" : undefined}
                   onClick={() => onSelect?.(id)}
@@ -245,6 +250,7 @@ export function ContinentWorldMap({
                       href={`/countries/${point.slug}`}
                       onMouseEnter={() => onMarkerHover?.(point.slug)}
                       onFocus={() => onMarkerHover?.(point.slug)}
+                      onClick={() => onMarkerHover?.(point.slug)}
                       onMouseLeave={() => onMarkerHover?.(null)}
                       aria-label={point.name}
                       className="group relative -translate-x-1/2 -translate-y-[calc(100%-4px)] block"
@@ -296,8 +302,8 @@ export function ContinentWorldMap({
         </div>
       </motion.div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#03161d]/35 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#03161d]/4 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-12 bg-gradient-to-b from-[#03161d]/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-14 bg-gradient-to-t from-[#03161d]/4 to-transparent" />
 
       <div className="absolute left-3 top-3 z-20 flex items-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#03161d]/78 px-3 py-1.5 backdrop-blur-md">
         <span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" />

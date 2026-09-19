@@ -197,10 +197,10 @@ export async function HomePage() {
 
   return (
     <div className="brand-surface text-[#073646]">
-      <section className="hero-grid relative -mt-[var(--site-header-height)] min-h-[min(100svh,920px)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)]">
+      <section className="hero-grid relative -mt-[var(--site-header-height)] min-h-[min(88svh,920px)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)] sm:min-h-[min(100svh,920px)]">
         <HomeHeroBackground image={homeHero.image} alt={homeHero.alt} />
-        <div className="mesh-overlay pointer-events-none absolute inset-0 opacity-15" />
-        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-6 px-4 pb-8 pt-4 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-12">
+        <div className="mesh-overlay pointer-events-none absolute inset-0 opacity-10 sm:opacity-15" />
+        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-4 px-4 pb-6 pt-3 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-12">
           <HomeHeroCopy
             eyebrow={heroCopy.eyebrow}
             title={heroCopy.title}
@@ -217,7 +217,8 @@ export async function HomePage() {
           >
             <div className="gold-glow teal-card w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#d4af37]/25 shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:rounded-[2rem]">
               <div className="grid w-full min-w-0 gap-0 lg:grid-cols-[0.95fr_1.05fr]">
-                <div className="relative hidden min-h-56 sm:block sm:min-h-72">
+                {/* Same rotating-earth animation on mobile + desktop */}
+                <div className="relative min-h-[168px] sm:min-h-72">
                   <RotatingEarth />
                 </div>
                 <div className="bg-white p-4 sm:p-6">

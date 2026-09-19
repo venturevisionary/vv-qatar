@@ -38,10 +38,8 @@ const STICKY_TOP = "6.5rem";
 /**
  * Scroll-stacked service cards (visaguy.qa-style).
  *
- * Desktop: CSS sticky stack + GSAP scrub (scale / fade / lift) as the next
- * card covers the previous one.
- *
- * Mobile: entrance fade/slide — no sticky pin (smoother touch scroll).
+ * Mobile + desktop: CSS sticky stack + GSAP scrub (scale / fade / lift)
+ * as the next card covers the previous one.
  */
 export function StackingCards({
   cards,
@@ -69,9 +67,12 @@ export function StackingCards({
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const isMobile = window.matchMedia(
+    const isCompact = window.matchMedia(
       `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
     ).matches;
+    const scrubLift = isCompact ? -18 : -28;
+    const scrubScale = isCompact ? 0.05 : 0.08;
+    const scrubFade = isCompact ? 0.32 : 0.45;
 
     const ctx = gsap.context(() => {
       if (header && !reduceMotion) {
@@ -96,70 +97,7 @@ export function StackingCards({
         return;
       }
 
-      if (isMobile) {
-        cardElements.forEach((card, index) => {
-          const media = card.querySelector("[data-stack-media]");
-          const copy = card.querySelector("[data-stack-copy]");
-
-          gsap.fromTo(
-            card,
-            { opacity: 0, y: 72, scale: 0.96 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.85,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 90%",
-                toggleActions: "play none none none",
-              },
-            }
-          );
-
-          if (media) {
-            gsap.fromTo(
-              media,
-              { scale: 1.08, opacity: 0.65 },
-              {
-                scale: 1,
-                opacity: 1,
-                duration: 1.1,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 90%",
-                  toggleActions: "play none none none",
-                },
-              }
-            );
-          }
-
-          if (copy) {
-            gsap.fromTo(
-              copy.children,
-              { opacity: 0, y: 18 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.55,
-                stagger: 0.08,
-                delay: 0.12 + index * 0.02,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 88%",
-                  toggleActions: "play none none none",
-                },
-              }
-            );
-          }
-        });
-        return;
-      }
-
-      // Desktop sticky stack polish
+      // Same sticky stack polish on mobile and desktop
       cardElements.forEach((card, index) => {
         const isLast = index === cardElements.length - 1;
         const media = card.querySelector("[data-stack-media]");
@@ -167,7 +105,7 @@ export function StackingCards({
 
         gsap.fromTo(
           card,
-          { opacity: 0, y: 80 },
+          { opacity: 0, y: isCompact ? 56 : 80 },
           {
             opacity: 1,
             y: 0,
@@ -211,7 +149,7 @@ export function StackingCards({
                 trigger: card,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.8,
+                scrub: isCompact ? 0.55 : 0.8,
               },
             }
           );
@@ -224,13 +162,13 @@ export function StackingCards({
           trigger: cardElements[index + 1],
           start: "top 85%",
           end: "top 25%",
-          scrub: 0.75,
+          scrub: isCompact ? 0.55 : 0.75,
           onUpdate: (self) => {
             const p = self.progress;
             gsap.set(card, {
-              scale: 1 - p * 0.08,
-              y: p * -28,
-              opacity: 1 - p * 0.45,
+              scale: 1 - p * scrubScale,
+              y: p * scrubLift,
+              opacity: 1 - p * scrubFade,
               filter: `brightness(${1 - p * 0.18})`,
             });
           },
@@ -266,7 +204,7 @@ export function StackingCards({
         <h2 className="font-heading mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-[#073646] sm:mt-4 sm:text-4xl md:text-5xl">
           {title}
         </h2>
-        <p className="mt-3 hidden max-w-xl text-sm text-slate-500 sm:block sm:text-base">
+        <p className="mt-3 max-w-xl text-xs text-slate-500 sm:text-base">
           Keep scrolling — each service card stacks over the last.
         </p>
       </div>
@@ -278,7 +216,7 @@ export function StackingCards({
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
-            className="stacking-card relative mb-8 min-h-[420px] overflow-hidden rounded-[1.5rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] sm:mb-10 sm:min-h-[520px] sm:rounded-[2rem] md:mb-14 md:min-h-[min(72vh,640px)] md:sticky"
+            className="stacking-card sticky relative mb-8 min-h-[380px] overflow-hidden rounded-[1.5rem] border border-[#073646]/10 bg-white shadow-[0_28px_80px_rgba(7,54,70,0.13)] sm:mb-10 sm:min-h-[520px] sm:rounded-[2rem] md:mb-14 md:min-h-[min(72vh,640px)]"
             style={
               {
                 willChange: "transform, opacity, filter",

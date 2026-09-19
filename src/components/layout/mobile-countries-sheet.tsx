@@ -19,6 +19,7 @@ import {
   type ContinentId,
 } from "@/components/layout/continent-world-map";
 import { FlagBadge } from "@/components/shared/flag-badge";
+import { SafeImage } from "@/components/shared/safe-image";
 import { countriesHrefForContinent } from "@/lib/continents";
 import { allCountries } from "@/lib/countries";
 import { easeSoft } from "@/lib/motion";
@@ -33,6 +34,7 @@ export function MobileCountriesSheet({
   onClose,
 }: MobileCountriesSheetProps) {
   const [activeContinent, setActiveContinent] = useState<ContinentId>("Asia");
+  const [featuredSlug, setFeaturedSlug] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -48,7 +50,16 @@ export function MobileCountriesSheet({
   const previewCountries = activeCountries.slice(0, PREVIEW_COUNT);
   const hasMoreCountries = activeCountries.length > PREVIEW_COUNT;
 
+  const featuredCountry =
+    previewCountries.find((country) => country.slug === featuredSlug) ??
+    previewCountries[0] ??
+    null;
+
   const activeMeta = CONTINENT_META[activeContinent];
+
+  useEffect(() => {
+    setFeaturedSlug(activeCountries[0]?.slug ?? null);
+  }, [activeContinent, activeCountries]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +107,7 @@ export function MobileCountriesSheet({
             role="dialog"
             aria-modal="true"
             aria-label="Browse countries by continent"
-            className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[min(92vh,820px)] flex-col overflow-hidden rounded-t-[2rem] border border-[#d4af37]/40 shadow-[0_-40px_120px_rgba(0,0,0,0.55)]"
+            className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[min(94vh,900px)] flex-col overflow-hidden rounded-t-[2rem] border border-[#d4af37]/40 shadow-[0_-40px_120px_rgba(0,0,0,0.55)]"
             style={{
               background:
                 "linear-gradient(165deg, #073646 0%, #052833 28%, #041f29 62%, #021418 100%)",
@@ -146,8 +157,8 @@ export function MobileCountriesSheet({
                   <h2 className="font-heading text-[1.55rem] leading-none text-white">
                     Countries
                   </h2>
-                  <p className="mt-1.5 max-w-[17rem] text-sm leading-5 text-slate-300">
-                    Official world map — tap a continent, then open a country.
+                  <p className="mt-1.5 max-w-[18rem] text-sm leading-5 text-slate-300">
+                    Same map zoom as desktop — tap a continent or flag pin.
                   </p>
                 </motion.div>
 
@@ -232,28 +243,88 @@ export function MobileCountriesSheet({
                 <motion.div
                   key={activeContinent}
                   initial={
-                    shouldReduceMotion
-                      ? false
-                      : { opacity: 0, y: 18, filter: "blur(6px)" }
+                    shouldReduceMotion ? false : { opacity: 0, y: 14 }
                   }
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={
-                    shouldReduceMotion
-                      ? undefined
-                      : { opacity: 0, y: -10, filter: "blur(4px)" }
+                    shouldReduceMotion ? undefined : { opacity: 0, y: -8 }
                   }
-                  transition={{ duration: 0.32, ease: easeSoft }}
+                  transition={{ duration: 0.28, ease: easeSoft }}
                   className="flex min-h-0 flex-1 flex-col"
                 >
-                  <div className="relative mb-3 min-h-[250px] overflow-hidden rounded-[1.35rem] border border-[#d4af37]/4 bg-[#082a36] shadow-[0_16px_40px_rgba(0,0,0,0.35)] sm:min-h-[290px]">
+                  {/* Fixed height + shrink-0 so the map never collapses in the sheet flex */}
+                  <div className="relative mb-3 h-[300px] w-full shrink-0 overflow-hidden rounded-[1.35rem] border border-[#d4af37]/35 bg-[#082a36] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
                     <ContinentWorldMap
                       active={activeContinent}
                       onSelect={setActiveContinent}
                       markers={previewCountries}
                       ambientMarkers={activeCountries.slice(PREVIEW_COUNT)}
-                      className="absolute inset-0 h-full w-full"
+                      highlightedSlug={featuredSlug}
+                      onMarkerHover={setFeaturedSlug}
+                      priority
+                      className="h-full w-full"
                     />
                   </div>
+
+                  {/* Same “continent focus” preview as large devices */}
+                  {featuredCountry ? (
+                    <Link
+                      href={`/countries/${featuredCountry.slug}`}
+                      onClick={onClose}
+                      className="group mb-3 block overflow-hidden rounded-[1.25rem] border border-white/12 bg-black/25"
+                    >
+                      <div className="grid grid-cols-[1.1fr_0.9fr]">
+                        <div className="relative aspect-[5/4] overflow-hidden">
+                          <SafeImage
+                            key={featuredCountry.slug}
+                            src={featuredCountry.image}
+                            alt={featuredCountry.name}
+                            fill
+                            sizes="55vw"
+                            className="object-cover transition duration-700 group-active:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#03161d] via-[#03161d]/35 to-transparent" />
+                          <div className="absolute left-2.5 top-2.5">
+                            <FlagBadge
+                              src={featuredCountry.flagImage}
+                              alt=""
+                              size="sm"
+                              className="shadow-lg ring-1 ring-white/30"
+                            />
+                          </div>
+                          <div className="absolute inset-x-0 bottom-0 p-3">
+                            <p className="font-heading text-lg leading-tight text-white">
+                              {featuredCountry.name}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-slate-300">
+                              Capital · {featuredCountry.capital}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="relative aspect-[5/4] overflow-hidden border-l border-white/10">
+                          <SafeImage
+                            key={activeContinent}
+                            src={activeMeta.mapImage}
+                            alt={`${activeMeta.label} region`}
+                            fill
+                            sizes="45vw"
+                            className="object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#03161d] via-[#03161d]/4 to-transparent" />
+                          <div className="absolute inset-x-0 bottom-0 p-3">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d4af37]">
+                              {activeMeta.label}
+                            </p>
+                            <p className="mt-1 text-xs text-slate-200">
+                              {activeCountries.length
+                                ? `${activeCountries.length} destinations`
+                                : "No destinations"}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  ) : null}
 
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div className="min-w-0">
@@ -262,7 +333,7 @@ export function MobileCountriesSheet({
                       </p>
                       <p className="mt-1 line-clamp-1 text-[11px] text-slate-400">
                         {activeCountries.length
-                          ? `${activeCountries.length} countries · ${activeMeta.blurb}`
+                          ? `${activeCountries.length} countries · tap a pin`
                           : activeMeta.blurb}
                       </p>
                     </div>
@@ -278,43 +349,55 @@ export function MobileCountriesSheet({
                   <div className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain pb-2">
                     {previewCountries.length ? (
                       <>
-                        {previewCountries.map((country, index) => (
-                          <motion.div
-                            key={country.slug}
-                            initial={
-                              shouldReduceMotion
-                                ? false
-                                : { opacity: 0, y: 14, scale: 0.97 }
-                            }
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            transition={{
-                              delay: shouldReduceMotion ? 0 : 0.04 + index * 0.035,
-                              duration: 0.32,
-                              ease: easeSoft,
-                            }}
-                          >
-                            <Link
-                              href={`/countries/${country.slug}`}
-                              onClick={onClose}
-                              className="flex items-center gap-3 rounded-[1.15rem] border border-white/10 bg-white/[0.05] p-2.5 active:border-[#d4af37]/45 active:bg-white/[0.09]"
+                        {previewCountries.map((country, index) => {
+                          const isFeatured =
+                            featuredCountry?.slug === country.slug;
+                          return (
+                            <motion.div
+                              key={country.slug}
+                              initial={
+                                shouldReduceMotion
+                                  ? false
+                                  : { opacity: 0, y: 14, scale: 0.97 }
+                              }
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              transition={{
+                                delay: shouldReduceMotion
+                                  ? 0
+                                  : 0.04 + index * 0.035,
+                                duration: 0.32,
+                                ease: easeSoft,
+                              }}
                             >
-                              <FlagBadge
-                                src={country.flagImage}
-                                alt={`${country.name} flag`}
-                                size="lg"
-                              />
-                              <div className="min-w-0 flex-1">
-                                <p className="truncate text-sm font-semibold text-white">
-                                  {country.name}
-                                </p>
-                                <p className="truncate text-xs text-slate-400">
-                                  {country.capital} · {country.subregion}
-                                </p>
-                              </div>
-                              <ArrowRight className="h-4 w-4 shrink-0 text-[#d4af37]" />
-                            </Link>
-                          </motion.div>
-                        ))}
+                              <Link
+                                href={`/countries/${country.slug}`}
+                                onClick={onClose}
+                                onFocus={() => setFeaturedSlug(country.slug)}
+                                onTouchStart={() => setFeaturedSlug(country.slug)}
+                                className={`flex items-center gap-3 rounded-[1.15rem] border p-2.5 transition ${
+                                  isFeatured
+                                    ? "border-[#d4af37]/55 bg-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
+                                    : "border-white/10 bg-white/[0.05] active:border-[#d4af37]/45 active:bg-white/[0.09]"
+                                }`}
+                              >
+                                <FlagBadge
+                                  src={country.flagImage}
+                                  alt={`${country.name} flag`}
+                                  size="lg"
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-sm font-semibold text-white">
+                                    {country.name}
+                                  </p>
+                                  <p className="truncate text-xs text-slate-400">
+                                    {country.capital} · {country.subregion}
+                                  </p>
+                                </div>
+                                <ArrowRight className="h-4 w-4 shrink-0 text-[#d4af37]" />
+                              </Link>
+                            </motion.div>
+                          );
+                        })}
 
                         <Link
                           href={countriesHrefForContinent(activeContinent)}
