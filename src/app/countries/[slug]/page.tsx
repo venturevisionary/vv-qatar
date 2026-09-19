@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CountryDetailView } from "@/components/shared/country-detail-view";
+import {
+  getContinentId,
+  getCountriesForContinent,
+} from "@/lib/continents";
 import { getCountries, getCountry, getGlobalContent } from "@/lib/content";
 
 export default async function CountryDetailPage({
@@ -12,8 +16,9 @@ export default async function CountryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [country, globalContent] = await Promise.all([
+  const [country, countries, globalContent] = await Promise.all([
     getCountry(slug),
+    getCountries(),
     getGlobalContent(),
   ]);
 
@@ -21,11 +26,26 @@ export default async function CountryDetailPage({
     notFound();
   }
 
+  const continent = getContinentId(country);
+  const relatedCountries = continent
+    ? getCountriesForContinent(countries, continent)
+        .filter((item) => item.slug !== country.slug)
+        .slice(0, 8)
+        .map((item) => ({
+          slug: item.slug,
+          name: item.name,
+          image: item.image,
+          imageLabel: item.imageLabel,
+        }))
+    : [];
+
   return (
     <>
       <SiteHeader />
       <CountryDetailView
         country={country}
+        continent={continent}
+        relatedCountries={relatedCountries}
         contact={{
           whatsappNumber: globalContent.siteConfig.whatsappNumber,
           phoneNumber: globalContent.siteConfig.phoneNumber,

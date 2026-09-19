@@ -8,6 +8,7 @@ type RawCountry = {
   capital?: string[];
   region?: string;
   subregion?: string;
+  latlng?: [number, number];
   /** UN member state (official roster ≈ 193). */
   unMember?: boolean;
   /** Sovereign / independent country flag from world-countries. */
@@ -24,6 +25,8 @@ export type DirectoryCountry = {
   capital: string;
   region: string;
   subregion: string;
+  /** [latitude, longitude] from world-countries */
+  latlng: [number, number];
   flag: string;
   flagImage: string;
   image: string;
@@ -75,11 +78,12 @@ export const allCountries: DirectoryCountry[] = sovereignRaw
       capital,
       region,
       subregion: country.subregion ?? "Global",
+      latlng: (country.latlng as [number, number] | undefined) ?? [0, 0],
       flag: code.length === 2 ? flagFromCode(code) : "🌍",
       flagImage:
         code.length === 2
-          ? `https://flagcdn.com/w80/${code.toLowerCase()}.png`
-          : "https://flagcdn.com/w80/un.png",
+          ? `https://flagcdn.com/w160/${code.toLowerCase()}.png`
+          : "https://flagcdn.com/w160/un.png",
       image: hero.image,
       imageLabel: hero.label,
     };

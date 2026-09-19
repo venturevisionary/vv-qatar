@@ -280,8 +280,10 @@ function mapCountry(country: DatabaseCountry): DirectoryCountry {
     capital: country.capital ?? "Not listed",
     region: country.region ?? "Other",
     subregion: country.subregion ?? "Global",
+    latlng:
+      allCountries.find((item) => item.slug === country.slug)?.latlng ?? [0, 0],
     flag: code.length === 2 ? flagFromCode(code) : "🌍",
-    flagImage: country.flagImage ?? "https://flagcdn.com/w80/un.png",
+    flagImage: country.flagImage ?? "https://flagcdn.com/w160/un.png",
     image: hero.image,
     imageLabel: hero.label,
     overview: country.overview,
@@ -313,8 +315,9 @@ function mapExtraEmbassyCountry(slug: string): DirectoryCountry | undefined {
     capital: slug === "kosovo" ? "Pristina" : "Ramallah",
     region: slug === "kosovo" ? "Europe" : "Asia",
     subregion: slug === "kosovo" ? "Southeast Europe" : "Western Asia",
+    latlng: slug === "kosovo" ? [42.67, 21.17] : [31.9, 35.2],
     flag: "",
-    flagImage: `https://flagcdn.com/w80/${code}.png`,
+    flagImage: `https://flagcdn.com/w160/${code}.png`,
     image: `https://flagcdn.com/w1280/${code}.jpg`,
     imageLabel: `${entry.countryName} diplomatic mission`,
   };
