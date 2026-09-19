@@ -2,19 +2,22 @@ import Link from "next/link";
 
 import { CountriesNavMenu } from "@/components/layout/countries-nav-menu";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
+import { NewsNavMenu } from "@/components/layout/news-nav-menu";
 import { ServicesNavMenu } from "@/components/layout/services-nav-menu";
 import { BrandLogo } from "@/components/shared/brand-logo";
-import { getPopularCountries } from "@/lib/content";
+import { getBlogPosts, getPopularCountries } from "@/lib/content";
 
 const leftNav = [{ href: "/about", label: "About" }];
 const rightNav = [
   { href: "/visa-types", label: "Visa Types" },
-  { href: "/blog", label: "News" },
   { href: "/contact", label: "Contact" },
 ];
 
 export async function SiteHeader() {
-  const menuCountries = await getPopularCountries();
+  const [menuCountries, blogPosts] = await Promise.all([
+    getPopularCountries(),
+    getBlogPosts(),
+  ]);
 
   return (
     <>
@@ -37,7 +40,17 @@ export async function SiteHeader() {
             ))}
             <ServicesNavMenu />
             <CountriesNavMenu countries={menuCountries} />
-            {rightNav.map((item) => (
+            {rightNav.slice(0, 1).map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hidden rounded-full px-3 py-1.5 transition hover:bg-white/8 hover:text-[#d4af37] lg:inline-flex"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <NewsNavMenu articles={blogPosts} />
+            {rightNav.slice(1).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -58,7 +71,7 @@ export async function SiteHeader() {
         </div>
       </header>
       <div className="site-header-offset" aria-hidden="true" />
-      <MobileBottomNav />
+      <MobileBottomNav blogPosts={blogPosts} />
     </>
   );
 }

@@ -19,7 +19,7 @@ export const blogArticles: BlogArticle[] = [
   {
     title: "UK student visa files that stand out from Qatar",
     slug: "stronger-student-visa-file-from-qatar",
-    category: "Study Abroad",
+    category: "Visa Consultancy",
     excerpt:
       "A clear financial plan, course fit narrative, and embassy-ready document order can transform a student application.",
     image:
@@ -52,7 +52,7 @@ export const blogArticles: BlogArticle[] = [
   {
     title: "Visitor visa mistakes that quietly delay approvals",
     slug: "visitor-visa-mistakes-that-delay-approvals",
-    category: "Visit Visa",
+    category: "Visa Consultancy",
     excerpt:
       "Weak travel intent, incomplete itineraries, and inconsistent bank evidence are still the most common blockers.",
     image:
@@ -84,7 +84,7 @@ export const blogArticles: BlogArticle[] = [
   {
     title: "What skilled migration applicants should prepare early",
     slug: "skilled-migration-documents-to-prepare-early",
-    category: "Migration",
+    category: "Visa Consultancy",
     excerpt:
       "Skills assessment, employment evidence, and English readiness should start months before the main filing window.",
     image:
@@ -116,7 +116,7 @@ export const blogArticles: BlogArticle[] = [
   {
     title: "Schengen short-stay briefings for Qatar-based travelers",
     slug: "schengen-short-stay-briefing-from-qatar",
-    category: "Travel Briefing",
+    category: "Visa Consultancy",
     excerpt:
       "Itinerary logic, hotel consistency, and return-home ties remain the core of a confident Schengen file.",
     image:
@@ -148,7 +148,7 @@ export const blogArticles: BlogArticle[] = [
   {
     title: "Canada visitor pathways: how profiles get reviewed",
     slug: "canada-visitor-pathways-profile-review",
-    category: "Visit Visa",
+    category: "Visa Consultancy",
     excerpt:
       "Purpose clarity and documentation rhythm matter more than volume. Here is how strong visitor files are framed.",
     image:
@@ -180,7 +180,7 @@ export const blogArticles: BlogArticle[] = [
   {
     title: "Business travel readiness for the United States",
     slug: "us-business-travel-readiness-checklist",
-    category: "Business Visa",
+    category: "Visa Consultancy",
     excerpt:
       "From invitation letters to interview narrative, a clean business purpose story reduces avoidable friction.",
     image:
@@ -209,13 +209,73 @@ export const blogArticles: BlogArticle[] = [
       <p>Prepare DS-160 details carefully — names, employers, and travel history must match passports and letters. Most avoidable refusals we see are inconsistencies, not weak businesses. A quiet rehearsal the day before still helps more than extra brochures in the file.</p>
     `,
   },
+  {
+    title: "Qatar company setup: documents founders should lock early",
+    slug: "qatar-company-setup-documents-founders-need",
+    category: "Business Consultancy",
+    excerpt:
+      "Trade name, activity list, and ownership papers decide how smooth CR, municipality, and bank onboarding feel.",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
+    region: "Qatar",
+    readTime: "6 min",
+    publishedAt: "2026-07-08",
+    takeaways: [
+      "Activity wording must match what the company will actually sell",
+      "Owner IDs and address proofs should be ready before name reservation",
+      "Bank KYC is smoother when the CR story matches the business plan",
+    ],
+    content: `
+      <p>Business setup in Qatar is a sequence, not a single form. Founders who lock trade name options, licensed activities, and ownership documents early move faster through commercial registration, municipality approvals, and bank onboarding.</p>
+      <h2>Name and activities first</h2>
+      <p>Pick activities that match the real commercial plan. Broad wording that does not match contracts or invoices creates PRO friction later. We map activities to the licence path before clients pay for unnecessary add-ons.</p>
+      <h2>Ownership pack ready on day one</h2>
+      <p>Passport copies, Qatar IDs where applicable, and clear shareholding notes should be complete before name reservation. Missing pages and mismatched spellings are the most common delays we still see in Doha.</p>
+      <ul>
+        <li>Keep one spelling standard across all owner documents.</li>
+        <li>Decide signatory authority before opening government portals.</li>
+        <li>Align office address evidence with municipality expectations.</li>
+      </ul>
+      <h2>Think bank onboarding early</h2>
+      <p>Banks read the same story as the ministry: who owns the company, what it sells, and where it operates. A short one-page business summary that matches the CR saves weeks of KYC back-and-forth.</p>
+      <p>If you are launching a services firm from Qatar, book a setup consult before you commit to a trade name. Changing activities mid-process is slower than choosing the right path once.</p>
+    `,
+  },
+  {
+    title: "PRO and licensing rhythm for growing Qatar companies",
+    slug: "pro-licensing-rhythm-for-qatar-companies",
+    category: "Business Consultancy",
+    excerpt:
+      "Renewals, immigration cards, and municipality calendars should run on one shared checklist — not last-minute WhatsApp threads.",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
+    region: "Qatar",
+    readTime: "5 min",
+    publishedAt: "2026-05-28",
+    takeaways: [
+      "One calendar for CR, immigration, and municipality renewals",
+      "Keep employee documents in a shared, audit-ready folder",
+      "Escalate blockers early — not the week a licence expires",
+    ],
+    content: `
+      <p>Growing companies in Qatar lose days to fragmented PRO work. Immigration cards, CR renewals, and municipality licences each have their own clock. When those clocks are not on one list, founders only discover a problem when a portal rejects a submission.</p>
+      <h2>One rhythm, one owner</h2>
+      <p>Assign a single checklist owner — internal admin or external PRO support — and review monthly. The goal is boring predictability: every renewal dated, every document versioned, every employee file complete.</p>
+      <h2>Licensing and immigration together</h2>
+      <p>Hiring plans change licence needs. Adding activities or headcount without checking the commercial and immigration path creates avoidable freezes. Align HR, finance, and PRO before you promise a start date to a new hire.</p>
+      <ul>
+        <li>Track expiry dates 60–90 days out.</li>
+        <li>Store colour scans that match what portals actually accept.</li>
+        <li>Keep a short escalation path for rejected applications.</li>
+      </ul>
+      <h2>What “good PRO” looks like</h2>
+      <p>Good PRO support is not only queue visits. It is a clean status note after every submission, a clear next action, and no surprise fees. Venture Visionary structures business consultancy around that operating rhythm so founders can focus on sales — not portal archaeology.</p>
+    `,
+  },
 ];
 
 export const blogCategories = [
   "All",
-  "Study Abroad",
-  "Visit Visa",
-  "Migration",
-  "Travel Briefing",
-  "Business Visa",
+  "Visa Consultancy",
+  "Business Consultancy",
 ] as const;

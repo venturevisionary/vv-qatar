@@ -22,13 +22,14 @@ import {
 } from "lucide-react";
 
 import { MobileCountriesSheet } from "@/components/layout/mobile-countries-sheet";
+import { MobileNewsSheet } from "@/components/layout/mobile-news-sheet";
 import { MobileServicesSheet } from "@/components/layout/mobile-services-sheet";
+import type { BlogArticle } from "@/data/blog";
 import { easeSoft } from "@/lib/motion";
 
 const moreItems = [
   { href: "/about", label: "About Us", icon: Info },
   { href: "/visa-types", label: "Visa Types", icon: FileCheck2 },
-  { href: "/blog", label: "News & Blog", icon: Newspaper },
   { href: "/career", label: "Career", icon: Sparkles },
   { href: "/contact", label: "Contact", icon: Mail },
 ] as const;
@@ -77,11 +78,16 @@ function NavIconShell({
   );
 }
 
-export function MobileBottomNav() {
+export function MobileBottomNav({
+  blogPosts = [],
+}: {
+  blogPosts?: BlogArticle[];
+}) {
   const pathname = usePathname() || "/";
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isCountriesOpen, setIsCountriesOpen] = useState(false);
+  const [isNewsOpen, setIsNewsOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const moreActive = moreItems.some((item) => isActivePath(pathname, item.href));
   const homeActive = isActivePath(pathname, "/");
@@ -91,13 +97,16 @@ export function MobileBottomNav() {
     isServicesOpen ||
     isActivePath(pathname, "/services") ||
     pathname.startsWith("/visa-types");
+  const newsActive = isNewsOpen || isActivePath(pathname, "/blog");
 
   const closeServices = useCallback(() => setIsServicesOpen(false), []);
   const closeCountries = useCallback(() => setIsCountriesOpen(false), []);
+  const closeNews = useCallback(() => setIsNewsOpen(false), []);
 
   useEffect(() => {
     setIsServicesOpen(false);
     setIsCountriesOpen(false);
+    setIsNewsOpen(false);
     setIsMoreOpen(false);
   }, [pathname]);
 
@@ -105,6 +114,11 @@ export function MobileBottomNav() {
     <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
       <MobileServicesSheet open={isServicesOpen} onClose={closeServices} />
       <MobileCountriesSheet open={isCountriesOpen} onClose={closeCountries} />
+      <MobileNewsSheet
+        open={isNewsOpen}
+        onClose={closeNews}
+        articles={blogPosts}
+      />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[linear-gradient(180deg,transparent,rgba(2,12,17,0.35))]" />
 
       <div className="relative mx-auto w-full max-w-lg px-3 pb-[max(0.55rem,env(safe-area-inset-bottom))] pt-1">
@@ -126,6 +140,34 @@ export function MobileBottomNav() {
               <p className="relative mb-1 px-3 pt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f5dfa1]/85">
                 More
               </p>
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.02, duration: 0.3, ease: easeSoft }}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMoreOpen(false);
+                    setIsServicesOpen(false);
+                    setIsCountriesOpen(false);
+                    setIsNewsOpen(true);
+                  }}
+                  className={`relative flex w-full items-center gap-3 overflow-hidden rounded-2xl px-3.5 py-3 text-left text-sm font-semibold transition ${
+                    newsActive
+                      ? "text-[#f5dfa1]"
+                      : "text-white hover:bg-white/8 hover:text-[#f5dfa1]"
+                  }`}
+                >
+                  {newsActive ? (
+                    <span className="absolute inset-0 bg-[#d4af37]/15" />
+                  ) : null}
+                  <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/8 text-[#d4af37]">
+                    <Newspaper className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="relative z-10">News & Blog</span>
+                </button>
+              </motion.div>
               {moreItems.map((item, index) => {
                 const active = isActivePath(pathname, item.href);
                 return (
@@ -207,6 +249,7 @@ export function MobileBottomNav() {
                 setIsMoreOpen(false);
                 setIsServicesOpen(false);
                 setIsCountriesOpen(false);
+                setIsNewsOpen(false);
               }}
               className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
                 homeActive ? "text-[#f5dfa1]" : "text-slate-200/90"
@@ -227,6 +270,7 @@ export function MobileBottomNav() {
               onClick={() => {
                 setIsMoreOpen(false);
                 setIsCountriesOpen(false);
+                setIsNewsOpen(false);
                 setIsServicesOpen((open) => !open);
               }}
               className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
@@ -263,6 +307,7 @@ export function MobileBottomNav() {
               onClick={() => {
                 setIsMoreOpen(false);
                 setIsServicesOpen(false);
+                setIsNewsOpen(false);
                 setIsCountriesOpen((open) => !open);
               }}
               className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${
@@ -295,6 +340,7 @@ export function MobileBottomNav() {
               onClick={() => {
                 setIsServicesOpen(false);
                 setIsCountriesOpen(false);
+                setIsNewsOpen(false);
                 setIsMoreOpen((open) => !open);
               }}
               className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-wide transition ${

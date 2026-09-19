@@ -12,6 +12,29 @@ function revalidateBlog(slug?: string | null) {
   revalidatePath("/");
 }
 
+/** Resolve Visa / Business / any custom category name into a BlogCategory id. */
+async function resolveCategoryId(raw?: unknown) {
+  const name = String(raw || "").trim();
+  if (!name) return null;
+
+  const slug = slugify(name) || `category-${Date.now()}`;
+  const existing = await prisma.blogCategory.findUnique({ where: { slug } });
+  if (existing) {
+    if (existing.name !== name) {
+      await prisma.blogCategory.update({
+        where: { id: existing.id },
+        data: { name },
+      });
+    }
+    return existing.id;
+  }
+
+  const created = await prisma.blogCategory.create({
+    data: { name, slug },
+  });
+  return created.id;
+}
+
 export async function GET(request: Request) {
   const { error } = await requireApiAdmin();
   if (error) return error;
@@ -38,6 +61,7 @@ export async function GET(request: Request) {
       isPublished: true,
       links: true,
       updatedAt: true,
+      category: { select: { id: true, name: true, slug: true } },
     },
     take: 200,
   });
@@ -52,9 +76,17 @@ export async function POST(request: Request) {
   const body = await request.json();
   const title = String(body.title || "").trim();
   const content = String(body.content || "").trim();
+  const categoryName = String(body.category || body.categoryName || "").trim();
 
   if (!title || !content) {
     return NextResponse.json({ error: "Title and content required" }, { status: 400 });
+  }
+
+  if (!categoryName) {
+    return NextResponse.json(
+      { error: "Category is required — pick Visa, Business, or Custom" },
+      { status: 400 }
+    );
   }
 
   const baseSlug = slugify(title) || `post-${Date.now()}`;
@@ -63,6 +95,8 @@ export async function POST(request: Request) {
   while (await prisma.blogPost.findUnique({ where: { slug } })) {
     slug = `${baseSlug}-${i++}`;
   }
+
+  const categoryId = await resolveCategoryId(categoryName);
 
   const post = await prisma.blogPost.create({
     data: {
@@ -75,7 +109,9 @@ export async function POST(request: Request) {
       isPublished: Boolean(body.isPublished),
       publishedAt: body.isPublished ? new Date() : null,
       authorId: auth.session?.user.id,
+      categoryId,
     },
+    include: { category: true },
   });
 
   revalidateBlog(post.slug);
@@ -100,7 +136,22 @@ export async function PATCH(request: Request) {
   if (typeof body.coverImage === "string") data.coverImage = body.coverImage || null;
   if (body.links !== undefined) data.links = parseBlogLinks(body.links);
 
-  const post = await prisma.blogPost.update({ where: { id }, data });
+  if (body.category !== undefined || body.categoryName !== undefined) {
+    const categoryName = String(body.category || body.categoryName || "").trim();
+    if (!categoryName) {
+      return NextResponse.json(
+        { error: "Category is required — pick Visa, Business, or Custom" },
+        { status: 400 }
+      );
+    }
+    data.categoryId = await resolveCategoryId(categoryName);
+  }
+
+  const post = await prisma.blogPost.update({
+    where: { id },
+    data,
+    include: { category: true },
+  });
   revalidateBlog(post.slug);
   return NextResponse.json({ post });
 }

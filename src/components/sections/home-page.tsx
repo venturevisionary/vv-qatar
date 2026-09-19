@@ -45,7 +45,6 @@ import {
   getTestimonials,
   getVisaTypes,
 } from "@/lib/content";
-import { blogArticles as fallbackBlogArticles } from "@/data/blog";
 import { DEFAULT_FALLBACK_IMAGE, serviceImageForIndex } from "@/lib/media";
 
 const visaCategoryIcons = {
@@ -154,7 +153,7 @@ export async function HomePage() {
     getSiteSetting("processTimeline", fallbackProcessTimeline),
     getTestimonials(),
     getSuccessStories(),
-    getBlogPosts(fallbackBlogArticles),
+    getBlogPosts(),
     getSiteSetting("faqs", fallbackFaqs),
     getSiteSetting("homeHero", {
       image:

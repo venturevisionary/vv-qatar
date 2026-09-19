@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BlogArticleView } from "@/components/sections/blog-article-view";
 import { PageShell } from "@/components/shared/page-shell";
-import { blogArticles } from "@/data/blog";
 import { getBlogPost, getBlogPosts, getGlobalContent } from "@/lib/content";
 
 export const revalidate = 0;
@@ -18,7 +17,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { slug } = await params;
   const [article, allPosts, globalContent] = await Promise.all([
     getBlogPost(slug),
-    getBlogPosts(blogArticles),
+    getBlogPosts(),
     getGlobalContent(),
   ]);
 
@@ -66,7 +65,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 }
 
 export async function generateStaticParams() {
-  const posts = await getBlogPosts(blogArticles);
+  const posts = await getBlogPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
