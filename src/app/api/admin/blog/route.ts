@@ -2,6 +2,12 @@ import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 import { requireApiAdmin, slugify } from "@/lib/admin-api";
+import {
+  blogCategorySlug,
+  getBlogPillar,
+  legacySlugsForPillar,
+  normalizeBlogCategoryName,
+} from "@/lib/blog-categories";
 import { parseBlogLinks } from "@/lib/blog-links";
 import { prisma } from "@/lib/prisma";
 
@@ -14,10 +20,12 @@ function revalidateBlog(slug?: string | null) {
 
 /** Resolve Visa / Business / any custom category name into a BlogCategory id. */
 async function resolveCategoryId(raw?: unknown) {
-  const name = String(raw || "").trim();
+  const name = normalizeBlogCategoryName(String(raw || ""));
   if (!name) return null;
 
-  const slug = slugify(name) || `category-${Date.now()}`;
+  const slug = blogCategorySlug(name);
+  const pillar = getBlogPillar(name);
+
   const existing = await prisma.blogCategory.findUnique({ where: { slug } });
   if (existing) {
     if (existing.name !== name) {
@@ -27,6 +35,21 @@ async function resolveCategoryId(raw?: unknown) {
       });
     }
     return existing.id;
+  }
+
+  // Reuse legacy pillar rows (e.g. visa-consultancy → visa-blog)
+  if (pillar) {
+    const legacy = await prisma.blogCategory.findFirst({
+      where: { slug: { in: legacySlugsForPillar(pillar) } },
+      orderBy: { createdAt: "asc" },
+    });
+    if (legacy) {
+      await prisma.blogCategory.update({
+        where: { id: legacy.id },
+        data: { name, slug },
+      });
+      return legacy.id;
+    }
   }
 
   const created = await prisma.blogCategory.create({
@@ -76,7 +99,9 @@ export async function POST(request: Request) {
   const body = await request.json();
   const title = String(body.title || "").trim();
   const content = String(body.content || "").trim();
-  const categoryName = String(body.category || body.categoryName || "").trim();
+  const categoryName = normalizeBlogCategoryName(
+    String(body.category || body.categoryName || "")
+  );
 
   if (!title || !content) {
     return NextResponse.json({ error: "Title and content required" }, { status: 400 });
@@ -84,7 +109,7 @@ export async function POST(request: Request) {
 
   if (!categoryName) {
     return NextResponse.json(
-      { error: "Category is required — pick Visa, Business, or Custom" },
+      { error: "Category is required — pick Visa Blog, Business Blog, or Custom" },
       { status: 400 }
     );
   }
@@ -103,7 +128,10 @@ export async function POST(request: Request) {
       title,
       slug,
       content,
-      coverImage: body.coverImage || null,
+      coverImage:
+        typeof body.coverImage === "string"
+          ? body.coverImage.trim() || null
+          : body.coverImage || null,
       tags: Array.isArray(body.tags) ? body.tags : [],
       links: parseBlogLinks(body.links),
       isPublished: Boolean(body.isPublished),
@@ -133,14 +161,21 @@ export async function PATCH(request: Request) {
   }
   if (typeof body.title === "string") data.title = body.title.trim();
   if (typeof body.content === "string") data.content = body.content.trim();
-  if (typeof body.coverImage === "string") data.coverImage = body.coverImage || null;
+  if (typeof body.coverImage === "string") {
+    data.coverImage = body.coverImage.trim() || null;
+  }
   if (body.links !== undefined) data.links = parseBlogLinks(body.links);
 
   if (body.category !== undefined || body.categoryName !== undefined) {
-    const categoryName = String(body.category || body.categoryName || "").trim();
+    const categoryName = normalizeBlogCategoryName(
+      String(body.category || body.categoryName || "")
+    );
     if (!categoryName) {
       return NextResponse.json(
-        { error: "Category is required — pick Visa, Business, or Custom" },
+        {
+          error:
+            "Category is required — pick Visa Blog, Business Blog, or Custom",
+        },
         { status: 400 }
       );
     }

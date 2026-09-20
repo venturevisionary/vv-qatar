@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Globe2, MapPinned } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe2 } from "lucide-react";
 import {
   useEffect,
   useMemo,
@@ -26,6 +26,7 @@ import { SafeImage } from "@/components/shared/safe-image";
 import { countriesHrefForContinent } from "@/lib/continents";
 import { allCountries, type DirectoryCountry } from "@/lib/countries";
 import { easeSoft } from "@/lib/motion";
+import { useIsClient } from "@/lib/use-is-client";
 
 type CountriesNavMenuProps = {
   /** Optional curated list for featured preview; full directory uses allCountries. */
@@ -34,7 +35,7 @@ type CountriesNavMenuProps = {
 
 export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [activeContinent, setActiveContinent] = useState<ContinentId>("Asia");
   const [featuredSlug, setFeaturedSlug] = useState<string | null>(null);
   const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
@@ -43,8 +44,6 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const continentCounts = useMemo(() => countByContinent(allCountries), []);
-
-  const PREVIEW_COUNT = 6;
 
   const activeCountries = useMemo(() => {
     const inContinent = getCountriesForContinent(allCountries, activeContinent);
@@ -61,26 +60,23 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
     return ordered;
   }, [activeContinent, countries]);
 
-  const previewCountries = activeCountries.slice(0, PREVIEW_COUNT);
-  const hasMoreCountries = activeCountries.length > PREVIEW_COUNT;
-
   const featuredCountry =
-    previewCountries.find((country) => country.slug === featuredSlug) ??
-    previewCountries[0] ??
+    activeCountries.find((country) => country.slug === featuredSlug) ??
+    activeCountries[0] ??
     null;
 
   const activeMeta = CONTINENT_META[activeContinent];
 
   useEffect(() => {
-    setMounted(true);
     return () => {
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
-  useEffect(() => {
-    setFeaturedSlug(activeCountries[0]?.slug ?? null);
-  }, [activeContinent, activeCountries]);
+  function selectContinent(id: ContinentId) {
+    setActiveContinent(id);
+    setFeaturedSlug(null);
+  }
 
   function updatePanelPosition() {
     const trigger = rootRef.current;
@@ -141,7 +137,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
-          transition={{ duration: 0.22, ease: easeSoft }}
+          transition={{ duration: 0.2, ease: easeSoft }}
           onMouseEnter={openMenu}
           onMouseLeave={scheduleClose}
           className="pointer-events-auto"
@@ -149,10 +145,11 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
           <div className="overflow-hidden rounded-[1.85rem] border border-[#d4af37]/30 bg-[linear-gradient(160deg,#03161d_0%,#052833_48%,#041f29_100%)] shadow-[0_36px_100px_rgba(0,0,0,0.55)] backdrop-blur-xl">
             <div className="h-px w-full bg-[linear-gradient(90deg,transparent,#f5dfa1,transparent)]" />
 
-            <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_280px]">
+            <div className="grid lg:grid-cols-[240px_minmax(0,1fr)_280px]">
+              {/* Continents — same role as Services categories */}
               <div className="border-b border-white/10 bg-black/20 p-3.5 lg:border-b-0 lg:border-r lg:border-white/10">
                 <p className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]/90">
-                  7 Continents
+                  Continents
                 </p>
                 <div className="space-y-1">
                   {CONTINENT_ORDER.map((id) => {
@@ -162,8 +159,8 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                       <button
                         key={id}
                         type="button"
-                        onMouseEnter={() => setActiveContinent(id)}
-                        onFocus={() => setActiveContinent(id)}
+                        onMouseEnter={() => selectContinent(id)}
+                        onFocus={() => selectContinent(id)}
                         className={`group flex w-full items-start gap-3 rounded-2xl px-3 py-2.5 text-left transition duration-200 ${
                           active
                             ? "bg-[#d4af37] text-[#073646] shadow-[0_12px_28px_rgba(212,175,55,0.28)]"
@@ -206,11 +203,12 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                 </div>
               </div>
 
-              <div className="flex max-h-[min(78vh,720px)] flex-col overflow-y-auto p-4 sm:p-5">
-                <div className="mb-4 flex items-start justify-between gap-4">
+              {/* Map on top + polished scrollable country cards */}
+              <div className="flex max-h-[min(78vh,700px)] flex-col p-4 sm:p-5">
+                <div className="mb-3 flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <MapPinned className="h-4 w-4 text-[#d4af37]" />
+                      <Globe2 className="h-4 w-4 text-[#d4af37]" />
                       <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d4af37]">
                         {activeMeta.label}
                       </p>
@@ -218,7 +216,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                     <p className="mt-1.5 max-w-xl text-sm leading-6 text-slate-300">
                       {activeMeta.blurb}
                       {activeCountries.length
-                        ? ` · ${activeCountries.length} countries`
+                        ? ` · ${activeCountries.length} destinations`
                         : ""}
                     </p>
                   </div>
@@ -230,77 +228,99 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                   </Link>
                 </div>
 
-                <div className="relative mb-4 h-[320px] overflow-hidden rounded-[1.35rem] border border-[#d4af37]/4 bg-[#082a36] shadow-[0_20px_50px_rgba(0,0,0,0.35)] sm:h-[380px] lg:h-[400px]">
+                <div
+                  key={`map-${activeContinent}`}
+                  className="relative mb-3 h-[200px] w-full shrink-0 overflow-hidden rounded-[1.35rem] border border-[#d4af37]/45 bg-[#082a36] shadow-[0_20px_50px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(245,223,161,0.12)] sm:h-[230px] lg:h-[250px]"
+                >
                   <ContinentWorldMap
                     active={activeContinent}
-                    onSelect={setActiveContinent}
-                    markers={previewCountries}
-                    ambientMarkers={activeCountries.slice(PREVIEW_COUNT)}
-                    highlightedSlug={featuredSlug}
+                    onSelect={selectContinent}
+                    markers={activeCountries.slice(0, 14)}
+                    ambientMarkers={activeCountries.slice(14, 60)}
+                    highlightedSlug={featuredCountry?.slug ?? null}
                     onMarkerHover={setFeaturedSlug}
                     priority
                     className="h-full w-full"
                   />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#03161d]/55 to-transparent" />
+                  <p className="pointer-events-none absolute bottom-2.5 left-3 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5dfa1] backdrop-blur-md">
+                    {activeMeta.label} map
+                  </p>
                 </div>
 
-                {previewCountries.length ? (
-                  <div className="space-y-3">
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      <AnimatePresence mode="wait">
-                        {previewCountries.map((country, index) => {
-                          const isFeatured =
-                            featuredCountry?.slug === country.slug;
-                          return (
-                            <motion.div
-                              key={`${activeContinent}-${country.slug}`}
-                              initial={
-                                shouldReduceMotion ? false : { opacity: 0, y: 8 }
-                              }
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ delay: index * 0.03, duration: 0.2 }}
-                            >
-                              <Link
-                                href={`/countries/${country.slug}`}
-                                onMouseEnter={() => setFeaturedSlug(country.slug)}
-                                onFocus={() => setFeaturedSlug(country.slug)}
-                                className={`group flex h-full items-center gap-3 overflow-hidden rounded-2xl border px-3 py-2.5 transition duration-200 ${
-                                  isFeatured
-                                    ? "border-[#d4af37]/55 bg-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
-                                    : "border-white/10 bg-white/[0.035] hover:border-[#d4af37]/35 hover:bg-white/[0.07]"
-                                }`}
-                              >
+                {activeCountries.length ? (
+                  <div
+                    key={`list-${activeContinent}`}
+                    className="grid min-h-0 flex-1 content-start gap-2.5 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2"
+                  >
+                    {activeCountries.map((country, index) => {
+                      const isFeatured = featuredCountry?.slug === country.slug;
+                      return (
+                        <motion.div
+                          key={country.slug}
+                          initial={
+                            shouldReduceMotion ? false : { opacity: 0, y: 10 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            delay: Math.min(index * 0.025, 0.35),
+                            duration: 0.22,
+                            ease: easeSoft,
+                          }}
+                        >
+                          <Link
+                            href={`/countries/${country.slug}`}
+                            onMouseEnter={() => setFeaturedSlug(country.slug)}
+                            onFocus={() => setFeaturedSlug(country.slug)}
+                            className={`group relative flex h-full gap-3 overflow-hidden rounded-[1.2rem] border p-2 transition duration-300 ${
+                              isFeatured
+                                ? "border-[#d4af37]/60 bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(255,255,255,0.06))] shadow-[0_14px_36px_rgba(0,0,0,0.3)]"
+                                : "border-white/10 bg-white/[0.04] hover:border-[#d4af37]/4 hover:bg-white/[0.08]"
+                            }`}
+                          >
+                            <div className="relative h-[5.1rem] w-[5.6rem] shrink-0 overflow-hidden rounded-[0.95rem] sm:h-[5.4rem] sm:w-[6rem]">
+                              <SafeImage
+                                src={country.image}
+                                alt={country.name}
+                                fill
+                                sizes="96px"
+                                className="object-cover transition duration-700 group-hover:scale-110"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#03161d]/7 via-[#03161d]/15 to-transparent" />
+                              <div className="absolute bottom-1.5 left-1.5">
                                 <FlagBadge
                                   src={country.flagImage}
-                                  alt={`${country.name} flag`}
-                                  size="md"
+                                  alt=""
+                                  size="sm"
+                                  className="shadow-md ring-1 ring-white/35"
                                 />
-                                <div className="min-w-0 flex-1">
-                                  <p className="truncate text-sm font-semibold text-white transition group-hover:text-[#f5dfa1]">
-                                    {country.name}
-                                  </p>
-                                  <p className="truncate text-[11px] text-slate-400">
-                                    {country.capital} · {country.subregion}
-                                  </p>
-                                </div>
-                              </Link>
-                            </motion.div>
-                          );
-                        })}
-                      </AnimatePresence>
-                    </div>
-
-                    <Link
-                      href={countriesHrefForContinent(activeContinent)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#d4af37]/12 px-4 py-2.5 text-sm font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37] hover:text-[#073646]"
-                    >
-                      {hasMoreCountries
-                        ? `View all ${activeCountries.length} in ${activeMeta.label}`
-                        : `View all countries`}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
+                              </div>
+                              <span className="absolute right-1.5 top-1.5 rounded-md bg-[#03161d]/7 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-[#f5dfa1] backdrop-blur-sm">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                            </div>
+                            <div className="flex min-w-0 flex-1 flex-col justify-center py-0.5 pr-1">
+                              <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-white transition group-hover:text-[#f5dfa1]">
+                                {country.name}
+                              </p>
+                              <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-slate-400">
+                                {country.capital}
+                              </p>
+                              <p className="mt-0.5 line-clamp-1 text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                                {country.subregion}
+                              </p>
+                              <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#d4af37] opacity-0 transition group-hover:opacity-100">
+                                Open
+                                <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
+                              </span>
+                            </div>
+                          </Link>
+                        </motion.div>
+                      );
+                    })}
                   </div>
                 ) : (
-                  <div className="flex items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-6 py-10 text-center">
+                  <div className="flex min-h-0 flex-1 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-6 py-10 text-center">
                     <p className="max-w-sm text-sm leading-6 text-slate-300">
                       {activeMeta.label} has no residential visa destinations in
                       our directory. Explore other continents for consultancy
@@ -311,7 +331,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                   <p className="text-xs text-slate-400">
-                    Official world map · classic 7 continents.
+                    Official world map · browse by continent.
                   </p>
                   <Link
                     href="/contact"
@@ -323,41 +343,17 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                 </div>
               </div>
 
-              <div className="border-t border-white/10 p-4 lg:border-l lg:border-t-0 lg:border-white/10 lg:p-5">
+              {/* Featured country — same slot as Featured service */}
+              <div className="hidden border-t border-white/10 p-4 lg:block lg:border-l lg:border-t-0 lg:border-white/10 lg:p-5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]/90">
-                  Continent focus
+                  Featured country
                 </p>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                <div className="relative overflow-hidden rounded-[1.35rem] border border-white/12">
-                  <div className="relative aspect-[5/3]">
-                    <SafeImage
-                      key={activeContinent}
-                      src={activeMeta.mapImage}
-                      alt={`${activeMeta.label} region`}
-                      fill
-                      sizes="280px"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#03161d] via-[#03161d]/35 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-3.5">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
-                        {activeMeta.label}
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        {activeCountries.length
-                          ? `${activeCountries.length} destinations ready`
-                          : "No residential destinations"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
                 {featuredCountry ? (
                   <Link
                     href={`/countries/${featuredCountry.slug}`}
-                    className="group block overflow-hidden rounded-[1.35rem] border border-white/12 bg-black/25"
+                    className="group mt-3 block overflow-hidden rounded-[1.35rem] border border-white/12 bg-black/25"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden">
+                    <div className="relative aspect-[4/5] overflow-hidden">
                       <SafeImage
                         key={featuredCountry.slug}
                         src={featuredCountry.image}
@@ -376,13 +372,18 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                         />
                       </div>
                       <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="font-heading text-xl leading-tight text-white">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d4af37]">
+                          {activeMeta.label}
+                        </p>
+                        <p className="mt-2 font-heading text-xl leading-tight text-white">
                           {featuredCountry.name}
                         </p>
-                        <p className="mt-1 text-xs text-slate-300">
-                          Capital · {featuredCountry.capital}
+                        <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-300">
+                          Capital · {featuredCountry.capital}. Explore visa
+                          pathways and residency options for{" "}
+                          {featuredCountry.name}.
                         </p>
-                        <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#f5dfa1]">
+                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#f5dfa1]">
                           Open country
                           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                         </span>
@@ -390,7 +391,6 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                     </div>
                   </Link>
                 ) : null}
-                </div>
               </div>
             </div>
           </div>
@@ -408,6 +408,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
     >
       <Link
         href="/countries"
+        prefetch={false}
         className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 transition hover:bg-white/8 hover:text-[#d4af37] ${
           open ? "bg-white/8 text-[#d4af37]" : ""
         }`}

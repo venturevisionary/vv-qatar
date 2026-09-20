@@ -1,30 +1,37 @@
 import type { BlogArticle } from "@/data/blog";
 
-/** Brand pillars for News / Blog — matches Services positioning. */
+/** Blog / Insights pillars — not service “consultancy” labels. */
 export type BlogPillarId = "visa" | "business";
 
 export const BLOG_PILLARS: {
   id: BlogPillarId;
   label: string;
   shortLabel: string;
+  chipLabel: string;
   description: string;
   param: string;
+  /** Canonical DB slug for this pillar */
+  slug: string;
 }[] = [
   {
     id: "visa",
-    label: "Visa Consultancy",
+    label: "Visa Blog",
     shortLabel: "Visa",
+    chipLabel: "Visa Blog",
     description:
-      "Study, visit, work, and migration briefings for Qatar-based applicants.",
+      "Study, visit, work, and migration briefings for Qatar-based readers.",
     param: "visa",
+    slug: "visa-blog",
   },
   {
     id: "business",
-    label: "Business Consultancy",
+    label: "Business Blog",
     shortLabel: "Business",
+    chipLabel: "Business Blog",
     description:
-      "Company setup, PRO, licensing, and corporate growth notes from Doha.",
+      "Company setup, PRO, licensing, and growth notes from our Doha desk.",
     param: "business",
+    slug: "business-blog",
   },
 ];
 
@@ -32,6 +39,8 @@ export type BlogFilterId = "all" | BlogPillarId | string;
 
 const LEGACY_TO_PILLAR: Record<string, BlogPillarId> = {
   "visa consultancy": "visa",
+  "visa blog": "visa",
+  "visa insights": "visa",
   visa: "visa",
   "study abroad": "visa",
   "visit visa": "visa",
@@ -40,6 +49,8 @@ const LEGACY_TO_PILLAR: Record<string, BlogPillarId> = {
   "business visa": "visa",
   "visa guide": "visa",
   "business consultancy": "business",
+  "business blog": "business",
+  "business insights": "business",
   business: "business",
   "company setup": "business",
   "business setup": "business",
@@ -47,10 +58,46 @@ const LEGACY_TO_PILLAR: Record<string, BlogPillarId> = {
   pro: "business",
 };
 
+const LEGACY_PILLAR_SLUGS: Record<BlogPillarId, string[]> = {
+  visa: ["visa-blog", "visa-consultancy", "visa"],
+  business: ["business-blog", "business-consultancy", "business"],
+};
+
 export function getBlogPillar(category?: string | null): BlogPillarId | null {
   if (!category) return null;
   const key = category.trim().toLowerCase();
   return LEGACY_TO_PILLAR[key] ?? null;
+}
+
+/** Canonical display name stored in BlogCategory (Visa Blog / Business Blog / custom). */
+export function normalizeBlogCategoryName(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  const pillar = getBlogPillar(trimmed);
+  if (pillar) return pillarLabel(pillar);
+  return trimmed;
+}
+
+export function blogCategorySlug(name: string): string {
+  const pillar = getBlogPillar(name);
+  if (pillar === "visa") return "visa-blog";
+  if (pillar === "business") return "business-blog";
+  return (
+    name
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "category"
+  );
+}
+
+export function legacySlugsForPillar(pillar: BlogPillarId) {
+  return LEGACY_PILLAR_SLUGS[pillar];
+}
+
+/** True when a post has a real cover — empty/null must not show a default image. */
+export function hasBlogCoverImage(image?: string | null) {
+  return Boolean(image && image.trim());
 }
 
 export function paramToBlogFilter(value?: string | null): BlogFilterId {
@@ -61,7 +108,9 @@ export function paramToBlogFilter(value?: string | null): BlogFilterId {
     (item) =>
       item.param === normalized ||
       item.id === normalized ||
-      item.label.toLowerCase() === normalized
+      item.label.toLowerCase() === normalized ||
+      item.chipLabel.toLowerCase() === normalized ||
+      item.slug === normalized
   );
   if (pillar) return pillar.id;
   return normalized;
@@ -115,14 +164,16 @@ export function customCategoriesFromArticles(articles: BlogArticle[]) {
 
 export function blogFilterChips(articles: BlogArticle[] = []) {
   return [
-    { id: "all" as const, label: "All" },
+    { id: "all" as const, label: "All Insights", kind: "all" as const },
     ...BLOG_PILLARS.map((pillar) => ({
       id: pillar.id,
-      label: pillar.label,
+      label: pillar.chipLabel,
+      kind: pillar.id,
     })),
     ...customCategoriesFromArticles(articles).map((name) => ({
       id: name.toLowerCase().replace(/\s+/g, "-"),
       label: name,
+      kind: "custom" as const,
     })),
   ];
 }

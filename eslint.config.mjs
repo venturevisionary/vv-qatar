@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local agent / tool worktrees — not part of the shipping app
+    ".kilo/**",
   ]),
 ]);
 

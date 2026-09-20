@@ -10,8 +10,8 @@ type PageHeroProps = {
   eyebrow: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  image?: string | null;
+  imageAlt?: string;
   /** Article covers (infographics) stay fully visible instead of being cropped. */
   variant?: "default" | "article";
 };
@@ -38,18 +38,20 @@ function ArticleHero({
 }: Omit<PageHeroProps, "variant">) {
   return (
     <section className="relative isolate overflow-hidden bg-[#073646] text-white">
-      <div className="relative bg-[#052833]">
-        <Image
-          key={image}
-          src={image}
-          alt={imageAlt}
-          width={1920}
-          height={1080}
-          priority
-          sizes="100vw"
-          className="mx-auto block h-auto w-full object-contain object-center"
-        />
-      </div>
+      {image ? (
+        <div className="relative bg-[#052833]">
+          <Image
+            key={image}
+            src={image}
+            alt={imageAlt || title}
+            width={1920}
+            height={1080}
+            priority
+            sizes="100vw"
+            className="mx-auto block h-auto w-full object-contain object-center"
+          />
+        </div>
+      ) : null}
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="mb-5 flex items-center gap-3">
           <span className="h-px w-10 bg-[#d4af37] sm:w-12" />
@@ -108,8 +110,8 @@ function DefaultHero({
         >
           <Image
             key={image}
-            src={image}
-            alt={imageAlt}
+            src={image || "/opengraph-image.png"}
+            alt={imageAlt || title}
             fill
             priority
             sizes="100vw"

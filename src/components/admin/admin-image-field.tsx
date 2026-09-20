@@ -48,7 +48,14 @@ export function AdminImageField({
     <div className="sm:col-span-2">
       <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
         {label}
+        {required ? " *" : " · optional"}
       </span>
+      {!required ? (
+        <p className="mb-2 text-xs leading-5 text-slate-500">
+          Leave empty for a text-first post — the site will not show a default
+          image.
+        </p>
+      ) : null}
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="min-w-0 flex-1 space-y-2">
           <input

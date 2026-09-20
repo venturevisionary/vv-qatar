@@ -34,6 +34,8 @@ export type MapMarkerCountry = Pick<
 type ContinentWorldMapProps = {
   active: ContinentId;
   onSelect?: (continent: ContinentId) => void;
+  /** Hover-select for mega menus only — page maps should stay click-only. */
+  selectOnHover?: boolean;
   markers?: MapMarkerCountry[];
   ambientMarkers?: MapMarkerCountry[];
   highlightedSlug?: string | null;
@@ -99,6 +101,7 @@ function hasCoords(item: MapMarkerCountry) {
 export function ContinentWorldMap({
   active,
   onSelect,
+  selectOnHover = false,
   markers = [],
   ambientMarkers = [],
   highlightedSlug = null,
@@ -205,7 +208,9 @@ export function ContinentWorldMap({
                   }
                   className={onSelect ? "cursor-pointer" : undefined}
                   onClick={() => onSelect?.(id)}
-                  onMouseEnter={() => onSelect?.(id)}
+                  onMouseEnter={
+                    selectOnHover ? () => onSelect?.(id) : undefined
+                  }
                 />
               );
             })}

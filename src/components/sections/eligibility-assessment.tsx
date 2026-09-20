@@ -152,7 +152,14 @@ function AnimatedScore({
   tier: EligibilityAnalysis["tier"];
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(shouldReduceMotion ? score : 0);
+  const [display, setDisplay] = useState(0);
+  const [trackedScore, setTrackedScore] = useState(score);
+  if (trackedScore !== score) {
+    setTrackedScore(score);
+    setDisplay(0);
+  }
+
+  const shown = shouldReduceMotion ? score : display;
   const color =
     tier === "strong"
       ? "#087d8c"
@@ -162,13 +169,11 @@ function AnimatedScore({
           ? "#b45309"
           : "#64748b";
   const circumference = 2 * Math.PI * 54;
-  const offset = circumference - (display / 100) * circumference;
+  const offset = circumference - (shown / 100) * circumference;
 
   useEffect(() => {
-    if (shouldReduceMotion) {
-      setDisplay(score);
-      return;
-    }
+    if (shouldReduceMotion) return;
+
     let frame = 0;
     const frames = 36;
     const id = window.setInterval(() => {
@@ -200,12 +205,12 @@ function AnimatedScore({
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <motion.p
-          key={display}
+          key={shown}
           initial={shouldReduceMotion ? false : { scale: 1.12, opacity: 0.55 }}
           animate={{ scale: 1, opacity: 1 }}
           className="font-heading text-5xl text-[#073646]"
         >
-          {display}
+          {shown}
         </motion.p>
         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
           / 100

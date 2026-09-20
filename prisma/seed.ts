@@ -11,7 +11,6 @@ import { successStories } from "../src/data/success-stories";
 import {
   aboutMetrics,
   businessHours,
-  destinations,
   faqs,
   heroImages,
   officeLocations,

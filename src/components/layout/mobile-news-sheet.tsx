@@ -8,8 +8,9 @@ import {
 } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   BriefcaseBusiness,
-  Newspaper,
+  Lightbulb,
   Plane,
   X,
   type LucideIcon,
@@ -22,8 +23,10 @@ import {
   articlesForPillar,
   BLOG_PILLARS,
   blogHrefForCategory,
+  hasBlogCoverImage,
   type BlogPillarId,
 } from "@/lib/blog-categories";
+import { formatBlogReadTime } from "@/lib/blog-format";
 import { easeSoft } from "@/lib/motion";
 
 const pillarIcons: Record<BlogPillarId, LucideIcon> = {
@@ -67,7 +70,7 @@ export function MobileNewsSheet({
         <>
           <motion.button
             type="button"
-            aria-label="Close news menu"
+            aria-label="Close insights menu"
             className="fixed inset-0 z-[60] bg-[#021015]/72 backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -78,7 +81,7 @@ export function MobileNewsSheet({
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="News categories"
+            aria-label="Insights blog topics"
             className="fixed inset-x-0 bottom-0 z-[70] flex max-h-[min(88vh,720px)] flex-col overflow-hidden rounded-t-[1.75rem] border border-[#d4af37]/35 bg-[linear-gradient(165deg,#03161d,#052833_55%,#041f29)] shadow-[0_-24px_80px_rgba(0,0,0,0.55)]"
             initial={
               shouldReduceMotion ? false : { y: "100%", opacity: 0.85 }
@@ -89,11 +92,12 @@ export function MobileNewsSheet({
           >
             <div className="flex items-start justify-between gap-3 px-4 pb-2 pt-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d4af37]">
-                  News & Blog
+                <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d4af37]">
+                  <Lightbulb className="h-3 w-3" />
+                  Insights
                 </p>
                 <p className="mt-1 text-sm text-slate-300">
-                  Choose Visa or Business consultancy stories.
+                  Pick a blog topic — Visa or Business stories.
                 </p>
               </div>
               <button
@@ -121,7 +125,7 @@ export function MobileNewsSheet({
                     }`}
                   >
                     <Icon className="h-4 w-4" />
-                    {pillar.shortLabel}
+                    {pillar.chipLabel}
                   </button>
                 );
               })}
@@ -162,21 +166,27 @@ export function MobileNewsSheet({
                     onClick={onClose}
                     className="flex gap-3 rounded-[1.15rem] border border-white/10 bg-white/[0.05] p-2.5"
                   >
-                    <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl">
-                      <SafeImage
-                        src={article.image}
-                        alt=""
-                        fill
-                        sizes="80px"
-                        className="object-cover"
-                      />
-                    </div>
+                    {hasBlogCoverImage(article.image) ? (
+                      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl">
+                        <SafeImage
+                          src={article.image}
+                          alt=""
+                          fill
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex h-14 w-12 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#073646,#087d8c)] text-[#f5dfa1]">
+                        <BookOpen className="h-4 w-4" />
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 text-sm font-semibold text-white">
                         {article.title}
                       </p>
                       <p className="mt-1 truncate text-xs text-slate-400">
-                        {article.region} · {article.readTime}
+                        {article.region} · {formatBlogReadTime(article.readTime)}
                       </p>
                     </div>
                     <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#d4af37]" />
@@ -189,7 +199,7 @@ export function MobileNewsSheet({
                 onClick={onClose}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#d4af37]/12 px-4 py-3 text-sm font-semibold text-[#f5dfa1]"
               >
-                View all {activeMeta.shortLabel.toLowerCase()} articles
+                View all {activeMeta.chipLabel}
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
@@ -198,8 +208,8 @@ export function MobileNewsSheet({
                 onClick={onClose}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[linear-gradient(135deg,#f5dfa1,#d4af37)] px-4 py-3 text-sm font-semibold text-[#073646]"
               >
-                <Newspaper className="h-4 w-4" />
-                Browse all news
+                <BookOpen className="h-4 w-4" />
+                Browse all insights
               </Link>
             </div>
           </motion.div>

@@ -19,8 +19,27 @@ type Kind = BlogPillarId | "custom";
 function resolveKind(value: string): Kind {
   const trimmed = value.trim().toLowerCase();
   if (!trimmed) return "visa";
+  if (
+    trimmed === "visa consultancy" ||
+    trimmed === "visa blog" ||
+    trimmed === "visa insights" ||
+    trimmed === "visa"
+  ) {
+    return "visa";
+  }
+  if (
+    trimmed === "business consultancy" ||
+    trimmed === "business blog" ||
+    trimmed === "business insights" ||
+    trimmed === "business"
+  ) {
+    return "business";
+  }
   const pillar = BLOG_PILLARS.find(
-    (item) => item.label.toLowerCase() === trimmed || item.id === trimmed
+    (item) =>
+      item.label.toLowerCase() === trimmed ||
+      item.chipLabel.toLowerCase() === trimmed ||
+      item.id === trimmed
   );
   return pillar?.id ?? "custom";
 }
@@ -35,8 +54,8 @@ export function AdminBlogCategoryField({
   const customName = kind === "custom" ? value : "";
 
   function selectKind(next: Kind) {
-    if (next === "visa") onChange("Visa Consultancy");
-    else if (next === "business") onChange("Business Consultancy");
+    if (next === "visa") onChange("Visa Blog");
+    else if (next === "business") onChange("Business Blog");
     else onChange(customName || "");
   }
 
@@ -47,8 +66,9 @@ export function AdminBlogCategoryField({
         {required ? " *" : ""}
       </span>
       <p className="mb-3 text-xs leading-5 text-slate-500">
-        Pick Visa or Business consultancy, or choose Custom and type any category
-        name.
+        Use <strong className="font-semibold text-[#073646]">Visa Blog</strong> or{" "}
+        <strong className="font-semibold text-[#073646]">Business Blog</strong>{" "}
+        for the main desks, or choose Custom and type any category name.
       </p>
 
       <div className="grid gap-2 sm:grid-cols-3">

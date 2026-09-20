@@ -83,7 +83,12 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
   const mobileFillRef = useRef<HTMLDivElement>(null);
   const mobilePlaneRef = useRef<HTMLDivElement>(null);
   const mobileNodesRef = useRef<(HTMLSpanElement | null)[]>([]);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => {
+    if (typeof window === "undefined") return 0;
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? Math.max(0, steps.length - 1)
+      : 0;
+  });
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -96,7 +101,6 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
     ).matches;
 
     if (reduceMotion) {
-      setActive(steps.length - 1);
       return;
     }
 

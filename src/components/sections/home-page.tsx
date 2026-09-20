@@ -294,53 +294,53 @@ export async function HomePage() {
           description="Choose your purpose — study, work, visit, business travel, family, or long-term migration — and start with a clear consultation path."
         />
         <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {visaCategories.map((category, index) => (
-            <HoverLift key={category.title} lift={8}>
-              <Reveal
-                delay={index * 0.07}
-                variant="scale"
-                className="group visa-card-3d teal-card h-full rounded-[1.5rem] border border-[#073646]/8 bg-gradient-to-br from-white via-[#edf6f7] to-[#f8f2df] p-5 sm:rounded-[2rem] sm:p-6"
-              >
-                {(() => {
-                  const Icon =
-                    visaCategoryIcons[
-                      category.icon as keyof typeof visaCategoryIcons
-                    ];
+          {visaCategories.map((category, index) => {
+            const Icon =
+              visaCategoryIcons[
+                category.icon as keyof typeof visaCategoryIcons
+              ];
 
-                  return (
-                    <>
-                      <div className="relative z-10 flex items-start justify-between gap-4">
-                        <div className="icon-orb flex h-12 w-12 items-center justify-center rounded-2xl border border-white/60 bg-white/75 text-[#087d8c] backdrop-blur sm:h-14 sm:w-14">
-                          <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.1} />
-                        </div>
-                        <span className="rounded-full border border-[#d4af37]/35 bg-white/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
-                          Visa
-                        </span>
+            return (
+              <HoverLift key={category.slug} lift={8}>
+                <Reveal delay={index * 0.07} variant="scale">
+                  <Link
+                    href={`/visa-types/${category.slug}`}
+                    className="group visa-card-3d teal-card flex h-full flex-col rounded-[1.5rem] border border-[#073646]/8 bg-gradient-to-br from-white via-[#edf6f7] to-[#f8f2df] p-5 transition hover:border-[#d4af37]/45 sm:rounded-[2rem] sm:p-6"
+                  >
+                    <div className="relative z-10 flex items-start justify-between gap-4">
+                      <div className="icon-orb flex h-12 w-12 items-center justify-center rounded-2xl border border-white/60 bg-white/75 text-[#087d8c] backdrop-blur sm:h-14 sm:w-14">
+                        <Icon
+                          className="h-6 w-6 sm:h-7 sm:w-7"
+                          strokeWidth={2.1}
+                        />
                       </div>
+                      <span className="rounded-full border border-[#d4af37]/35 bg-white/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#073646]">
+                        Visa
+                      </span>
+                    </div>
 
-                      <div className="relative z-10 mt-5 sm:mt-6">
-                        <p className="font-heading text-2xl leading-tight text-[#073646] sm:text-3xl">
-                          {category.title}
-                        </p>
-                        <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-[15px]">
-                          {category.summary}
-                        </p>
-                      </div>
+                    <div className="relative z-10 mt-5 sm:mt-6">
+                      <p className="font-heading text-2xl leading-tight text-[#073646] sm:text-3xl">
+                        {category.title}
+                      </p>
+                      <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-[15px]">
+                        {category.summary}
+                      </p>
+                    </div>
 
-                      <div className="relative z-10 mt-5 flex items-center justify-between sm:mt-6">
-                        <span className="text-sm font-semibold text-[#087d8c]">
-                          Explore pathway
-                        </span>
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:bg-[#087d8c]">
-                          <ChevronRight className="h-5 w-5" />
-                        </span>
-                      </div>
-                    </>
-                  );
-                })()}
-              </Reveal>
-            </HoverLift>
-          ))}
+                    <div className="relative z-10 mt-auto flex items-center justify-between pt-5 sm:pt-6">
+                      <span className="text-sm font-semibold text-[#087d8c]">
+                        Explore pathway
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#073646] text-white transition group-hover:bg-[#087d8c]">
+                        <ChevronRight className="h-5 w-5" />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              </HoverLift>
+            );
+          })}
         </div>
       </section>
 

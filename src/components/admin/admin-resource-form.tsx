@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { AdminBlogCategoryField } from "@/components/admin/admin-blog-category-field";
 import { AdminImageField } from "@/components/admin/admin-image-field";
@@ -60,7 +60,7 @@ function toFormValues(
     } else if (field.type === "blog-category") {
       values[field.name] =
         raw === null || raw === undefined || raw === ""
-          ? "Visa Consultancy"
+          ? "Visa Blog"
           : String(raw);
     } else if (raw === null || raw === undefined) {
       values[field.name] = "";
@@ -71,7 +71,16 @@ function toFormValues(
   return values;
 }
 
-export function AdminResourceForm({
+export function AdminResourceForm(props: AdminResourceFormProps) {
+  return (
+    <AdminResourceFormInner
+      key={`${props.method}-${props.recordId ?? "new"}`}
+      {...props}
+    />
+  );
+}
+
+function AdminResourceFormInner({
   title,
   description,
   endpoint,
@@ -89,12 +98,6 @@ export function AdminResourceForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
-
-  useEffect(() => {
-    setValues(toFormValues(fields, initialValues));
-    // Only re-hydrate when switching records / open edit modal
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recordId, method]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -165,7 +168,7 @@ export function AdminResourceForm({
               key={field.name}
               label={field.label}
               required={field.required}
-              value={String(values[field.name] ?? "Visa Consultancy")}
+              value={String(values[field.name] ?? "Visa Blog")}
               onChange={(categoryName) =>
                 setValues((prev) => ({ ...prev, [field.name]: categoryName }))
               }
@@ -338,7 +341,7 @@ export function AdminEditButton({
           title: post.title ?? "",
           coverImage: post.coverImage ?? "",
           content: post.content ?? "",
-          category: post.category?.name ?? "Visa Consultancy",
+          category: post.category?.name ?? "Visa Blog",
           links: JSON.stringify(post.links ?? []),
           isPublished: Boolean(post.isPublished),
         });

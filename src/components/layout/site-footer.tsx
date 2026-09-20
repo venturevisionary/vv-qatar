@@ -19,7 +19,12 @@ import { legalDocumentsNav } from "@/data/legal";
 import { getGlobalContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
 
-export async function SiteFooter() {
+type SiteFooterProps = {
+  /** Contact already shows the full booking widget — skip the footer duplicate. */
+  hideCalBooking?: boolean;
+};
+
+export async function SiteFooter({ hideCalBooking = false }: SiteFooterProps = {}) {
   const {
     businessHours,
     officeLocations,
@@ -27,7 +32,7 @@ export async function SiteFooter() {
     socialLinks,
   } = await getGlobalContent();
   const office = officeLocations[0];
-  const calBooking = getCalComBooking();
+  const calBooking = hideCalBooking ? null : getCalComBooking();
 
   return (
     <footer className="site-footer-chrome relative isolate overflow-hidden text-white">

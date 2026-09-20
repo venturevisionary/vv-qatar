@@ -189,7 +189,7 @@ export default async function ContactPage() {
           </div>
         </Reveal>
       </PageShell>
-      <SiteFooter />
+      <SiteFooter hideCalBooking />
     </>
   );
 }

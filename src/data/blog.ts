@@ -5,7 +5,8 @@ export type BlogArticle = {
   slug: string;
   category: string;
   excerpt: string;
-  image: string;
+  /** Optional cover — null/empty means UI must not show a default image */
+  image: string | null;
   region: string;
   readTime: string;
   publishedAt: string;

@@ -9,7 +9,6 @@ for (const name of names) {
   }
   const chunk = html.slice(idx, idx + 800);
   const src = chunk.match(/src="([^"]+)"/)?.[1];
-  const srcSet = chunk.match(/srcset="([^"]+)"/)?.[1];
   console.log("\n", name);
   console.log(" src:", src?.slice(0, 100));
   if (src) {
