@@ -3,25 +3,26 @@ import { AdminCreateFormCard } from "@/components/admin/admin-create-form-card";
 import { AdminEditButton } from "@/components/admin/admin-resource-form";
 import { AdminPageHeader, AdminPanel } from "@/components/admin/admin-ui";
 import { requireAdminSession } from "@/lib/admin-session";
-import { getBlogPillar } from "@/lib/blog-categories";
+import {
+  BLOG_PILLARS,
+  getBlogPillar,
+  normalizeBlogCategoryName,
+} from "@/lib/blog-categories";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminBlogPage() {
   await requireAdminSession();
 
-  // Ensure the two brand pillars always exist for uploads.
-  await Promise.all([
-    prisma.blogCategory.upsert({
-      where: { slug: "visa-consultancy" },
-      update: { name: "Visa Consultancy" },
-      create: { name: "Visa Consultancy", slug: "visa-consultancy" },
-    }),
-    prisma.blogCategory.upsert({
-      where: { slug: "business-consultancy" },
-      update: { name: "Business Consultancy" },
-      create: { name: "Business Consultancy", slug: "business-consultancy" },
-    }),
-  ]);
+  // Ensure Visa Blog + Business Blog pillars always exist.
+  await Promise.all(
+    BLOG_PILLARS.map((pillar) =>
+      prisma.blogCategory.upsert({
+        where: { slug: pillar.slug },
+        update: { name: pillar.label },
+        create: { name: pillar.label, slug: pillar.slug },
+      })
+    )
+  );
 
   const posts = await prisma.blogPost.findMany({
     orderBy: { updatedAt: "desc" },
@@ -45,7 +46,12 @@ export default async function AdminBlogPage() {
       type: "blog-category" as const,
       required: true,
     },
-    { name: "coverImage", label: "Cover image", type: "image" as const },
+    {
+      name: "coverImage",
+      label: "Cover image (optional)",
+      type: "image" as const,
+      placeholder: "Leave empty for a text-only post — no default image",
+    },
     { name: "content", label: "Content", type: "richtext" as const, required: true },
     { name: "links", label: "Useful links", type: "links" as const },
     { name: "isPublished", label: "Published", type: "checkbox" as const },
@@ -54,13 +60,13 @@ export default async function AdminBlogPage() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Blog / News"
-        description="Publish Visa Consultancy, Business Consultancy, or any custom-named category."
+        title="Blog / Insights"
+        description="Publish Visa Blog, Business Blog, or any custom category. Cover images are optional."
       />
 
       <AdminCreateFormCard
         title="Create blog post"
-        description="Choose Visa or Business, or Custom to type your own category name."
+        description="Choose Visa Blog or Business Blog, or Custom to type your own category. Skip the image if you want a text-first post."
         endpoint="/api/admin/blog"
         submitLabel="Create post"
         fields={fields}
@@ -73,6 +79,7 @@ export default async function AdminBlogPage() {
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Cover</th>
                 <th className="px-4 py-3">Slug</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Actions</th>
@@ -80,7 +87,9 @@ export default async function AdminBlogPage() {
             </thead>
             <tbody>
               {posts.map((post) => {
-                const categoryName = post.category?.name ?? "Uncategorized";
+                const categoryName = normalizeBlogCategoryName(
+                  post.category?.name ?? ""
+                ) || "Uncategorized";
                 const pillar = getBlogPillar(categoryName);
                 return (
                   <tr key={post.id} className="border-t border-[#073646]/8">
@@ -97,6 +106,9 @@ export default async function AdminBlogPage() {
                       >
                         {categoryName}
                       </span>
+                    </td>
+                    <td className="px-4 py-3 text-xs text-slate-500">
+                      {post.coverImage ? "Yes" : "None"}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-500">{post.slug}</td>
                     <td className="px-4 py-3">
@@ -116,10 +128,11 @@ export default async function AdminBlogPage() {
                           fetchOnOpen
                           initialValues={{
                             title: post.title,
-                            category: categoryName === "Uncategorized"
-                              ? "Visa Consultancy"
-                              : categoryName,
-                            coverImage: post.coverImage,
+                            category:
+                              categoryName === "Uncategorized"
+                                ? "Visa Blog"
+                                : categoryName,
+                            coverImage: post.coverImage ?? "",
                             links: JSON.stringify(post.links ?? []),
                             isPublished: post.isPublished,
                           }}
@@ -132,7 +145,7 @@ export default async function AdminBlogPage() {
               })}
               {posts.length === 0 && (
                 <tr>
-                  <td className="px-4 py-6 text-slate-500" colSpan={5}>
+                  <td className="px-4 py-6 text-slate-500" colSpan={6}>
                     No blog posts yet.
                   </td>
                 </tr>

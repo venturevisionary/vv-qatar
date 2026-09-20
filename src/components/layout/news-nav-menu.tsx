@@ -19,9 +19,12 @@ import {
   articlesForPillar,
   BLOG_PILLARS,
   blogHrefForCategory,
+  hasBlogCoverImage,
   type BlogPillarId,
 } from "@/lib/blog-categories";
+import { formatBlogReadTime } from "@/lib/blog-format";
 import { easeSoft } from "@/lib/motion";
+import { useIsClient } from "@/lib/use-is-client";
 
 const pillarIcons: Record<BlogPillarId, LucideIcon> = {
   visa: Plane,
@@ -34,7 +37,7 @@ type NewsNavMenuProps = {
 
 export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [activePillar, setActivePillar] = useState<BlogPillarId>("visa");
   const [featuredSlug, setFeaturedSlug] = useState<string | null>(null);
   const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
@@ -54,15 +57,15 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
   const PillarIcon = pillarIcons[activePillar];
 
   useEffect(() => {
-    setMounted(true);
     return () => {
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
-  useEffect(() => {
-    setFeaturedSlug(pillarArticles[0]?.slug ?? null);
-  }, [activePillar, pillarArticles]);
+  function selectPillar(id: BlogPillarId) {
+    setActivePillar(id);
+    setFeaturedSlug(null);
+  }
 
   function updatePanelPosition() {
     const trigger = rootRef.current;
@@ -118,7 +121,7 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
     <AnimatePresence>
       {open ? (
         <motion.div
-          key="news-mega-menu"
+          key="insights-mega-menu"
           style={panelStyle}
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -134,7 +137,7 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
             <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_260px]">
               <div className="border-b border-white/10 bg-black/20 p-3.5 lg:border-b-0 lg:border-r lg:border-white/10">
                 <p className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]/90">
-                  Blog categories
+                  Blog topics
                 </p>
                 <div className="space-y-1">
                   {BLOG_PILLARS.map((pillar) => {
@@ -144,8 +147,8 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
                       <button
                         key={pillar.id}
                         type="button"
-                        onMouseEnter={() => setActivePillar(pillar.id)}
-                        onFocus={() => setActivePillar(pillar.id)}
+                        onMouseEnter={() => selectPillar(pillar.id)}
+                        onFocus={() => selectPillar(pillar.id)}
                         className={`group flex w-full items-start gap-3 rounded-2xl px-3 py-2.5 text-left transition duration-200 ${
                           active
                             ? "bg-[#d4af37] text-[#073646] shadow-[0_12px_28px_rgba(212,175,55,0.28)]"
@@ -182,7 +185,7 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
                   href="/blog"
                   className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs font-semibold text-white transition hover:border-[#d4af37]/5 hover:text-[#f5dfa1]"
                 >
-                  All news
+                  All insights
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -232,21 +235,27 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
                                   : "border-white/10 bg-white/[0.035] hover:border-[#d4af37]/35 hover:bg-white/[0.07]"
                               }`}
                             >
-                              <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
-                                <SafeImage
-                                  src={article.image}
-                                  alt=""
-                                  fill
-                                  sizes="96px"
-                                  className="object-cover"
-                                />
-                              </div>
+                              {hasBlogCoverImage(article.image) ? (
+                                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
+                                  <SafeImage
+                                    src={article.image}
+                                    alt=""
+                                    fill
+                                    sizes="96px"
+                                    className="object-cover"
+                                  />
+                                </div>
+                              ) : (
+                                <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#073646,#087d8c)] text-[#f5dfa1]">
+                                  <Newspaper className="h-5 w-5" />
+                                </div>
+                              )}
                               <div className="min-w-0 flex-1 py-0.5">
                                 <p className="line-clamp-2 text-sm font-semibold text-white transition group-hover:text-[#f5dfa1]">
                                   {article.title}
                                 </p>
                                 <p className="mt-1 truncate text-[11px] text-slate-400">
-                                  {article.region} · {article.readTime}
+                                  {article.region} · {formatBlogReadTime(article.readTime)}
                                 </p>
                               </div>
                             </Link>
@@ -259,15 +268,15 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
                       href={blogHrefForCategory(activePillar)}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#d4af37]/45 bg-[#d4af37]/12 px-4 py-2.5 text-sm font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37] hover:text-[#073646]"
                     >
-                      All {activeMeta.shortLabel.toLowerCase()} articles
+                      All {activeMeta.chipLabel}
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 ) : (
                   <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-6 py-10 text-center">
                     <p className="max-w-sm text-sm leading-6 text-slate-300">
-                      New {activeMeta.label.toLowerCase()} briefings are coming
-                      soon. Browse all news meanwhile.
+                      New {activeMeta.shortLabel.toLowerCase()} blog posts are
+                      coming soon. Browse all insights meanwhile.
                     </p>
                   </div>
                 )}
@@ -282,29 +291,47 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
                     href={`/blog/${featured.slug}`}
                     className="group mt-3 block overflow-hidden rounded-[1.35rem] border border-white/12 bg-black/25"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden">
-                      <SafeImage
-                        key={featured.slug}
-                        src={featured.image}
-                        alt={featured.title}
-                        fill
-                        sizes="260px"
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#03161d] via-[#03161d]/45 to-transparent" />
-                      <div className="absolute inset-x-0 bottom-0 p-4">
+                    {hasBlogCoverImage(featured.image) ? (
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        <SafeImage
+                          key={featured.slug}
+                          src={featured.image}
+                          alt={featured.title}
+                          fill
+                          sizes="260px"
+                          className="object-cover transition duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#03161d] via-[#03161d]/45 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 p-4">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d4af37]">
+                            {activeMeta.label}
+                          </p>
+                          <p className="mt-1 font-heading text-lg leading-snug text-white">
+                            {featured.title}
+                          </p>
+                          <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#f5dfa1]">
+                            Read briefing
+                            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="relative flex aspect-[4/3] flex-col justify-end overflow-hidden bg-[linear-gradient(160deg,#03161d,#073646_55%,#087d8c)] p-4">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d4af37]">
                           {activeMeta.label}
                         </p>
-                        <p className="mt-1 font-heading text-lg leading-snug text-white">
+                        <p className="mt-2 font-heading text-lg leading-snug text-white">
                           {featured.title}
+                        </p>
+                        <p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-300">
+                          {featured.excerpt}
                         </p>
                         <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#f5dfa1]">
                           Read briefing
                           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                         </span>
                       </div>
-                    </div>
+                    )}
                   </Link>
                 ) : (
                   <div className="mt-3 flex aspect-[4/3] items-center justify-center rounded-[1.35rem] border border-dashed border-white/15 bg-black/20 px-4 text-center text-sm text-slate-400">
@@ -329,6 +356,7 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
     >
       <Link
         href="/blog"
+        prefetch={false}
         className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 transition hover:bg-white/8 hover:text-[#d4af37] ${
           open ? "bg-white/8 text-[#d4af37]" : ""
         }`}
@@ -343,7 +371,7 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
           }
         }}
       >
-        News
+        Insights
         <ChevronDown
           className={`h-4 w-4 transition duration-300 ${open ? "rotate-180" : ""}`}
         />

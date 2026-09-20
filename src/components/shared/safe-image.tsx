@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { isWikimediaImage } from "@/lib/country-images";
 import { DEFAULT_FALLBACK_IMAGE, resolveMediaUrl } from "@/lib/media";
@@ -25,16 +25,14 @@ export function SafeImage({
   ...rest
 }: SafeImageProps) {
   const resolved = resolveMediaUrl(src, fallbackSrc);
-  const [current, setCurrent] = useState(resolved);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    setCurrent(resolveMediaUrl(src, fallbackSrc));
-    setFailed(false);
-  }, [src, fallbackSrc]);
+  const [failedFor, setFailedFor] = useState<string | null>(null);
+  const current = failedFor === resolved ? fallbackSrc : resolved;
 
   const useUnoptimized =
-    unoptimized ?? (isWikimediaImage(current) || failed || current.startsWith("/"));
+    unoptimized ??
+    (isWikimediaImage(current) ||
+      failedFor === resolved ||
+      current.startsWith("/"));
 
   return (
     <Image
@@ -45,8 +43,7 @@ export function SafeImage({
       unoptimized={useUnoptimized}
       onError={() => {
         if (current !== fallbackSrc) {
-          setFailed(true);
-          setCurrent(fallbackSrc);
+          setFailedFor(resolved);
         }
       }}
     />

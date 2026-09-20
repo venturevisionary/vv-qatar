@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -88,7 +88,17 @@ export function MobileBottomNav({
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isCountriesOpen, setIsCountriesOpen] = useState(false);
   const [isNewsOpen, setIsNewsOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
   const shouldReduceMotion = useReducedMotion();
+
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setIsServicesOpen(false);
+    setIsCountriesOpen(false);
+    setIsNewsOpen(false);
+    setIsMoreOpen(false);
+  }
+
   const moreActive = moreItems.some((item) => isActivePath(pathname, item.href));
   const homeActive = isActivePath(pathname, "/");
   const countriesActive =
@@ -102,13 +112,6 @@ export function MobileBottomNav({
   const closeServices = useCallback(() => setIsServicesOpen(false), []);
   const closeCountries = useCallback(() => setIsCountriesOpen(false), []);
   const closeNews = useCallback(() => setIsNewsOpen(false), []);
-
-  useEffect(() => {
-    setIsServicesOpen(false);
-    setIsCountriesOpen(false);
-    setIsNewsOpen(false);
-    setIsMoreOpen(false);
-  }, [pathname]);
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
@@ -165,7 +168,7 @@ export function MobileBottomNav({
                   <span className="relative z-10 flex h-8 w-8 items-center justify-center rounded-xl bg-white/8 text-[#d4af37]">
                     <Newspaper className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="relative z-10">News & Blog</span>
+                  <span className="relative z-10">Insights</span>
                 </button>
               </motion.div>
               {moreItems.map((item, index) => {

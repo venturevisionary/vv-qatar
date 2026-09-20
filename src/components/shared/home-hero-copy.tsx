@@ -20,15 +20,12 @@ type HomeHeroCopyProps = {
   trustStats: TrustStat[];
 };
 
-/** One gold accent — compact CTAs. */
+/** Shared gold outline — no filled/selected CTA. */
 const pillClass =
-  "inline-flex items-center gap-2 rounded-full border border-[#d4af37]/55 bg-[#d4af37]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f5dfa1] transition hover:bg-[#d4af37] hover:text-[#073646]";
+  "inline-flex items-center gap-2 rounded-full border border-[#d4af37]/55 bg-transparent px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f5dfa1] transition hover:bg-[#d4af37]/15";
 
-const ctaPrimary =
-  "inline-flex w-full min-w-0 items-center justify-center rounded-full bg-[#d4af37] px-3.5 py-2 text-center text-[11px] font-semibold text-[#073646] transition hover:bg-white sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm";
-
-const ctaOutline =
-  "inline-flex w-full min-w-0 items-center justify-center rounded-full border border-[#d4af37]/60 bg-transparent px-3.5 py-2 text-center text-[11px] font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm";
+const ctaClass =
+  "inline-flex w-full min-w-0 items-center justify-center rounded-full border border-[#d4af37]/60 bg-transparent px-3.5 py-2 text-center text-[11px] font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37]/15 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm";
 
 export function HomeHeroCopy({
   eyebrow,
@@ -78,19 +75,19 @@ export function HomeHeroCopy({
 
       <StaggerItem className="flex min-w-0 w-full gap-1.5 sm:gap-3">
         <HoverLift lift={3} className="min-w-0 flex-1 sm:flex-none">
-          <Link href="/eligibility" className={ctaPrimary}>
+          <Link href="/eligibility" className={ctaClass}>
             <span className="sm:hidden">Consult</span>
             <span className="hidden sm:inline">Free Consultation</span>
           </Link>
         </HoverLift>
         <HoverLift lift={3} className="min-w-0 flex-1 sm:flex-none">
-          <Link href="/services#business-setup" className={ctaOutline}>
+          <Link href="/services#business-setup" className={ctaClass}>
             <span className="sm:hidden">Setup</span>
             <span className="hidden sm:inline">Business Setup</span>
           </Link>
         </HoverLift>
         <HoverLift lift={3} className="min-w-0 flex-1 sm:flex-none">
-          <Link href={whatsappLink} className={ctaOutline}>
+          <Link href={whatsappLink} className={ctaClass}>
             <span className="sm:hidden">Chat</span>
             <span className="hidden sm:inline">WhatsApp</span>
           </Link>

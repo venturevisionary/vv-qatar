@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-import Cal, { getCalApi } from "@calcom/embed-react";
 import {
   Clock3,
   ExternalLink,
@@ -19,6 +17,22 @@ type CalBookingEmbedProps = {
   compact?: boolean;
 };
 
+/**
+ * Uses a sandboxed iframe (not @calcom/embed-react).
+ * The React Cal embed calls history.replaceState when the calendar date changes;
+ * Next.js App Router intercepts that and soft-refetches the page in a loop
+ * (~1.4s per GET while the DB probe times out).
+ */
+function buildEmbedSrc(calLink: string) {
+  const params = new URLSearchParams({
+    embed: "true",
+    theme: "dark",
+    layout: "month_view",
+    hideEventTypeDetails: "true",
+  });
+  return `https://cal.com/${calLink}?${params.toString()}`;
+}
+
 export function CalBookingEmbed({
   calLink,
   bookingUrl,
@@ -26,33 +40,7 @@ export function CalBookingEmbed({
   subtitle = "Select a date and time. A Venture Visionary advisor will confirm your session.",
   compact = false,
 }: CalBookingEmbedProps) {
-  useEffect(() => {
-    let active = true;
-
-    (async () => {
-      const cal = await getCalApi({ namespace: "vv-consult" });
-      if (!active) return;
-
-      cal("ui", {
-        theme: "dark",
-        cssVarsPerTheme: {
-          light: {
-            "cal-brand": "#087d8c",
-          },
-          dark: {
-            "cal-brand": "#d4af37",
-          },
-        },
-        // Hide Cal's default host/event panel — we show branded details instead.
-        hideEventTypeDetails: true,
-        layout: "month_view",
-      });
-    })();
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  const embedSrc = buildEmbedSrc(calLink);
 
   return (
     <div
@@ -113,14 +101,12 @@ export function CalBookingEmbed({
           compact ? "h-[380px] sm:h-[400px]" : "h-[440px] sm:h-[560px]"
         }`}
       >
-        <Cal
-          namespace="vv-consult"
-          calLink={calLink}
-          style={{ width: "100%", height: "100%", overflow: "auto" }}
-          config={{
-            layout: "month_view",
-            theme: "dark",
-          }}
+        <iframe
+          title={title}
+          src={embedSrc}
+          className="h-full w-full border-0"
+          loading="lazy"
+          allow="camera; microphone; fullscreen; payment"
         />
       </div>
 

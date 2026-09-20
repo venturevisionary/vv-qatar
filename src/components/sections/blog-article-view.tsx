@@ -13,6 +13,11 @@ import {
 import { Reveal } from "@/components/shared/reveal";
 import { SafeImage } from "@/components/shared/safe-image";
 import type { BlogArticle } from "@/data/blog";
+import { hasBlogCoverImage } from "@/lib/blog-categories";
+import {
+  formatBlogPublishedDate,
+  formatBlogReadTime,
+} from "@/lib/blog-format";
 import {
   blogLinkAnchorProps,
   isInternalBlogHref,
@@ -25,14 +30,6 @@ type BlogArticleViewProps = {
   related: BlogArticle[];
   whatsappLink: string;
 };
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(value));
-}
 
 const usefulLinkClass =
   "inline-flex items-center gap-2 rounded-full border border-[#073646]/12 bg-[#f7fbfc] px-4 py-2 text-sm font-semibold text-[#073646] transition hover:border-[#d4af37] hover:bg-white";
@@ -99,10 +96,10 @@ export function BlogArticleView({
                 </span>
                 <span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-slate-500">
                   <Clock3 className="h-3.5 w-3.5" />
-                  {article.readTime}
+                  {formatBlogReadTime(article.readTime)}
                 </span>
                 <span className="normal-case tracking-normal text-slate-500">
-                  {formatDate(article.publishedAt)}
+                  Published {formatBlogPublishedDate(article.publishedAt)}
                 </span>
               </div>
 
@@ -192,20 +189,28 @@ export function BlogArticleView({
                   href={`/blog/${item.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[#073646]/10 bg-white transition hover:-translate-y-1 hover:border-[#087d8c]/30"
                 >
-                  <div className="relative h-40 overflow-hidden">
-                    <SafeImage
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="33vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div>
+                  {hasBlogCoverImage(item.image) ? (
+                    <div className="relative h-40 overflow-hidden">
+                      <SafeImage
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="33vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative flex h-28 items-end bg-[linear-gradient(145deg,#073646,#087d8c)] px-4 pb-3">
+                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5dfa1]">
+                        {item.category}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col p-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#087d8c]">
                       {item.category}
                     </p>
-                    <h3 className="mt-2 text-lg font-semibold leading-snug text-[#073646] group-hover:text-[#087d8c]">
+                    <h3 className="mt-2 font-heading text-lg leading-snug text-[#073646] group-hover:text-[#087d8c]">
                       {item.title}
                     </h3>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#087d8c]">

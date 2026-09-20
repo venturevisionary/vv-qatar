@@ -23,6 +23,7 @@ import {
   getVisaServiceHighlights,
 } from "@/data/business-services";
 import { SafeImage } from "@/components/shared/safe-image";
+import { useIsClient } from "@/lib/use-is-client";
 
 type MenuCategoryId = "visa" | (typeof businessServiceCategories)[number]["id"];
 
@@ -62,7 +63,7 @@ type MenuItem = {
 
 export function ServicesNavMenu() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [activeCategory, setActiveCategory] = useState<MenuCategoryId>("business-setup");
   const [featuredHref, setFeaturedHref] = useState<string | null>(null);
   const [panelStyle, setPanelStyle] = useState<CSSProperties>({});
@@ -98,15 +99,15 @@ export function ServicesNavMenu() {
   const CategoryIcon = categoryIcons[activeCategory] ?? BriefcaseBusiness;
 
   useEffect(() => {
-    setMounted(true);
     return () => {
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
-  useEffect(() => {
-    setFeaturedHref(activeItems[0]?.href ?? null);
-  }, [activeCategory, activeItems]);
+  function selectCategory(id: MenuCategoryId) {
+    setActiveCategory(id);
+    setFeaturedHref(null);
+  }
 
   function updatePanelPosition() {
     const trigger = rootRef.current;
@@ -189,8 +190,8 @@ export function ServicesNavMenu() {
                       <button
                         key={category.id}
                         type="button"
-                        onMouseEnter={() => setActiveCategory(category.id)}
-                        onFocus={() => setActiveCategory(category.id)}
+                        onMouseEnter={() => selectCategory(category.id)}
+                        onFocus={() => selectCategory(category.id)}
                         className={`group flex w-full items-start gap-3 rounded-2xl px-3 py-2.5 text-left transition duration-200 ${
                           active
                             ? "bg-[#d4af37] text-[#073646] shadow-[0_12px_28px_rgba(212,175,55,0.28)]"

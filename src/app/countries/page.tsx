@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CountryDirectory } from "@/components/shared/country-directory";
@@ -46,19 +44,11 @@ export default async function CountriesPage({ searchParams }: CountriesPageProps
         heroImageAlt={page.heroAlt}
       >
         <div id="explore-countries">
-          <Suspense
-            fallback={
-              <div className="rounded-[2rem] border border-[#073646]/10 bg-white p-8 text-sm text-slate-500">
-                Loading destinations…
-              </div>
-            }
-          >
-            <CountryDirectory
-              countries={countries}
-              mode="countries"
-              initialContinent={params.continent ?? null}
-            />
-          </Suspense>
+          <CountryDirectory
+            countries={countries}
+            mode="countries"
+            initialContinent={params.continent ?? null}
+          />
         </div>
       </PageShell>
       <SiteFooter />

@@ -5,7 +5,7 @@ import type {
 import { cache } from "react";
 
 import { databaseOrFallback } from "@/lib/db-guard";
-import { DEFAULT_FALLBACK_IMAGE, resolveMediaUrl, serviceImageForIndex } from "@/lib/media";
+import { resolveMediaUrl, serviceImageForIndex } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import { parseBlogLinks } from "@/lib/blog-links";
@@ -615,7 +615,8 @@ export type BlogCardContent = BlogArticle;
 
 function estimateReadTime(content: string) {
   const words = stripHtml(content).split(/\s+/).filter(Boolean).length;
-  return `${Math.max(3, Math.ceil(words / 180))} min`;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
 }
 
 function mapBlogPost(
@@ -640,25 +641,22 @@ function mapBlogPost(
   const rawContent = post.content?.trim() ?? "";
   const contentLooksThin = stripHtml(rawContent).length < 400;
 
-  const rawCategory = post.category?.name ?? matched?.category ?? "Visa Consultancy";
+  const rawCategory = post.category?.name ?? matched?.category ?? "Visa Blog";
   const pillar = getBlogPillar(rawCategory);
   const category = pillar ? pillarLabel(pillar) : rawCategory;
+  const cover = post.coverImage?.trim() || null;
 
   return {
     title: post.title,
     slug: post.slug,
     category,
     excerpt: matched?.excerpt ?? excerptFromHtml(post.content),
-    image: resolveMediaUrl(
-      post.coverImage || matched?.image,
-      fallback[0]?.image ?? DEFAULT_FALLBACK_IMAGE
-    ),
+    // Admin cover is optional — never inject default / static fallback images
+    image: cover ? resolveMediaUrl(cover, cover) : null,
     region: regionTag ?? matched?.region ?? "Global",
-    readTime: matched?.readTime ?? estimateReadTime(post.content),
-    publishedAt:
-      (post.publishedAt ?? new Date()).toISOString().slice(0, 10) ||
-      matched?.publishedAt ||
-      new Date().toISOString().slice(0, 10),
+    // Always estimate from this CMS post's own content
+    readTime: estimateReadTime(rawContent),
+    publishedAt: (post.publishedAt ?? new Date()).toISOString().slice(0, 10),
     content: contentLooksThin ? (matched?.content ?? rawContent) : rawContent,
     takeaways: matched?.takeaways,
     links: (() => {
@@ -686,15 +684,7 @@ export const getBlogPosts = cache(async (): Promise<BlogArticle[]> => {
         orderBy: { publishedAt: "desc" },
       });
       // Only published CMS posts — never inject bundled/static demo articles.
-      return posts.map((post) =>
-        mapBlogPost(
-          {
-            ...post,
-            content: post.content.slice(0, 1600),
-          },
-          staticBlogArticles
-        )
-      );
+      return posts.map((post) => mapBlogPost(post, staticBlogArticles));
     },
     [],
     { skipIfCoolingDown: false, isolateFailure: true, timeoutMs: 12_000 }

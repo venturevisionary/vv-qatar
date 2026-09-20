@@ -268,14 +268,12 @@ async function buildReservePool(needed) {
 }
 
 export async function verifyLandmarks(landmarks) {
-  const images = landmarks.map(([, , , id], i) => landmarks[i]);
-  const urls = images.map(([, , source, id]) => buildUrl(source, id));
   const usedUrls = new Set();
   const duplicates = [];
   const broken = [];
 
   for (let i = 0; i < landmarks.length; i++) {
-    const [slug, label, source, id] = landmarks[i];
+    const [slug, , source, id] = landmarks[i];
     const url = buildUrl(source, id);
     if (usedUrls.has(url)) {
       duplicates.push({ slug, url });

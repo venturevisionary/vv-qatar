@@ -6,8 +6,8 @@ type PageShellProps = {
   eyebrow: string;
   title: string;
   description: string;
-  heroImage: string;
-  heroImageAlt: string;
+  heroImage?: string | null;
+  heroImageAlt?: string;
   heroVariant?: "default" | "article";
   children?: ReactNode;
 };
