@@ -1,6 +1,6 @@
 "use client";
 
-import { SafeImage } from "@/components/shared/safe-image";
+import { useState } from "react";
 
 type FlagBadgeProps = {
   src: string;
@@ -11,28 +11,44 @@ type FlagBadgeProps = {
 };
 
 const sizeClass = {
-  sm: "h-7 w-10",
-  md: "h-9 w-[3.25rem]",
-  lg: "h-11 w-16",
+  sm: "h-6 w-9",
+  md: "h-8 w-12",
+  lg: "h-10 w-[3.75rem]",
 } as const;
 
-/** Rectangular flag — circular crops hide most national flags. */
+/**
+ * Rectangular national flag badge.
+ * Uses a plain <img> (not next/image) so flags always paint inside
+ * hover mega-menus / portals — Next image fill often left blank tiles.
+ */
 export function FlagBadge({
   src,
   alt,
   size = "md",
   className = "",
 }: FlagBadgeProps) {
+  const [failed, setFailed] = useState(false);
+  const trimmed = src?.trim() ?? "";
+  const fallback = "https://flagcdn.com/w80/un.png";
+  const current = trimmed && !failed ? trimmed : fallback;
+
   return (
     <span
-      className={`relative inline-block shrink-0 overflow-hidden rounded-[0.35rem] border border-white/35 bg-[#0a2430] shadow-[0_6px_16px_rgba(0,0,0,0.35)] ring-1 ring-black/20 ${sizeClass[size]} ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[0.3rem] border border-white/55 bg-white shadow-[0_4px_14px_rgba(0,0,0,0.45)] ring-1 ring-black/20 ${sizeClass[size]} ${className}`}
+      title={alt || undefined}
     >
-      <SafeImage
-        src={src}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={current}
         alt={alt}
-        fill
-        sizes={size === "lg" ? "64px" : size === "md" ? "52px" : "40px"}
-        className="object-cover"
+        width={80}
+        height={53}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+        onError={() => {
+          if (current !== fallback) setFailed(true);
+        }}
       />
     </span>
   );

@@ -313,12 +313,11 @@ export function MobileCountriesSheet({
                             <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5dfa1] backdrop-blur-md">
                               Featured
                             </span>
-                            <div className="absolute right-3 top-3">
+                            <div className="absolute right-3 top-3 z-10">
                               <FlagBadge
                                 src={featuredCountry.flagImage}
-                                alt=""
-                                size="sm"
-                                className="shadow-lg ring-1 ring-white/30"
+                                alt={`${featuredCountry.name} flag`}
+                                size="md"
                               />
                             </div>
                           </div>
@@ -368,12 +367,11 @@ export function MobileCountriesSheet({
                               className="object-cover transition duration-500 group-active:scale-110"
                             />
                             <span className="absolute inset-0 bg-gradient-to-t from-[#041f29]/5 to-transparent" />
-                            <span className="absolute bottom-1.5 left-1.5">
+                            <span className="absolute bottom-1.5 left-1.5 z-10">
                               <FlagBadge
                                 src={country.flagImage}
-                                alt=""
+                                alt={`${country.name} flag`}
                                 size="sm"
-                                className="shadow ring-1 ring-white/25"
                               />
                             </span>
                           </div>

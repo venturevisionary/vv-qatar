@@ -22,7 +22,7 @@ export function PageShell({
   children,
 }: PageShellProps) {
   return (
-    <main className="brand-surface flex-1 text-[#073646]">
+    <main className="brand-surface min-w-0 flex-1 overflow-x-clip text-[#073646]">
       <PageHero
         eyebrow={eyebrow}
         title={title}

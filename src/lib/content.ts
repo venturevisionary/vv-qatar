@@ -5,7 +5,7 @@ import type {
 import { cache } from "react";
 
 import { databaseOrFallback } from "@/lib/db-guard";
-import { resolveMediaUrl, serviceImageForIndex } from "@/lib/media";
+import { isUsableImageUrl, resolveMediaUrl, serviceImageForIndex } from "@/lib/media";
 import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import { parseBlogLinks } from "@/lib/blog-links";
@@ -284,7 +284,9 @@ function mapCountry(country: DatabaseCountry): DirectoryCountry {
     latlng:
       allCountries.find((item) => item.slug === country.slug)?.latlng ?? [0, 0],
     flag: code.length === 2 ? flagFromCode(code) : "🌍",
-    flagImage: country.flagImage ?? "https://flagcdn.com/w160/un.png",
+    flagImage: isUsableImageUrl(country.flagImage)
+      ? country.flagImage.trim()
+      : `https://flagcdn.com/w160/${(code.length === 2 ? code : "un").toLowerCase()}.png`,
     image: hero.image,
     imageLabel: hero.label,
     overview: country.overview,
@@ -547,14 +549,27 @@ export const getTestimonials = cache(
 
 export const getSuccessStories = cache(
   async (
-    pillar?: "visa" | "business"
+    options?:
+      | "visa"
+      | "business"
+      | {
+          pillar?: "visa" | "business";
+          countrySlug?: string;
+        }
   ): Promise<SuccessStoryContent[]> => {
+    const opts =
+      typeof options === "string" ? { pillar: options } : (options ?? {});
+    const { pillar, countrySlug } = opts;
+
     return databaseOrFallback(
       async () => {
         const records = await prisma.successStory.findMany({
           where: {
             isPublished: true,
             ...(pillar ? { pillar } : {}),
+            ...(countrySlug
+              ? { country: { slug: countrySlug } }
+              : {}),
           },
           include: {
             country: {
@@ -562,18 +577,26 @@ export const getSuccessStories = cache(
                 name: true,
                 slug: true,
                 isoCode: true,
+                flagImage: true,
               },
             },
           },
           orderBy: { createdAt: "desc" },
         });
 
+        const filterStatic = (list: SuccessStoryContent[]) => {
+          let next = list;
+          if (pillar) {
+            next = next.filter((story) => (story.pillar ?? "visa") === pillar);
+          }
+          if (countrySlug) {
+            next = next.filter((story) => story.countrySlug === countrySlug);
+          }
+          return next;
+        };
+
         if (records.length === 0) {
-          return pillar
-            ? staticSuccessStories.filter(
-                (story) => (story.pillar ?? "visa") === pillar
-              )
-            : staticSuccessStories;
+          return filterStatic(staticSuccessStories);
         }
 
         return records.map((story) => {
@@ -582,6 +605,7 @@ export const getSuccessStories = cache(
           );
           const storyPillar =
             story.pillar === "business" ? "business" : "visa";
+          const code = story.country.isoCode?.toLowerCase();
 
           return {
             name: story.clientName,
@@ -590,6 +614,11 @@ export const getSuccessStories = cache(
             flag: story.country.isoCode
               ? flagFromCode(story.country.isoCode)
               : (fallback?.flag ?? "🌍"),
+            flagImage:
+              story.country.flagImage ||
+              (code
+                ? `https://flagcdn.com/w80/${code}.png`
+                : "https://flagcdn.com/w80/un.png"),
             visaType: story.visaType,
             title: story.title,
             story: story.story,
@@ -603,11 +632,16 @@ export const getSuccessStories = cache(
           };
         });
       },
-      pillar
-        ? staticSuccessStories.filter(
-            (story) => (story.pillar ?? "visa") === pillar
-          )
-        : staticSuccessStories
+      (() => {
+        let next = staticSuccessStories;
+        if (pillar) {
+          next = next.filter((story) => (story.pillar ?? "visa") === pillar);
+        }
+        if (countrySlug) {
+          next = next.filter((story) => story.countrySlug === countrySlug);
+        }
+        return next;
+      })()
     );
   }
 );

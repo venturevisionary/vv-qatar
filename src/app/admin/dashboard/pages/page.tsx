@@ -31,7 +31,7 @@ export default async function AdminPagesPage() {
         description="Edit page heroes and intro copy for public routes (home, services, blog…)."
       />
 
-      <AdminCreateFormCard title="Create page" endpoint="/api/admin/pages" fields={fields} />
+      <AdminCreateFormCard title="Create page" endpoint="/api/cms/pages" fields={fields} />
 
       <AdminPanel title="All pages">
         <div className="overflow-x-auto rounded-xl border border-[#073646]/10">
@@ -51,7 +51,7 @@ export default async function AdminPagesPage() {
                   <td className="px-4 py-3 text-xs text-slate-500">{page.slug}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
-                      endpoint="/api/admin/pages"
+                      endpoint="/api/cms/pages"
                       id={page.id}
                       published={page.isPublished}
                     />
@@ -59,7 +59,7 @@ export default async function AdminPagesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/pages"
+                        endpoint="/api/cms/pages"
                         id={page.id}
                         title={page.title}
                         fields={editFields}
@@ -72,7 +72,7 @@ export default async function AdminPagesPage() {
                           isPublished: page.isPublished,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/pages" id={page.id} />
+                      <DeleteButton endpoint="/api/cms/pages" id={page.id} />
                     </div>
                   </td>
                 </tr>

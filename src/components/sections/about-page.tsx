@@ -89,17 +89,17 @@ function FounderPortrait({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
 
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       <motion.div
-        className="absolute -inset-5 sm:-inset-6"
+        className="absolute -inset-2 sm:-inset-3"
         style={shouldReduceMotion ? undefined : { y: imageY }}
       >
         <motion.div
           className="relative h-full w-full"
-          initial={shouldReduceMotion ? false : { scale: 1.14, opacity: 0 }}
+          initial={shouldReduceMotion ? false : { scale: 1.06, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -107,7 +107,7 @@ function FounderPortrait({
           <motion.div
             className="relative h-full w-full"
             animate={
-              shouldReduceMotion ? undefined : { scale: [1, 1.05, 1] }
+              shouldReduceMotion ? undefined : { scale: [1, 1.025, 1] }
             }
             transition={
               shouldReduceMotion
@@ -124,7 +124,7 @@ function FounderPortrait({
               src={src}
               alt={alt}
               fill
-              className="object-cover object-[center_22%]"
+              className="object-cover object-[center_8%]"
               sizes="(max-width: 1024px) 100vw, 48vw"
               priority={false}
             />
@@ -224,11 +224,14 @@ export function AboutPageView({
   )}`;
 
   return (
-    <div className="brand-surface text-[#073646]">
+    <div className="brand-surface min-w-0 overflow-x-clip text-[#073646]">
       {/* Hero */}
-      <section ref={heroRef} className="hero-grid relative min-h-[72vh] overflow-hidden sm:min-h-[78vh]">
+      <section
+        ref={heroRef}
+        className="hero-grid relative -mt-[var(--site-header-height)] min-h-[calc(72vh+var(--site-header-height))] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)] sm:min-h-[calc(78vh+var(--site-header-height))]"
+      >
         <motion.div
-          className="absolute -inset-6"
+          className="absolute -inset-y-6 inset-x-0"
           style={
             shouldReduceMotion
               ? undefined

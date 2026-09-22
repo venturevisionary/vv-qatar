@@ -122,8 +122,8 @@ export function EmbassyDetailView({
   const details = getEmbassyData(country, embassy);
 
   return (
-    <div className="brand-surface text-[#073646]">
-      <section className="relative isolate overflow-hidden">
+    <div className="brand-surface min-w-0 overflow-x-clip text-[#073646]">
+      <section className="relative isolate -mt-[var(--site-header-height)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)]">
         <div className="absolute inset-0">
           <Image
             src={country.image}
@@ -137,7 +137,7 @@ export function EmbassyDetailView({
           <div className="mesh-overlay absolute inset-0 opacity-15" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-6 py-20 text-white lg:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-28">
           <Reveal eager>
             <div className="flex items-center gap-2 text-xs text-slate-200">
               <Link href="/" className="hover:text-white">

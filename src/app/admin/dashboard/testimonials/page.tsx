@@ -42,7 +42,7 @@ export default async function AdminTestimonialsPage() {
       <AdminCreateFormCard
         title="Add review"
         description="Business reviews appear on service detail pages in a carousel."
-        endpoint="/api/admin/testimonials"
+        endpoint="/api/cms/testimonials"
         fields={fields}
       />
 
@@ -68,7 +68,7 @@ export default async function AdminTestimonialsPage() {
                   <td className="max-w-md truncate px-4 py-3 text-slate-600">{item.message}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
-                      endpoint="/api/admin/testimonials"
+                      endpoint="/api/cms/testimonials"
                       id={item.id}
                       published={item.isPublished}
                     />
@@ -76,7 +76,7 @@ export default async function AdminTestimonialsPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/testimonials"
+                        endpoint="/api/cms/testimonials"
                         id={item.id}
                         title={item.clientName}
                         fields={fields}
@@ -90,7 +90,7 @@ export default async function AdminTestimonialsPage() {
                           isPublished: item.isPublished,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/testimonials" id={item.id} />
+                      <DeleteButton endpoint="/api/cms/testimonials" id={item.id} />
                     </div>
                   </td>
                 </tr>

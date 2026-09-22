@@ -13,10 +13,11 @@ import {
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
-import { getPageContent, getVisaTypes } from "@/lib/content";
+import { getPageContent, getSuccessStories, getVisaTypes } from "@/lib/content";
 
 const categoryIcons = {
   GraduationCap,
@@ -29,7 +30,7 @@ const categoryIcons = {
 } as const;
 
 export default async function VisaTypesPage() {
-  const [visaCategories, page] = await Promise.all([
+  const [visaCategories, page, visaStories] = await Promise.all([
     getVisaTypes(),
     getPageContent("visa-types", {
       eyebrow: "Visa Types",
@@ -39,6 +40,7 @@ export default async function VisaTypesPage() {
       heroImage: pageHeroes.visaTypes.image,
       heroAlt: pageHeroes.visaTypes.alt,
     }),
+    getSuccessStories("visa"),
   ]);
 
   return (
@@ -111,6 +113,13 @@ export default async function VisaTypesPage() {
           })}
         </div>
       </PageShell>
+      <SuccessStoriesGallery
+        stories={visaStories}
+        eyebrow="Visa Success Stories"
+        title="Families and travellers who moved with confidence."
+        description="Published visa stories from our admin desk — each linked to a destination country you can open anytime."
+        ctaLabel="Book a consultation"
+      />
       <SiteFooter />
     </>
   );

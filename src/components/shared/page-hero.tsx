@@ -37,7 +37,7 @@ function ArticleHero({
   imageAlt,
 }: Omit<PageHeroProps, "variant">) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#073646] text-white">
+    <section className="relative isolate -mt-[var(--site-header-height)] overflow-x-clip overflow-y-hidden bg-[#073646] pt-[var(--site-header-height)] text-white">
       {image ? (
         <div className="relative bg-[#052833]">
           <Image
@@ -48,7 +48,7 @@ function ArticleHero({
             height={1080}
             priority
             sizes="100vw"
-            className="mx-auto block h-auto w-full object-contain object-center"
+            className="mx-auto block h-auto w-full max-w-full object-contain object-center"
           />
         </div>
       ) : null}
@@ -89,13 +89,13 @@ function DefaultHero({
   return (
     <section
       ref={heroRef}
-      className="relative isolate min-h-[300px] overflow-hidden border-b border-white/10 text-white sm:min-h-[520px]"
+      className="relative isolate -mt-[var(--site-header-height)] min-h-[calc(300px+var(--site-header-height))] overflow-x-clip overflow-y-hidden border-b border-white/10 pt-[var(--site-header-height)] text-white sm:min-h-[calc(520px+var(--site-header-height))]"
     >
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute -inset-8"
+        className="absolute inset-0"
       >
         <motion.div
           style={
@@ -106,7 +106,7 @@ function DefaultHero({
                   scale: imageScale,
                 }
           }
-          className="absolute inset-0"
+          className="absolute -inset-y-6 inset-x-0"
         >
           <Image
             key={image}

@@ -4,6 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { AdminBlogCategoryField } from "@/components/admin/admin-blog-category-field";
+import {
+  AdminCountryPickerField,
+  type AdminCountryOption,
+} from "@/components/admin/admin-country-picker-field";
 import { AdminImageField } from "@/components/admin/admin-image-field";
 import { AdminLinksField } from "@/components/admin/admin-links-field";
 import { AdminRichTextEditor } from "@/components/admin/admin-rich-text-editor";
@@ -24,10 +28,12 @@ export type AdminField = {
     | "select"
     | "image"
     | "links"
-    | "blog-category";
+    | "blog-category"
+    | "country";
   placeholder?: string;
   required?: boolean;
   options?: Array<{ value: string; label: string }>;
+  countryOptions?: AdminCountryOption[];
 };
 
 type AdminResourceFormProps = {
@@ -60,7 +66,7 @@ function toFormValues(
     } else if (field.type === "blog-category") {
       values[field.name] =
         raw === null || raw === undefined || raw === ""
-          ? "Visa Blog"
+          ? "Student Visa"
           : String(raw);
     } else if (raw === null || raw === undefined) {
       values[field.name] = "";
@@ -168,9 +174,21 @@ function AdminResourceFormInner({
               key={field.name}
               label={field.label}
               required={field.required}
-              value={String(values[field.name] ?? "Visa Blog")}
+              value={String(values[field.name] ?? "Student Visa")}
               onChange={(categoryName) =>
                 setValues((prev) => ({ ...prev, [field.name]: categoryName }))
+              }
+            />
+          ) : field.type === "country" ? (
+            <AdminCountryPickerField
+              key={field.name}
+              label={field.label}
+              required={field.required}
+              placeholder={field.placeholder}
+              value={String(values[field.name] ?? "")}
+              options={field.countryOptions ?? []}
+              onChange={(countryId) =>
+                setValues((prev) => ({ ...prev, [field.name]: countryId }))
               }
             />
           ) : field.type === "image" ? (
@@ -341,7 +359,7 @@ export function AdminEditButton({
           title: post.title ?? "",
           coverImage: post.coverImage ?? "",
           content: post.content ?? "",
-          category: post.category?.name ?? "Visa Blog",
+          category: post.category?.name ?? "Student Visa",
           links: JSON.stringify(post.links ?? []),
           isPublished: Boolean(post.isPublished),
         });

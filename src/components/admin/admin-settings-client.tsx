@@ -168,7 +168,7 @@ export function AdminSettingsClient({
         setLoading(false);
         return;
       }
-      const res = await fetch("/api/admin/settings", {
+      const res = await fetch("/api/cms/settings", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ key: key.trim(), value }),

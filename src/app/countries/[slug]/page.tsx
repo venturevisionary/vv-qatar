@@ -8,7 +8,7 @@ import {
   getContinentId,
   getCountriesForContinent,
 } from "@/lib/continents";
-import { getCountries, getCountry, getGlobalContent } from "@/lib/content";
+import { getCountries, getCountry, getGlobalContent, getSuccessStories } from "@/lib/content";
 
 export default async function CountryDetailPage({
   params,
@@ -16,10 +16,11 @@ export default async function CountryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [country, countries, globalContent] = await Promise.all([
+  const [country, countries, globalContent, successStories] = await Promise.all([
     getCountry(slug),
     getCountries(),
     getGlobalContent(),
+    getSuccessStories({ countrySlug: slug }),
   ]);
 
   if (!country) {
@@ -46,6 +47,7 @@ export default async function CountryDetailPage({
         country={country}
         continent={continent}
         relatedCountries={relatedCountries}
+        successStories={successStories}
         contact={{
           whatsappNumber: globalContent.siteConfig.whatsappNumber,
           phoneNumber: globalContent.siteConfig.phoneNumber,

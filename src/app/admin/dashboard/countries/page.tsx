@@ -42,7 +42,7 @@ export default async function AdminCountriesPage() {
         description={`Sovereign / UN member states only (${countries.length} countries). Territories are excluded.`}
       />
 
-      <AdminCreateFormCard title="Add country" endpoint="/api/admin/countries" fields={fields} />
+      <AdminCreateFormCard title="Add country" endpoint="/api/cms/countries" fields={fields} />
 
       <AdminPanel title="All countries">
         <div className="overflow-x-auto rounded-xl border border-[#073646]/10">
@@ -62,7 +62,7 @@ export default async function AdminCountriesPage() {
                   <td className="px-4 py-3">{country.region || "—"}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
-                      endpoint="/api/admin/countries"
+                      endpoint="/api/cms/countries"
                       id={country.id}
                       published={country.isPopular}
                       publishField="isPopular"
@@ -73,7 +73,7 @@ export default async function AdminCountriesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/countries"
+                        endpoint="/api/cms/countries"
                         id={country.id}
                         title={country.name}
                         fields={fields}
@@ -90,7 +90,7 @@ export default async function AdminCountriesPage() {
                           isPopular: country.isPopular,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/countries" id={country.id} />
+                      <DeleteButton endpoint="/api/cms/countries" id={country.id} />
                     </div>
                   </td>
                 </tr>

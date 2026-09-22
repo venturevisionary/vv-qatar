@@ -51,7 +51,7 @@ export default async function AdminEmbassiesPage() {
 
       <AdminCreateFormCard
         title="Add embassy"
-        endpoint="/api/admin/embassies"
+        endpoint="/api/cms/embassies"
         fields={createFields}
       />
 
@@ -75,7 +75,7 @@ export default async function AdminEmbassiesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/embassies"
+                        endpoint="/api/cms/embassies"
                         id={embassy.id}
                         title={embassy.name}
                         fields={editFields}
@@ -89,7 +89,7 @@ export default async function AdminEmbassiesPage() {
                           workingHours: embassy.workingHours,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/embassies" id={embassy.id} />
+                      <DeleteButton endpoint="/api/cms/embassies" id={embassy.id} />
                     </div>
                   </td>
                 </tr>

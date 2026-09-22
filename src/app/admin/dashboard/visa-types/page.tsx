@@ -30,7 +30,7 @@ export default async function AdminVisaTypesPage() {
         description="Edit visa products shown across the site."
       />
 
-      <AdminCreateFormCard title="Add visa type" endpoint="/api/admin/visa-types" fields={fields} />
+      <AdminCreateFormCard title="Add visa type" endpoint="/api/cms/visa-types" fields={fields} />
 
       <AdminPanel title="All visa types">
         <div className="overflow-x-auto rounded-xl border border-[#073646]/10">
@@ -50,7 +50,7 @@ export default async function AdminVisaTypesPage() {
                   <td className="px-4 py-3">{visa.order}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
-                      endpoint="/api/admin/visa-types"
+                      endpoint="/api/cms/visa-types"
                       id={visa.id}
                       published={visa.isActive}
                       publishField="isActive"
@@ -61,7 +61,7 @@ export default async function AdminVisaTypesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/visa-types"
+                        endpoint="/api/cms/visa-types"
                         id={visa.id}
                         title={visa.name}
                         fields={fields}
@@ -76,7 +76,7 @@ export default async function AdminVisaTypesPage() {
                           isActive: visa.isActive,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/visa-types" id={visa.id} />
+                      <DeleteButton endpoint="/api/cms/visa-types" id={visa.id} />
                     </div>
                   </td>
                 </tr>

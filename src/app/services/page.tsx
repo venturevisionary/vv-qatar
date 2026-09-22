@@ -175,7 +175,7 @@ export default async function ServicesPage() {
         stories={businessStories}
         eyebrow="Business Success Stories"
         title="Founders who built with clarity in Qatar."
-        description="Company setup, PRO, and corporate journeys guided by Venture Visionary — customized from our admin desk."
+        description="Company setup, PRO, and corporate journeys from admin — each story linked to a country and shown on that destination page too."
         ctaLabel="Start your setup"
       />
       <SiteFooter />
