@@ -19,7 +19,8 @@ async function main() {
         count: stories.length,
         stories: stories.map((story) => ({
           name: story.clientName,
-          country: story.country.name,
+          country: story.country?.name ?? null,
+          service: story.serviceSlug,
           visa: story.visaType,
         })),
       },

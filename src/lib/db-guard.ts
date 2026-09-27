@@ -1,7 +1,8 @@
 import { prisma } from "@/lib/prisma";
 
-const PROBE_TIMEOUT_MS = 2_000;
-const QUERY_TIMEOUT_MS = 8_000;
+// Must exceed a cold connect (~2.5s) plus one round trip (~0.4s) to the Supabase pooler.
+const PROBE_TIMEOUT_MS = 6_000;
+const QUERY_TIMEOUT_MS = 12_000;
 const COOLDOWN_MS = 8_000;
 
 type DbState =

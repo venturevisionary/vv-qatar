@@ -12,7 +12,7 @@ export function getVisaServiceHighlights() {
         "Course selection guidance, application preparation, financial document review, and country-fit planning.",
       href: "/visa-types/student-visa",
       image:
-        "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=85",
+        "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=85",
     },
     {
       slug: "immigration-and-migration-support",

@@ -152,7 +152,7 @@ export async function HomePage() {
     getSiteSetting("premiumFeatures", fallbackPremiumFeatures),
     getSiteSetting("processTimeline", fallbackProcessTimeline),
     getTestimonials(),
-    getSuccessStories("visa"),
+    getSuccessStories(),
     getBlogPosts(),
     getSiteSetting("faqs", fallbackFaqs),
     getSiteSetting("homeHero", {
@@ -445,7 +445,7 @@ export async function HomePage() {
         stories={successStories}
         eyebrow="Our Success Stories"
         title="Real journeys. New destinations. Life-changing moments."
-        description="Meet some of the people who moved forward with a clear visa plan and dedicated guidance from our Doha team."
+        description="Visa approvals and business launches — meet some of the people who moved forward with clear guidance from our Doha team."
       />
 
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">

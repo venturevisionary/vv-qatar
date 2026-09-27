@@ -26,7 +26,7 @@ import {
   hasBlogCoverImage,
   type BlogPillarId,
 } from "@/lib/blog-categories";
-import { formatBlogReadTime } from "@/lib/blog-format";
+import { formatBlogPublishedDate } from "@/lib/blog-format";
 import { easeSoft } from "@/lib/motion";
 
 const pillarIcons: Record<BlogPillarId, LucideIcon> = {
@@ -186,7 +186,7 @@ export function MobileNewsSheet({
                         {article.title}
                       </p>
                       <p className="mt-1 truncate text-xs text-slate-400">
-                        {article.region} · {formatBlogReadTime(article.readTime)}
+                        {article.region} · {formatBlogPublishedDate(article.publishedAt)}
                       </p>
                     </div>
                     <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#d4af37]" />

@@ -42,7 +42,10 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const businessStories = await getSuccessStories("business");
+  const businessStories = await getSuccessStories({
+    pillar: "business",
+    serviceSlug: service.slug,
+  });
 
   const relatedServices = businessServices
     .filter((item) => item.category === service.category && item.slug !== service.slug)

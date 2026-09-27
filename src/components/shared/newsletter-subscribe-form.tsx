@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 import { showError, showSuccess } from "@/lib/sweetalert";
+import { trackLead } from "@/lib/tracking";
 
 type NewsletterSubscribeFormProps = {
   sourcePage?: string;
@@ -43,6 +44,7 @@ export function NewsletterSubscribeForm({
         return;
       }
 
+      if (!data.alreadySubscribed) trackLead("newsletter", { page: sourcePage });
       setEmail("");
       await showSuccess(
         data.alreadySubscribed ? "Already subscribed" : "Subscribed",

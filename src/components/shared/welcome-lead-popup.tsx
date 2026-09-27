@@ -15,6 +15,7 @@ import {
   welcomeVisaInterests,
 } from "@/data/welcome-popup";
 import { showError, showSuccess } from "@/lib/sweetalert";
+import { trackLead } from "@/lib/tracking";
 
 type PopupStatus = "idle" | "loading";
 
@@ -121,6 +122,7 @@ export function WelcomeLeadPopup() {
         return;
       }
 
+      trackLead("welcome_popup", { interest: form.interest });
       persistState("submitted");
       setOpen(false);
       setStatus("idle");

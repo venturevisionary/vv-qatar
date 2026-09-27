@@ -10,6 +10,7 @@ import { prisma } from "@/lib/prisma";
 import { excerptFromHtml, stripHtml } from "@/lib/html-text";
 import { parseBlogLinks } from "@/lib/blog-links";
 import { getBlogPillar, pillarLabel } from "@/lib/blog-categories";
+import { DEFAULT_BLOG_PUBLISHER } from "@/lib/blog-publishers";
 import { getCountryHeroImage } from "@/lib/country-images";
 import {
   allCountries,
@@ -40,6 +41,7 @@ import {
   successStories as staticSuccessStories,
   type SuccessStory as SuccessStoryContent,
 } from "@/data/success-stories";
+import { getBusinessService } from "@/data/business-services";
 import {
   getVisaCategory as getStaticVisaCategory,
   visaCategories as staticVisaCategories,
@@ -555,11 +557,26 @@ export const getSuccessStories = cache(
       | {
           pillar?: "visa" | "business";
           countrySlug?: string;
+          serviceSlug?: string;
         }
   ): Promise<SuccessStoryContent[]> => {
     const opts =
       typeof options === "string" ? { pillar: options } : (options ?? {});
-    const { pillar, countrySlug } = opts;
+    const { pillar, countrySlug, serviceSlug } = opts;
+
+    const filterStatic = (list: SuccessStoryContent[]) => {
+      let next = list;
+      if (pillar) {
+        next = next.filter((story) => (story.pillar ?? "visa") === pillar);
+      }
+      if (countrySlug) {
+        next = next.filter((story) => story.countrySlug === countrySlug);
+      }
+      if (serviceSlug) {
+        next = next.filter((story) => story.serviceSlug === serviceSlug);
+      }
+      return next;
+    };
 
     return databaseOrFallback(
       async () => {
@@ -570,6 +587,7 @@ export const getSuccessStories = cache(
             ...(countrySlug
               ? { country: { slug: countrySlug } }
               : {}),
+            ...(serviceSlug ? { serviceSlug } : {}),
           },
           include: {
             country: {
@@ -584,41 +602,38 @@ export const getSuccessStories = cache(
           orderBy: { createdAt: "desc" },
         });
 
-        const filterStatic = (list: SuccessStoryContent[]) => {
-          let next = list;
-          if (pillar) {
-            next = next.filter((story) => (story.pillar ?? "visa") === pillar);
-          }
-          if (countrySlug) {
-            next = next.filter((story) => story.countrySlug === countrySlug);
-          }
-          return next;
-        };
-
         if (records.length === 0) {
           return filterStatic(staticSuccessStories);
         }
 
-        return records.map((story) => {
-          const fallback = staticSuccessStories.find(
-            (item) => item.countrySlug === story.country.slug
-          );
+        return records.map((story): SuccessStoryContent => {
           const storyPillar =
             story.pillar === "business" ? "business" : "visa";
-          const code = story.country.isoCode?.toLowerCase();
+          const country = story.country;
+          const service = story.serviceSlug
+            ? getBusinessService(story.serviceSlug)
+            : undefined;
+          const fallback = staticSuccessStories.find((item) =>
+            country
+              ? item.countrySlug === country.slug
+              : item.serviceSlug === story.serviceSlug
+          );
+          const code = country?.isoCode?.toLowerCase();
 
           return {
             name: story.clientName,
-            destination: story.country.name,
-            countrySlug: story.country.slug,
-            flag: story.country.isoCode
-              ? flagFromCode(story.country.isoCode)
-              : (fallback?.flag ?? "🌍"),
-            flagImage:
-              story.country.flagImage ||
-              (code
-                ? `https://flagcdn.com/w80/${code}.png`
-                : "https://flagcdn.com/w80/un.png"),
+            destination: country?.name ?? service?.title ?? "Qatar",
+            countrySlug: country?.slug,
+            serviceSlug: country ? undefined : service?.slug,
+            flag: country?.isoCode
+              ? flagFromCode(country.isoCode)
+              : (fallback?.flag ?? "🇶🇦"),
+            flagImage: country
+              ? country.flagImage ||
+                (code
+                  ? `https://flagcdn.com/w80/${code}.png`
+                  : "https://flagcdn.com/w80/un.png")
+              : "https://flagcdn.com/w80/qa.png",
             visaType: story.visaType,
             title: story.title,
             story: story.story,
@@ -632,26 +647,11 @@ export const getSuccessStories = cache(
           };
         });
       },
-      (() => {
-        let next = staticSuccessStories;
-        if (pillar) {
-          next = next.filter((story) => (story.pillar ?? "visa") === pillar);
-        }
-        if (countrySlug) {
-          next = next.filter((story) => story.countrySlug === countrySlug);
-        }
-        return next;
-      })()
+      filterStatic(staticSuccessStories)
     );
   }
 );
 export type BlogCardContent = BlogArticle;
-
-function estimateReadTime(content: string) {
-  const words = stripHtml(content).split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.ceil(words / 200));
-  return `${minutes} min read`;
-}
 
 function mapBlogPost(
   post: {
@@ -662,6 +662,8 @@ function mapBlogPost(
     tags: string[];
     links?: unknown;
     publishedAt: Date | null;
+    publishedBy?: string | null;
+    createdAt: Date;
     category: { name: string } | null;
   },
   fallback: BlogArticle[]
@@ -688,9 +690,9 @@ function mapBlogPost(
     // Admin cover is optional — never inject default / static fallback images
     image: cover ? resolveMediaUrl(cover, cover) : null,
     region: regionTag ?? matched?.region ?? "Global",
-    // Always estimate from this CMS post's own content
-    readTime: estimateReadTime(rawContent),
-    publishedAt: (post.publishedAt ?? new Date()).toISOString().slice(0, 10),
+    // Full timestamp — formatted in Qatar time so late-night posts keep the right day.
+    publishedAt: (post.publishedAt ?? post.createdAt).toISOString(),
+    publishedBy: post.publishedBy || DEFAULT_BLOG_PUBLISHER,
     content: contentLooksThin ? (matched?.content ?? rawContent) : rawContent,
     takeaways: matched?.takeaways,
     links: (() => {
@@ -712,6 +714,8 @@ export const getBlogPosts = cache(async (): Promise<BlogArticle[]> => {
           tags: true,
           links: true,
           publishedAt: true,
+          publishedBy: true,
+          createdAt: true,
           content: true,
           category: { select: { name: true } },
         },

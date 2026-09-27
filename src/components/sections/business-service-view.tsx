@@ -551,7 +551,7 @@ export function BusinessServiceView({
           stories={successStories}
           eyebrow="Success Stories"
           title="Clients who moved forward with this kind of support."
-          description={`Real business consultancy journeys — published from admin and linked to destination countries. Showing stories relevant to ${service.title}.`}
+          description={`Real business consultancy journeys from clients who used our ${service.title} support.`}
           ctaLabel="Start your story"
         />
       ) : null}

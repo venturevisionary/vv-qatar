@@ -2,15 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock3, Globe2, Newspaper } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Globe2, Newspaper, UserRound } from "lucide-react";
 
 import { HoverLift, Reveal } from "@/components/shared/reveal";
 import type { BlogArticle } from "@/data/blog";
 import { hasBlogCoverImage } from "@/lib/blog-categories";
-import {
-  formatBlogPublishedDate,
-  formatBlogReadTime,
-} from "@/lib/blog-format";
+import { formatBlogPublishedDate } from "@/lib/blog-format";
 
 type NewsInsightsSectionProps = {
   articles: BlogArticle[];
@@ -90,13 +87,16 @@ export function NewsInsightsSection({ articles }: NewsInsightsSectionProps) {
                     {featured.excerpt}
                   </p>
                   <div className="flex items-center gap-4 text-sm text-slate-300">
-                    <span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays className="h-4 w-4" />
                       Published {formatBlogPublishedDate(featured.publishedAt)}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock3 className="h-4 w-4" />
-                      {formatBlogReadTime(featured.readTime)}
-                    </span>
+                    {featured.publishedBy ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <UserRound className="h-4 w-4" />
+                        By {featured.publishedBy}
+                      </span>
+                    ) : null}
                   </div>
                 </div>
               </Link>
@@ -139,9 +139,9 @@ export function NewsInsightsSection({ articles }: NewsInsightsSectionProps) {
                       </h3>
                       <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
                         <span>
-                          {formatBlogPublishedDate(article.publishedAt)}
+                          Published {formatBlogPublishedDate(article.publishedAt)}
                         </span>
-                        <span>{formatBlogReadTime(article.readTime)}</span>
+                        {article.publishedBy ? <span>By {article.publishedBy}</span> : null}
                       </div>
                     </div>
                   </Link>

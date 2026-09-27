@@ -4,7 +4,7 @@ import { Pool } from "pg";
 
 import { requireServerEnv } from "@/lib/env";
 
-const POOL_VERSION = 4;
+const POOL_VERSION = 5;
 
 const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient;
@@ -46,9 +46,9 @@ const pool =
     connectionString,
     // Transaction pooler can handle more short-lived clients than session mode.
     max: 8,
-    idleTimeoutMillis: 10_000,
-    // Fail fast when the pool is saturated or the network is unreachable.
-    connectionTimeoutMillis: 3_000,
+    // A fresh TLS connection to the Sydney pooler takes ~1.7–2.5s, so keep warm ones around.
+    idleTimeoutMillis: 60_000,
+    connectionTimeoutMillis: 10_000,
     allowExitOnIdle: true,
   });
 

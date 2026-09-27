@@ -8,6 +8,7 @@ import {
   getBlogPillar,
   normalizeBlogCategoryName,
 } from "@/lib/blog-categories";
+import { BLOG_PUBLISHERS, DEFAULT_BLOG_PUBLISHER } from "@/lib/blog-publishers";
 import { prisma } from "@/lib/prisma";
 
 export default async function AdminBlogPage() {
@@ -32,6 +33,7 @@ export default async function AdminBlogPage() {
       slug: true,
       coverImage: true,
       isPublished: true,
+      publishedBy: true,
       links: true,
       category: { select: { name: true } },
     },
@@ -54,6 +56,14 @@ export default async function AdminBlogPage() {
     },
     { name: "content", label: "Content", type: "richtext" as const, required: true },
     { name: "links", label: "Useful links", type: "links" as const },
+    {
+      name: "publishedBy",
+      label: "Published by",
+      type: "select" as const,
+      required: true,
+      defaultValue: DEFAULT_BLOG_PUBLISHER,
+      options: BLOG_PUBLISHERS.map((option) => ({ value: option, label: option })),
+    },
     { name: "isPublished", label: "Published", type: "checkbox" as const },
   ];
 
@@ -79,6 +89,7 @@ export default async function AdminBlogPage() {
               <tr>
                 <th className="px-4 py-3">Title</th>
                 <th className="px-4 py-3">Category</th>
+                <th className="px-4 py-3">Published by</th>
                 <th className="px-4 py-3">Cover</th>
                 <th className="px-4 py-3">Slug</th>
                 <th className="px-4 py-3">Status</th>
@@ -107,6 +118,9 @@ export default async function AdminBlogPage() {
                         {categoryName}
                       </span>
                     </td>
+                    <td className="px-4 py-3 text-xs font-medium text-[#073646]">
+                      {post.publishedBy || DEFAULT_BLOG_PUBLISHER}
+                    </td>
                     <td className="px-4 py-3 text-xs text-slate-500">
                       {post.coverImage ? "Yes" : "None"}
                     </td>
@@ -134,6 +148,7 @@ export default async function AdminBlogPage() {
                                 : categoryName,
                             coverImage: post.coverImage ?? "",
                             links: JSON.stringify(post.links ?? []),
+                            publishedBy: post.publishedBy || DEFAULT_BLOG_PUBLISHER,
                             isPublished: post.isPublished,
                           }}
                         />
@@ -145,7 +160,7 @@ export default async function AdminBlogPage() {
               })}
               {posts.length === 0 && (
                 <tr>
-                  <td className="px-4 py-6 text-slate-500" colSpan={6}>
+                  <td className="px-4 py-6 text-slate-500" colSpan={7}>
                     No blog posts yet.
                   </td>
                 </tr>

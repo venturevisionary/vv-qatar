@@ -39,14 +39,12 @@ export function AdminCountryPickerField({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return options.slice(0, 80);
-    return options
-      .filter(
-        (item) =>
-          item.label.toLowerCase().includes(q) ||
-          (item.region ?? "").toLowerCase().includes(q)
-      )
-      .slice(0, 80);
+    if (!q) return options;
+    return options.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        (item.region ?? "").toLowerCase().includes(q)
+    );
   }, [options, query]);
 
   function choose(id: string) {

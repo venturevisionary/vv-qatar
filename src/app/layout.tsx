@@ -3,6 +3,7 @@ import { Alice, Berkshire_Swash, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 import { FloatingWhatsAppButton } from "@/components/shared/floating-whatsapp-button";
+import { TrackingNoscript, TrackingScripts } from "@/components/shared/tracking-scripts";
 import { WelcomeLeadPopup } from "@/components/shared/welcome-lead-popup";
 import { siteConfig } from "@/data/site";
 
@@ -103,9 +104,11 @@ export default function RootLayout({
       className={`${displayFont.variable} ${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full min-w-0 flex-col overflow-x-clip bg-[var(--background)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">
+        <TrackingNoscript />
         {children}
         <WelcomeLeadPopup />
         <FloatingWhatsAppButton />
+        <TrackingScripts />
       </body>
     </html>
   );

@@ -13,6 +13,7 @@ import {
   LogOut,
   MessageSquareQuote,
   Newspaper,
+  Radar,
   Settings,
   Shield,
   Sparkles,
@@ -32,6 +33,7 @@ const nav = [
   { href: "/admin/dashboard/countries", label: "Countries", icon: Globe2 },
   { href: "/admin/dashboard/embassies", label: "Embassies", icon: Building2 },
   { href: "/admin/dashboard/pages", label: "Pages", icon: Flag },
+  { href: "/admin/dashboard/tracking", label: "Tracking & Pixels", icon: Radar },
   { href: "/admin/dashboard/settings", label: "Settings", icon: Settings },
   { href: "/admin/dashboard/admins", label: "Admins", icon: Shield },
 ];

@@ -2,6 +2,11 @@ import { DeleteButton, TogglePublishButton } from "@/components/admin/admin-acti
 import { AdminCreateFormCard } from "@/components/admin/admin-create-form-card";
 import { AdminEditButton } from "@/components/admin/admin-resource-form";
 import { AdminPageHeader, AdminPanel } from "@/components/admin/admin-ui";
+import {
+  businessServiceCategories,
+  businessServices,
+  getBusinessService,
+} from "@/data/business-services";
 import { requireAdminSession } from "@/lib/admin-session";
 import { prisma } from "@/lib/prisma";
 
@@ -36,6 +41,16 @@ export default async function AdminSuccessStoriesPage() {
         : "https://flagcdn.com/w80/un.png"),
   }));
 
+  const serviceOptions = businessServiceCategories.flatMap((category) =>
+    businessServices
+      .filter((service) => service.category === category.id)
+      .map((service) => ({
+        value: service.slug,
+        label: service.title,
+        group: category.label,
+      }))
+  );
+
   const fields = [
     { name: "clientName", label: "Client name", required: true },
     {
@@ -43,6 +58,7 @@ export default async function AdminSuccessStoriesPage() {
       label: "Category",
       type: "select" as const,
       required: true,
+      defaultValue: "visa",
       options: [
         { value: "visa", label: "Visa Consultancy" },
         { value: "business", label: "Business Consultancy" },
@@ -67,6 +83,16 @@ export default async function AdminSuccessStoriesPage() {
       required: true,
       placeholder: "Search Canada, UK, Qatar…",
       countryOptions,
+      showWhen: { field: "pillar", equals: "visa" },
+    },
+    {
+      name: "serviceSlug",
+      label: "Business service",
+      type: "select" as const,
+      required: true,
+      placeholder: "Select a business service…",
+      options: serviceOptions,
+      showWhen: { field: "pillar", equals: "business" },
     },
     { name: "image", label: "Client / story image", type: "image" as const },
     {
@@ -82,12 +108,12 @@ export default async function AdminSuccessStoriesPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Success Stories"
-        description="Attach each story to a country — published stories appear on that country page, Services galleries, and the homepage."
+        description="Visa stories link to a destination country; business stories link to a business service. Published stories also appear on the homepage."
       />
 
       <AdminCreateFormCard
         title="Add success story"
-        description="Pick the destination country with the flag picker, choose Visa or Business, then publish."
+        description="Choose Visa Consultancy to pick the destination country, or Business Consultancy to pick the service page it should appear under."
         endpoint="/api/cms/success-stories"
         fields={fields}
       />
@@ -99,7 +125,7 @@ export default async function AdminSuccessStoriesPage() {
               <tr>
                 <th className="px-4 py-3">Client</th>
                 <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Country</th>
+                <th className="px-4 py-3">Country / Service</th>
                 <th className="px-4 py-3">Outcome</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Actions</th>
@@ -120,7 +146,13 @@ export default async function AdminSuccessStoriesPage() {
                       {story.pillar === "business" ? "Business" : "Visa"}
                     </span>
                   </td>
-                  <td className="px-4 py-3">{story.country.name}</td>
+                  <td className="px-4 py-3">
+                    {story.pillar === "business"
+                      ? (story.serviceSlug &&
+                          getBusinessService(story.serviceSlug)?.title) ||
+                        "—"
+                      : story.country?.name || "—"}
+                  </td>
                   <td className="px-4 py-3">{story.visaType}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
@@ -142,7 +174,8 @@ export default async function AdminSuccessStoriesPage() {
                           badgeLabel: story.badgeLabel ?? "",
                           visaType: story.visaType,
                           title: story.title,
-                          countryId: story.countryId,
+                          countryId: story.countryId ?? "",
+                          serviceSlug: story.serviceSlug ?? "",
                           image: story.image,
                           story: story.story,
                           isPublished: story.isPublished,

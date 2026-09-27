@@ -9,6 +9,7 @@ import {
   normalizeBlogCategoryName,
 } from "@/lib/blog-categories";
 import { parseBlogLinks } from "@/lib/blog-links";
+import { normalizeBlogPublisher } from "@/lib/blog-publishers";
 import { prisma } from "@/lib/prisma";
 
 function revalidateBlog(slug?: string | null) {
@@ -82,6 +83,7 @@ export async function GET(request: Request) {
       slug: true,
       coverImage: true,
       isPublished: true,
+      publishedBy: true,
       links: true,
       updatedAt: true,
       category: { select: { id: true, name: true, slug: true } },
@@ -136,6 +138,7 @@ export async function POST(request: Request) {
       links: parseBlogLinks(body.links),
       isPublished: Boolean(body.isPublished),
       publishedAt: body.isPublished ? new Date() : null,
+      publishedBy: normalizeBlogPublisher(body.publishedBy),
       authorId: auth.session?.user.id,
       categoryId,
     },
@@ -157,7 +160,16 @@ export async function PATCH(request: Request) {
   const data: Record<string, unknown> = {};
   if (typeof body.isPublished === "boolean") {
     data.isPublished = body.isPublished;
-    data.publishedAt = body.isPublished ? new Date() : null;
+    // Keep the original publish date when an already-live post is edited.
+    const existing = await prisma.blogPost.findUnique({
+      where: { id },
+      select: { isPublished: true, publishedAt: true },
+    });
+    if (body.isPublished && !(existing?.isPublished && existing.publishedAt)) {
+      data.publishedAt = new Date();
+    } else if (!body.isPublished) {
+      data.publishedAt = null;
+    }
   }
   if (typeof body.title === "string") data.title = body.title.trim();
   if (typeof body.content === "string") data.content = body.content.trim();
@@ -165,6 +177,9 @@ export async function PATCH(request: Request) {
     data.coverImage = body.coverImage.trim() || null;
   }
   if (body.links !== undefined) data.links = parseBlogLinks(body.links);
+  if (body.publishedBy !== undefined) {
+    data.publishedBy = normalizeBlogPublisher(body.publishedBy);
+  }
 
   if (body.category !== undefined || body.categoryName !== undefined) {
     const categoryName = normalizeBlogCategoryName(

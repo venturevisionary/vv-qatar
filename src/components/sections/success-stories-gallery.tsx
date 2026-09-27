@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Briefcase, MapPin, ShieldCheck } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { FlagBadge } from "@/components/shared/flag-badge";
@@ -22,10 +22,17 @@ type SuccessStoriesGalleryProps = {
 
 function resolveFlagImage(story: SuccessStory) {
   if (story.flagImage) return story.flagImage;
+  if (!story.countrySlug) return "https://flagcdn.com/w80/qa.png";
   return (
     allCountries.find((country) => country.slug === story.countrySlug)
       ?.flagImage || "https://flagcdn.com/w80/un.png"
   );
+}
+
+function storyHref(story: SuccessStory) {
+  if (story.serviceSlug) return `/services/${story.serviceSlug}`;
+  if (story.countrySlug) return `/countries/${story.countrySlug}`;
+  return story.pillar === "business" ? "/services" : "/countries";
 }
 
 function StoryCard({ story }: { story: SuccessStory }) {
@@ -34,9 +41,10 @@ function StoryCard({ story }: { story: SuccessStory }) {
     story.badgeLabel ||
     (story.pillar === "business" ? "Setup complete" : "Visa approved");
   const flagSrc = resolveFlagImage(story);
+  const PlaceIcon = story.serviceSlug ? Briefcase : MapPin;
 
   return (
-    <Link href={`/countries/${story.countrySlug}`} className="block">
+    <Link href={storyHref(story)} className="block">
       <motion.article
         className="success-story-card group relative h-[280px] w-[200px] shrink-0 overflow-hidden rounded-[1.25rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px] sm:rounded-[2rem]"
         whileHover={
@@ -71,8 +79,8 @@ function StoryCard({ story }: { story: SuccessStory }) {
         </div>
         <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-6">
           <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#087d8c] px-2.5 py-1 text-[10px] font-semibold text-white sm:mb-3 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
-            <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            {story.destination}
+            <PlaceIcon className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+            <span className="line-clamp-1">{story.destination}</span>
           </div>
           <h3 className="font-heading text-lg text-white sm:text-2xl">
             {story.name}
@@ -107,7 +115,7 @@ function StoryTrack({
       >
         {repeatedStories.map((story, index) => (
           <div
-            key={`${story.name}-${story.countrySlug}-${index}`}
+            key={`${story.name}-${story.countrySlug ?? story.serviceSlug}-${index}`}
             aria-hidden={index >= stories.length}
           >
             <StoryCard story={story} />

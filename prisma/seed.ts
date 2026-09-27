@@ -478,17 +478,27 @@ async function main() {
 
   await Promise.all(
     successStories.map((story) => {
-      const country = countriesBySlug.get(story.countrySlug);
+      const country = story.countrySlug
+        ? countriesBySlug.get(story.countrySlug)
+        : undefined;
+      const serviceSlug = story.serviceSlug ?? null;
 
-      if (!country) {
+      if (!country && !serviceSlug) {
         return Promise.resolve();
       }
+
+      const link = {
+        pillar: story.pillar ?? "visa",
+        badgeLabel: story.badgeLabel ?? null,
+        countryId: country?.id ?? null,
+        serviceSlug: country ? null : serviceSlug,
+      };
 
       return prisma.successStory.upsert({
         where: { id: `seed-story-${toSlug(story.name)}` },
         update: {
           clientName: story.name,
-          countryId: country.id,
+          ...link,
           visaType: story.visaType,
           title: story.title,
           story: story.story,
@@ -498,7 +508,7 @@ async function main() {
         create: {
           id: `seed-story-${toSlug(story.name)}`,
           clientName: story.name,
-          countryId: country.id,
+          ...link,
           visaType: story.visaType,
           title: story.title,
           story: story.story,

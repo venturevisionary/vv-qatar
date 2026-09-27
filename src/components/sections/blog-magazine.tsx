@@ -13,22 +13,20 @@ import {
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
-  Clock3,
+  CalendarDays,
   Globe2,
   Lightbulb,
   Newspaper,
   Plane,
   Sparkles,
+  UserRound,
 } from "lucide-react";
 
 import { Reveal } from "@/components/shared/reveal";
 import { NewsletterSubscribeForm } from "@/components/shared/newsletter-subscribe-form";
 import { TypewriterText } from "@/components/shared/typewriter-text";
 import type { BlogArticle } from "@/data/blog";
-import {
-  formatBlogPublishedDate,
-  formatBlogReadTime,
-} from "@/lib/blog-format";
+import { formatBlogPublishedDate } from "@/lib/blog-format";
 import {
   blogFilterChips,
   filterArticlesByPillar,
@@ -180,11 +178,16 @@ export function BlogMagazine({
             </h2>
             <p className="text-base leading-7 text-slate-300">{featured.excerpt}</p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-slate-400">
-              <span>Published {formatBlogPublishedDate(featured.publishedAt)}</span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock3 className="h-4 w-4" />
-                {formatBlogReadTime(featured.readTime)}
+                <CalendarDays className="h-4 w-4" />
+                Published {formatBlogPublishedDate(featured.publishedAt)}
               </span>
+              {featured.publishedBy ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <UserRound className="h-4 w-4" />
+                  By <span className="font-semibold text-slate-200">{featured.publishedBy}</span>
+                </span>
+              ) : null}
             </div>
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d4af37]/55 bg-transparent px-5 py-3 text-sm font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37]/15">
               Read full briefing
@@ -246,10 +249,6 @@ export function BlogMagazine({
                         <Globe2 className="h-3.5 w-3.5" />
                         {article.region}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-slate-500 normal-case tracking-normal">
-                        <Clock3 className="h-3.5 w-3.5" />
-                        {formatBlogReadTime(article.readTime)}
-                      </span>
                     </div>
                     <h3 className="mt-3 font-heading text-2xl leading-snug text-[#073646] group-hover:text-[#087d8c]">
                       {article.title}
@@ -259,7 +258,15 @@ export function BlogMagazine({
                     </p>
                     <div className="mt-5 flex items-center justify-between border-t border-[#073646]/8 pt-4 text-sm">
                       <span className="text-slate-500">
-                        Published {formatBlogPublishedDate(article.publishedAt)}
+                        {formatBlogPublishedDate(article.publishedAt)}
+                        {article.publishedBy ? (
+                          <>
+                            {" · "}
+                            <span className="font-semibold text-[#073646]">
+                              {article.publishedBy}
+                            </span>
+                          </>
+                        ) : null}
                       </span>
                       <span className="inline-flex items-center gap-1 font-semibold text-[#087d8c]">
                         Read briefing

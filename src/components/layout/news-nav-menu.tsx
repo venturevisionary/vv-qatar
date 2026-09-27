@@ -22,7 +22,7 @@ import {
   hasBlogCoverImage,
   type BlogPillarId,
 } from "@/lib/blog-categories";
-import { formatBlogReadTime } from "@/lib/blog-format";
+import { formatBlogPublishedDate } from "@/lib/blog-format";
 import { easeSoft } from "@/lib/motion";
 import { useIsClient } from "@/lib/use-is-client";
 
@@ -255,7 +255,7 @@ export function NewsNavMenu({ articles = [] }: NewsNavMenuProps) {
                                   {article.title}
                                 </p>
                                 <p className="mt-1 truncate text-[11px] text-slate-400">
-                                  {article.region} · {formatBlogReadTime(article.readTime)}
+                                  {article.region} · {formatBlogPublishedDate(article.publishedAt)}
                                 </p>
                               </div>
                             </Link>
