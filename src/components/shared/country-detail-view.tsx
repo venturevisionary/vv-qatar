@@ -16,6 +16,7 @@ import { CountryImageCard } from "@/components/shared/country-image-card";
 import { FlagBadge } from "@/components/shared/flag-badge";
 import { QuickIntakeForm } from "@/components/shared/quick-intake-form";
 import { Reveal } from "@/components/shared/reveal";
+import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
 import {
   CONTINENT_META,
   countriesHrefForContinent,
@@ -23,6 +24,7 @@ import {
 } from "@/lib/continents";
 import type { DirectoryCountry } from "@/lib/countries";
 import { isWikimediaImage } from "@/lib/country-images";
+import type { SuccessStory } from "@/data/success-stories";
 
 type RelatedCountry = Pick<
   DirectoryCountry,
@@ -37,6 +39,7 @@ type CountryDetailViewProps = {
   };
   continent?: ContinentId | null;
   relatedCountries?: RelatedCountry[];
+  successStories?: SuccessStory[];
 };
 
 function getCountryVisaContent(country: DirectoryCountry) {
@@ -155,6 +158,7 @@ export function CountryDetailView({
   contact,
   continent = null,
   relatedCountries = [],
+  successStories = [],
 }: CountryDetailViewProps) {
   const content = getCountryVisaContent(country);
   const [audience, setAudience] = useState<"resident" | "citizen">("resident");
@@ -167,9 +171,9 @@ export function CountryDetailView({
   const continentHref = countriesHrefForContinent(continent);
 
   return (
-    <div className="brand-surface text-[#073646]">
+    <div className="brand-surface min-w-0 overflow-x-clip text-[#073646]">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden">
+      <section className="relative isolate -mt-[var(--site-header-height)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)]">
         <div className="absolute inset-0">
           <Image
             src={country.image}
@@ -184,7 +188,7 @@ export function CountryDetailView({
           <div className="mesh-overlay absolute inset-0 opacity-20" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-16 text-white lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 text-white sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
           <Reveal eager>
             <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
               <Link href="/" className="hover:text-white">
@@ -472,6 +476,19 @@ export function CountryDetailView({
             </div>
           </div>
         </Reveal>
+
+        {successStories.length > 0 ? (
+          <div className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-x-clip">
+            <SuccessStoriesGallery
+              stories={successStories}
+              eyebrow={`${country.name} Success Stories`}
+              title={`Clients who moved forward with ${country.name}.`}
+              description={`Real journeys tied to ${country.name} from our admin desk — the same stories you publish for this destination.`}
+              ctaHref="/contact"
+              ctaLabel="Start your story"
+            />
+          </div>
+        ) : null}
 
         {relatedCountries.length > 0 ? (
           <Reveal delay={0.15}>

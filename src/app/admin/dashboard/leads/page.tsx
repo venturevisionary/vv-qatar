@@ -49,7 +49,7 @@ export default async function AdminLeadsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <DeleteButton
-                      endpoint="/api/admin/leads?kind=newsletter"
+                      endpoint="/api/cms/leads?kind=newsletter"
                       id={item.id}
                     />
                   </td>
@@ -94,7 +94,7 @@ export default async function AdminLeadsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <DeleteButton
-                      endpoint={`/api/admin/leads?kind=contact`}
+                      endpoint={`/api/cms/leads?kind=contact`}
                       id={item.id}
                     />
                   </td>
@@ -143,7 +143,7 @@ export default async function AdminLeadsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <DeleteButton
-                      endpoint={`/api/admin/leads?kind=eligibility`}
+                      endpoint={`/api/cms/leads?kind=eligibility`}
                       id={item.id}
                     />
                   </td>
@@ -190,7 +190,7 @@ export default async function AdminLeadsPage() {
                   </td>
                   <td className="px-4 py-3">
                     <DeleteButton
-                      endpoint={`/api/admin/leads?kind=callback`}
+                      endpoint={`/api/cms/leads?kind=callback`}
                       id={item.id}
                     />
                   </td>

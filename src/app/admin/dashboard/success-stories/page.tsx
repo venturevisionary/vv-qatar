@@ -15,11 +15,27 @@ export default async function AdminSuccessStoriesPage() {
     }),
     prisma.country.findMany({
       orderBy: { name: "asc" },
-      select: { id: true, name: true },
+      select: {
+        id: true,
+        name: true,
+        isoCode: true,
+        region: true,
+        flagImage: true,
+      },
     }),
   ]);
 
-  const countryOptions = countries.map((c) => ({ value: c.id, label: c.name }));
+  const countryOptions = countries.map((c) => ({
+    value: c.id,
+    label: c.name,
+    region: c.region ?? undefined,
+    flagImage:
+      c.flagImage ||
+      (c.isoCode
+        ? `https://flagcdn.com/w80/${c.isoCode.toLowerCase()}.png`
+        : "https://flagcdn.com/w80/un.png"),
+  }));
+
   const fields = [
     { name: "clientName", label: "Client name", required: true },
     {
@@ -46,13 +62,19 @@ export default async function AdminSuccessStoriesPage() {
     { name: "title", label: "Story title", required: true },
     {
       name: "countryId",
-      label: "Country / location",
-      type: "select" as const,
+      label: "Destination country",
+      type: "country" as const,
       required: true,
-      options: countryOptions,
+      placeholder: "Search Canada, UK, Qatar…",
+      countryOptions,
     },
     { name: "image", label: "Client / story image", type: "image" as const },
-    { name: "story", label: "Short story", type: "richtext" as const, required: true },
+    {
+      name: "story",
+      label: "Short story",
+      type: "richtext" as const,
+      required: true,
+    },
     { name: "isPublished", label: "Published", type: "checkbox" as const },
   ];
 
@@ -60,13 +82,13 @@ export default async function AdminSuccessStoriesPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Success Stories"
-        description="Post Visa or Business consultancy stories with custom names, badge text, and photos for the homepage gallery."
+        description="Attach each story to a country — published stories appear on that country page, Services galleries, and the homepage."
       />
 
       <AdminCreateFormCard
         title="Add success story"
-        description="Pick Visa or Business, customize the badge, and publish when ready."
-        endpoint="/api/admin/success-stories"
+        description="Pick the destination country with the flag picker, choose Visa or Business, then publish."
+        endpoint="/api/cms/success-stories"
         fields={fields}
       />
 
@@ -102,7 +124,7 @@ export default async function AdminSuccessStoriesPage() {
                   <td className="px-4 py-3">{story.visaType}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
-                      endpoint="/api/admin/success-stories"
+                      endpoint="/api/cms/success-stories"
                       id={story.id}
                       published={story.isPublished}
                     />
@@ -110,7 +132,7 @@ export default async function AdminSuccessStoriesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/success-stories"
+                        endpoint="/api/cms/success-stories"
                         id={story.id}
                         title={story.clientName}
                         fields={fields}
@@ -126,7 +148,10 @@ export default async function AdminSuccessStoriesPage() {
                           isPublished: story.isPublished,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/success-stories" id={story.id} />
+                      <DeleteButton
+                        endpoint="/api/cms/success-stories"
+                        id={story.id}
+                      />
                     </div>
                   </td>
                 </tr>

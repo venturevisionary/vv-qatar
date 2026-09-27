@@ -38,7 +38,7 @@ export function AdminCreateForm() {
   } | null>(null);
 
   useEffect(() => {
-    fetch("/api/admin/create")
+    fetch("/api/cms/create")
       .then((r) => r.json())
       .then((d) =>
         setStatus({
@@ -63,7 +63,7 @@ export function AdminCreateForm() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/create", {
+      const res = await fetch("/api/cms/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

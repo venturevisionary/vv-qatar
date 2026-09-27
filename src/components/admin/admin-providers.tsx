@@ -5,6 +5,6 @@ import type { ReactNode } from "react";
 
 export function AdminProviders({ children }: { children: ReactNode }) {
   return (
-    <SessionProvider basePath="/api/admin/auth">{children}</SessionProvider>
+    <SessionProvider basePath="/api/auth">{children}</SessionProvider>
   );
 }

@@ -5,8 +5,10 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, MapPin, ShieldCheck } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { FlagBadge } from "@/components/shared/flag-badge";
 import { FloatOrb, HoverLift, Reveal } from "@/components/shared/reveal";
 import type { SuccessStory } from "@/data/success-stories";
+import { allCountries } from "@/lib/countries";
 import { easeSoft } from "@/lib/motion";
 
 type SuccessStoriesGalleryProps = {
@@ -18,52 +20,72 @@ type SuccessStoriesGalleryProps = {
   ctaLabel?: string;
 };
 
+function resolveFlagImage(story: SuccessStory) {
+  if (story.flagImage) return story.flagImage;
+  return (
+    allCountries.find((country) => country.slug === story.countrySlug)
+      ?.flagImage || "https://flagcdn.com/w80/un.png"
+  );
+}
+
 function StoryCard({ story }: { story: SuccessStory }) {
   const shouldReduceMotion = useReducedMotion();
   const badge =
     story.badgeLabel ||
     (story.pillar === "business" ? "Setup complete" : "Visa approved");
+  const flagSrc = resolveFlagImage(story);
 
   return (
-    <motion.article
-      className="success-story-card group relative h-[280px] w-[200px] shrink-0 overflow-hidden rounded-[1.25rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px] sm:rounded-[2rem]"
-      whileHover={
-        shouldReduceMotion
-          ? undefined
-          : { y: -8, scale: 1.02, transition: { duration: 0.35, ease: easeSoft } }
-      }
-    >
-      <Image
-        src={story.image}
-        alt={`${story.name}, ${story.destination}`}
-        fill
-        sizes="(max-width: 640px) 200px, 320px"
-        className="object-cover transition duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#031c24] via-[#031c24]/3 to-transparent" />
-      <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3 sm:gap-3 sm:p-5">
-        <span className="inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full border border-white/20 bg-[#031c24]/70 px-2.5 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md sm:max-w-none sm:gap-2 sm:px-3 sm:py-2 sm:text-xs">
-          <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#f5d878] sm:h-4 sm:w-4" />
-          <span className="truncate">{badge}</span>
-        </span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/90 text-base shadow-lg sm:h-11 sm:w-11 sm:text-xl">
-          {story.flag}
-        </span>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-6">
-        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#087d8c] px-2.5 py-1 text-[10px] font-semibold text-white sm:mb-3 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
-          <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          {story.destination}
+    <Link href={`/countries/${story.countrySlug}`} className="block">
+      <motion.article
+        className="success-story-card group relative h-[280px] w-[200px] shrink-0 overflow-hidden rounded-[1.25rem] border border-white/15 bg-[#102f38] shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:h-[430px] sm:w-[320px] sm:rounded-[2rem]"
+        whileHover={
+          shouldReduceMotion
+            ? undefined
+            : {
+                y: -8,
+                scale: 1.02,
+                transition: { duration: 0.35, ease: easeSoft },
+              }
+        }
+      >
+        <Image
+          src={story.image}
+          alt={`${story.name}, ${story.destination}`}
+          fill
+          sizes="(max-width: 640px) 200px, 320px"
+          className="object-cover transition duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#031c24] via-[#031c24]/3 to-transparent" />
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3 sm:gap-3 sm:p-5">
+          <span className="inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full border border-white/20 bg-[#031c24]/70 px-2.5 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md sm:max-w-none sm:gap-2 sm:px-3 sm:py-2 sm:text-xs">
+            <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#f5d878] sm:h-4 sm:w-4" />
+            <span className="truncate">{badge}</span>
+          </span>
+          <FlagBadge
+            src={flagSrc}
+            alt={`${story.destination} flag`}
+            size="sm"
+            className="shadow-lg"
+          />
         </div>
-        <h3 className="font-heading text-lg text-white sm:text-2xl">{story.name}</h3>
-        <p className="mt-0.5 text-xs font-semibold text-[#f5d878] sm:mt-1 sm:text-sm">
-          {story.visaType}
-        </p>
-        <p className="type-meta mt-2 hidden line-clamp-2 text-slate-200 sm:mt-3 sm:block">
-          {story.story.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}
-        </p>
-      </div>
-    </motion.article>
+        <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-6">
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#087d8c] px-2.5 py-1 text-[10px] font-semibold text-white sm:mb-3 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs">
+            <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            {story.destination}
+          </div>
+          <h3 className="font-heading text-lg text-white sm:text-2xl">
+            {story.name}
+          </h3>
+          <p className="mt-0.5 text-xs font-semibold text-[#f5d878] sm:mt-1 sm:text-sm">
+            {story.visaType}
+          </p>
+          <p className="type-meta mt-2 hidden line-clamp-2 text-slate-200 sm:mt-3 sm:block">
+            {story.story.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}
+          </p>
+        </div>
+      </motion.article>
+    </Link>
   );
 }
 

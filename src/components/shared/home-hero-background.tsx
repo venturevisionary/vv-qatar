@@ -20,7 +20,7 @@ export function HomeHeroBackground({
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
-        className="absolute -inset-6"
+        className="absolute -inset-y-6 inset-x-0"
       >
         <motion.div
           animate={

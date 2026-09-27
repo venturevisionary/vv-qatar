@@ -61,13 +61,13 @@ export default async function AdminBlogPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Blog / Insights"
-        description="Publish Visa Blog, Business Blog, or any custom category. Cover images are optional."
+        description="Visa Blog picks a visa pathway, Business Blog picks a service (by category), or use Custom for any name."
       />
 
       <AdminCreateFormCard
         title="Create blog post"
-        description="Choose Visa Blog or Business Blog, or Custom to type your own category. Skip the image if you want a text-first post."
-        endpoint="/api/admin/blog"
+        description="Select Visa or Business, then choose from the dropdown. Custom stays free-text. Cover image is optional."
+        endpoint="/api/cms/blog"
         submitLabel="Create post"
         fields={fields}
       />
@@ -113,7 +113,7 @@ export default async function AdminBlogPage() {
                     <td className="px-4 py-3 text-xs text-slate-500">{post.slug}</td>
                     <td className="px-4 py-3">
                       <TogglePublishButton
-                        endpoint="/api/admin/blog"
+                        endpoint="/api/cms/blog"
                         id={post.id}
                         published={post.isPublished}
                       />
@@ -121,7 +121,7 @@ export default async function AdminBlogPage() {
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap gap-2">
                         <AdminEditButton
-                          endpoint="/api/admin/blog"
+                          endpoint="/api/cms/blog"
                           id={post.id}
                           title={post.title}
                           fields={fields}
@@ -137,7 +137,7 @@ export default async function AdminBlogPage() {
                             isPublished: post.isPublished,
                           }}
                         />
-                        <DeleteButton endpoint="/api/admin/blog" id={post.id} />
+                        <DeleteButton endpoint="/api/cms/blog" id={post.id} />
                       </div>
                     </td>
                   </tr>

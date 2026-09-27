@@ -128,7 +128,7 @@ export function LeadStatusSelect({ id, status, kind }: LeadStatusSelectProps) {
   async function onChange(next: string) {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/leads", {
+      const res = await fetch("/api/cms/leads", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, kind, status: next }),

@@ -4,10 +4,16 @@ import { NextResponse } from "next/server";
 import { requireApiAdmin } from "@/lib/admin-api";
 import { prisma } from "@/lib/prisma";
 
-function revalidateStories() {
+function revalidateStories(countrySlug?: string) {
   revalidatePath("/");
   revalidatePath("/services");
   revalidatePath("/services/[slug]", "page");
+  revalidatePath("/visa-types");
+  revalidatePath("/countries");
+  revalidatePath("/countries/[slug]", "page");
+  if (countrySlug) {
+    revalidatePath(`/countries/${countrySlug}`);
+  }
 }
 
 function normalizePillar(value: unknown) {
@@ -53,8 +59,9 @@ export async function POST(request: Request) {
       image: body.image || null,
       isPublished: Boolean(body.isPublished),
     },
+    include: { country: { select: { slug: true } } },
   });
-  revalidateStories();
+  revalidateStories(created.country.slug);
   return NextResponse.json({ story: created });
 }
 
@@ -78,8 +85,12 @@ export async function PATCH(request: Request) {
     data.badgeLabel = body.badgeLabel.trim() || null;
   }
 
-  const story = await prisma.successStory.update({ where: { id }, data });
-  revalidateStories();
+  const story = await prisma.successStory.update({
+    where: { id },
+    data,
+    include: { country: { select: { slug: true } } },
+  });
+  revalidateStories(story.country.slug);
   return NextResponse.json({ story });
 }
 
@@ -88,7 +99,11 @@ export async function DELETE(request: Request) {
   if (error) return error;
   const id = new URL(request.url).searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
+  const existing = await prisma.successStory.findUnique({
+    where: { id },
+    include: { country: { select: { slug: true } } },
+  });
   await prisma.successStory.delete({ where: { id } });
-  revalidateStories();
+  revalidateStories(existing?.country.slug);
   return NextResponse.json({ ok: true });
 }

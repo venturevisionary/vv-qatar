@@ -5,6 +5,8 @@ export type SuccessStory = {
   destination: string;
   countrySlug: string;
   flag: string;
+  /** Optional CDN flag image for richer UI */
+  flagImage?: string;
   visaType: string;
   title: string;
   story: string;

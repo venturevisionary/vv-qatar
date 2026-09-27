@@ -7,18 +7,22 @@
   --secondary: #087d8c;
   --neutral: #c6cfd8;
   --accent: #d4af37;
-  --site-header-height: 4.25rem;
+  /* Content row only — safe-area is added into --site-header-height */
+  --site-header-content-height: 3.5rem;
+  --site-header-height: calc(
+    var(--site-header-content-height) + env(safe-area-inset-top, 0px)
+  );
 }
 
 @media (min-width: 640px) {
   :root {
-    --site-header-height: 5.75rem;
+    --site-header-content-height: 4.5rem;
   }
 }
 
 @media (min-width: 768px) {
   :root {
-    --site-header-height: 6.25rem;
+    --site-header-content-height: 5rem;
   }
 }
 
@@ -37,12 +41,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), Alice, Georgia, serif;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img,
@@ -195,16 +202,18 @@ a {
 
 .brand-surface {
   background: linear-gradient(180deg, #edf4f6 0%, #e4eef1 100%);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .site-header-chrome {
+  min-height: var(--site-header-height);
+  padding-top: env(safe-area-inset-top, 0px);
   overflow: visible;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  border-bottom: none;
   background:
     linear-gradient(180deg, rgba(2, 10, 14, 0.99), rgba(4, 24, 32, 0.98));
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(212, 175, 55, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(18px);
 }
 
@@ -223,6 +232,9 @@ a {
 .site-header-offset {
   height: var(--site-header-height);
   flex-shrink: 0;
+  /* Offset is only a layout spacer — never paint light seams */
+  background: transparent;
+  pointer-events: none;
 }
 
 .site-footer-chrome {

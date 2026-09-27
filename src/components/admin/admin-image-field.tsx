@@ -29,7 +29,7 @@ export function AdminImageField({
     try {
       const form = new FormData();
       form.append("image", file);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+      const res = await fetch("/api/cms/upload", { method: "POST", body: form });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || "Upload failed");

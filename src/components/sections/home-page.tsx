@@ -196,7 +196,7 @@ export async function HomePage() {
   )}`;
 
   return (
-    <div className="brand-surface text-[#073646]">
+    <div className="brand-surface min-w-0 overflow-x-clip text-[#073646]">
       <section className="hero-grid relative -mt-[var(--site-header-height)] min-h-[min(88svh,920px)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)] sm:min-h-[min(100svh,920px)]">
         <HomeHeroBackground image={homeHero.image} alt={homeHero.alt} />
         <div className="mesh-overlay pointer-events-none absolute inset-0 opacity-10 sm:opacity-15" />

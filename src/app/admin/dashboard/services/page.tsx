@@ -29,7 +29,7 @@ export default async function AdminServicesPage() {
         description="Manage public service offerings and images."
       />
 
-      <AdminCreateFormCard title="Add service" endpoint="/api/admin/services" fields={fields} />
+      <AdminCreateFormCard title="Add service" endpoint="/api/cms/services" fields={fields} />
 
       <AdminPanel title="All services">
         <div className="overflow-x-auto rounded-xl border border-[#073646]/10">
@@ -49,7 +49,7 @@ export default async function AdminServicesPage() {
                   <td className="px-4 py-3">{service.order}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
-                      endpoint="/api/admin/services"
+                      endpoint="/api/cms/services"
                       id={service.id}
                       published={service.isActive}
                       publishField="isActive"
@@ -60,7 +60,7 @@ export default async function AdminServicesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton
-                        endpoint="/api/admin/services"
+                        endpoint="/api/cms/services"
                         id={service.id}
                         title={service.title}
                         fields={fields}
@@ -74,7 +74,7 @@ export default async function AdminServicesPage() {
                           isActive: service.isActive,
                         }}
                       />
-                      <DeleteButton endpoint="/api/admin/services" id={service.id} />
+                      <DeleteButton endpoint="/api/cms/services" id={service.id} />
                     </div>
                   </td>
                 </tr>

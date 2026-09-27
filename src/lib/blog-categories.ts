@@ -1,4 +1,9 @@
 import type { BlogArticle } from "@/data/blog";
+import {
+  businessServiceCategories,
+  businessServices,
+} from "@/data/business-services";
+import { visaCategories } from "@/data/visa-types";
 
 /** Blog / Insights pillars — not service “consultancy” labels. */
 export type BlogPillarId = "visa" | "business";
@@ -37,6 +42,15 @@ export const BLOG_PILLARS: {
 
 export type BlogFilterId = "all" | BlogPillarId | string;
 
+const VISA_TOPIC_KEYS = new Set(
+  visaCategories.map((item) => item.title.trim().toLowerCase())
+);
+
+const BUSINESS_TOPIC_KEYS = new Set([
+  ...businessServiceCategories.map((item) => item.label.trim().toLowerCase()),
+  ...businessServices.map((item) => item.title.trim().toLowerCase()),
+]);
+
 const LEGACY_TO_PILLAR: Record<string, BlogPillarId> = {
   "visa consultancy": "visa",
   "visa blog": "visa",
@@ -58,6 +72,13 @@ const LEGACY_TO_PILLAR: Record<string, BlogPillarId> = {
   pro: "business",
 };
 
+for (const title of VISA_TOPIC_KEYS) {
+  LEGACY_TO_PILLAR[title] = "visa";
+}
+for (const title of BUSINESS_TOPIC_KEYS) {
+  LEGACY_TO_PILLAR[title] = "business";
+}
+
 const LEGACY_PILLAR_SLUGS: Record<BlogPillarId, string[]> = {
   visa: ["visa-blog", "visa-consultancy", "visa"],
   business: ["business-blog", "business-consultancy", "business"],
@@ -66,22 +87,79 @@ const LEGACY_PILLAR_SLUGS: Record<BlogPillarId, string[]> = {
 export function getBlogPillar(category?: string | null): BlogPillarId | null {
   if (!category) return null;
   const key = category.trim().toLowerCase();
-  return LEGACY_TO_PILLAR[key] ?? null;
+  if (LEGACY_TO_PILLAR[key]) return LEGACY_TO_PILLAR[key];
+  if (VISA_TOPIC_KEYS.has(key)) return "visa";
+  if (BUSINESS_TOPIC_KEYS.has(key)) return "business";
+  return null;
 }
 
-/** Canonical display name stored in BlogCategory (Visa Blog / Business Blog / custom). */
+export function isVisaBlogTopic(category?: string | null) {
+  if (!category) return false;
+  return VISA_TOPIC_KEYS.has(category.trim().toLowerCase());
+}
+
+export function isBusinessBlogTopic(category?: string | null) {
+  if (!category) return false;
+  return BUSINESS_TOPIC_KEYS.has(category.trim().toLowerCase());
+}
+
+/** Canonical display name — keep specific visa/service topics as-is. */
 export function normalizeBlogCategoryName(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return "";
-  const pillar = getBlogPillar(trimmed);
-  if (pillar) return pillarLabel(pillar);
+  const key = trimmed.toLowerCase();
+
+  const visa = visaCategories.find((item) => item.title.toLowerCase() === key);
+  if (visa) return visa.title;
+
+  const service = businessServices.find(
+    (item) => item.title.toLowerCase() === key
+  );
+  if (service) return service.title;
+
+  const group = businessServiceCategories.find(
+    (item) => item.label.toLowerCase() === key
+  );
+  if (group) return group.label;
+
+  if (
+    key === "visa blog" ||
+    key === "visa" ||
+    key === "visa consultancy" ||
+    key === "visa insights"
+  ) {
+    return pillarLabel("visa");
+  }
+  if (
+    key === "business blog" ||
+    key === "business" ||
+    key === "business consultancy" ||
+    key === "business insights"
+  ) {
+    return pillarLabel("business");
+  }
+
   return trimmed;
 }
 
 export function blogCategorySlug(name: string): string {
-  const pillar = getBlogPillar(name);
-  if (pillar === "visa") return "visa-blog";
-  if (pillar === "business") return "business-blog";
+  const key = name.trim().toLowerCase();
+  if (
+    key === "visa blog" ||
+    key === "visa" ||
+    key === "visa consultancy" ||
+    key === "visa insights"
+  ) {
+    return "visa-blog";
+  }
+  if (
+    key === "business blog" ||
+    key === "business" ||
+    key === "business consultancy" ||
+    key === "business insights"
+  ) {
+    return "business-blog";
+  }
   return (
     name
       .trim()
@@ -131,7 +209,9 @@ export function filterArticlesByPillar(
 ) {
   if (filter === "all") return articles;
   if (filter === "visa" || filter === "business") {
-    return articles.filter((article) => getBlogPillar(article.category) === filter);
+    return articles.filter(
+      (article) => getBlogPillar(article.category) === filter
+    );
   }
   const needle = String(filter).toLowerCase().replace(/\s+/g, "-");
   return articles.filter((article) => {
@@ -153,9 +233,11 @@ export function customCategoriesFromArticles(articles: BlogArticle[]) {
   const seen = new Set<string>();
   const customs: string[] = [];
   for (const article of articles) {
-    if (getBlogPillar(article.category)) continue;
     const name = article.category.trim();
-    if (!name || seen.has(name.toLowerCase())) continue;
+    if (!name) continue;
+    // Visa pathways + business services belong to desks — not custom chips.
+    if (getBlogPillar(name)) continue;
+    if (seen.has(name.toLowerCase())) continue;
     seen.add(name.toLowerCase());
     customs.push(name);
   }

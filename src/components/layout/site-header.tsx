@@ -21,9 +21,9 @@ export async function SiteHeader() {
 
   return (
     <>
-      <header className="site-header-chrome fixed inset-x-0 top-0 z-50 overflow-visible">
-        <div className="site-header-accent" aria-hidden="true" />
-        <div className="relative z-50 mx-auto flex w-full min-w-0 max-w-7xl items-center justify-between gap-2 overflow-visible px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5 lg:px-8">
+      <header className="site-header-chrome fixed inset-x-0 top-0 z-50 flex flex-col justify-center overflow-visible">
+        <div className="site-header-accent shrink-0" aria-hidden="true" />
+        <div className="relative z-50 mx-auto flex w-full min-w-0 max-w-7xl flex-1 items-center justify-between gap-2 overflow-visible px-3 py-1.5 sm:gap-3 sm:px-6 sm:py-2 lg:px-8">
           <div className="min-w-0 flex-1">
             <BrandLogo priority size="header" />
           </div>

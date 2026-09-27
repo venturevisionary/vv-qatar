@@ -73,7 +73,7 @@ export default async function AdminAdminsPage() {
                     {admin.id === session.user.id ? (
                       <span className="text-xs text-slate-400">You</span>
                     ) : (
-                      <DeleteButton endpoint="/api/admin/admins" id={admin.id} />
+                      <DeleteButton endpoint="/api/cms/admins" id={admin.id} />
                     )}
                   </td>
                 </tr>

@@ -287,12 +287,11 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                                 className="object-cover transition duration-700 group-hover:scale-110"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-[#03161d]/7 via-[#03161d]/15 to-transparent" />
-                              <div className="absolute bottom-1.5 left-1.5">
+                              <div className="absolute bottom-1.5 left-1.5 z-10">
                                 <FlagBadge
                                   src={country.flagImage}
-                                  alt=""
+                                  alt={`${country.name} flag`}
                                   size="sm"
-                                  className="shadow-md ring-1 ring-white/35"
                                 />
                               </div>
                               <span className="absolute right-1.5 top-1.5 rounded-md bg-[#03161d]/7 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-[#f5dfa1] backdrop-blur-sm">
@@ -363,12 +362,11 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                         className="object-cover transition duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#03161d] via-[#03161d]/45 to-transparent" />
-                      <div className="absolute left-3 top-3">
+                      <div className="absolute left-3 top-3 z-10">
                         <FlagBadge
                           src={featuredCountry.flagImage}
-                          alt=""
-                          size="sm"
-                          className="shadow-lg ring-1 ring-white/30"
+                          alt={`${featuredCountry.name} flag`}
+                          size="md"
                         />
                       </div>
                       <div className="absolute inset-x-0 bottom-0 p-4">

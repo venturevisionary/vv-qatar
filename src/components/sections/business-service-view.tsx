@@ -120,7 +120,7 @@ export function BusinessServiceView({
   return (
     <div className="min-w-0 overflow-x-clip">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[#041f29] text-white">
+      <section className="relative isolate -mt-[var(--site-header-height)] overflow-x-clip overflow-y-hidden bg-[#041f29] pt-[var(--site-header-height)] text-white">
         <motion.div
           className="absolute inset-0"
           initial={shouldReduceMotion ? false : { scale: 1.08, opacity: 0.7 }}
@@ -551,7 +551,7 @@ export function BusinessServiceView({
           stories={successStories}
           eyebrow="Success Stories"
           title="Clients who moved forward with this kind of support."
-          description={`Real business consultancy journeys — the same success stories you manage from admin, shown here for ${service.title}.`}
+          description={`Real business consultancy journeys — published from admin and linked to destination countries. Showing stories relevant to ${service.title}.`}
           ctaLabel="Start your story"
         />
       ) : null}
