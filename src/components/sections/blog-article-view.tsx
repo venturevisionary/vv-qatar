@@ -3,21 +3,19 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
-  Clock3,
+  CalendarDays,
   Globe2,
   Link2,
   MessageCircle,
   Newspaper,
+  UserRound,
 } from "lucide-react";
 
 import { Reveal } from "@/components/shared/reveal";
 import { SafeImage } from "@/components/shared/safe-image";
 import type { BlogArticle } from "@/data/blog";
 import { hasBlogCoverImage } from "@/lib/blog-categories";
-import {
-  formatBlogPublishedDate,
-  formatBlogReadTime,
-} from "@/lib/blog-format";
+import { formatBlogPublishedDate } from "@/lib/blog-format";
 import {
   blogLinkAnchorProps,
   isInternalBlogHref,
@@ -95,12 +93,16 @@ export function BlogArticleView({
                   {article.region}
                 </span>
                 <span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-slate-500">
-                  <Clock3 className="h-3.5 w-3.5" />
-                  {formatBlogReadTime(article.readTime)}
-                </span>
-                <span className="normal-case tracking-normal text-slate-500">
+                  <CalendarDays className="h-3.5 w-3.5" />
                   Published {formatBlogPublishedDate(article.publishedAt)}
                 </span>
+                {article.publishedBy ? (
+                  <span className="inline-flex items-center gap-1.5 normal-case tracking-normal text-slate-500">
+                    <UserRound className="h-3.5 w-3.5" />
+                    By{" "}
+                    <span className="font-semibold text-[#073646]">{article.publishedBy}</span>
+                  </span>
+                ) : null}
               </div>
 
               <div

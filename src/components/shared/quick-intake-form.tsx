@@ -7,6 +7,7 @@ import { useState } from "react";
 import { PhoneInputWithCountryCode } from "@/components/shared/phone-input-with-country-code";
 import { isValidFullPhone } from "@/data/phone-country-codes";
 import { showError, showSuccess } from "@/lib/sweetalert";
+import { trackLead } from "@/lib/tracking";
 
 type QuickIntakeFormProps = {
   sourcePage: string;
@@ -87,6 +88,7 @@ export function QuickIntakeForm({
         return;
       }
 
+      trackLead("quick_intake", { page: sourcePage, interest });
       setName("");
       setEmail("");
       setPhone("");

@@ -3,7 +3,10 @@ export type SuccessStoryPillar = "visa" | "business";
 export type SuccessStory = {
   name: string;
   destination: string;
-  countrySlug: string;
+  /** Visa stories — links the card to /countries/[slug] */
+  countrySlug?: string;
+  /** Business stories — links the card to /services/[slug] */
+  serviceSlug?: string;
   flag: string;
   /** Optional CDN flag image for richer UI */
   flagImage?: string;
@@ -100,8 +103,8 @@ export const successStories: SuccessStory[] = [
   },
   {
     name: "Hassan R.",
-    destination: "Qatar",
-    countrySlug: "qatar",
+    destination: "100% Foreign Ownership WLL",
+    serviceSlug: "100-percent-foreign-ownership-wll",
     flag: "🇶🇦",
     visaType: "LLC Formation",
     title: "Qatar company launch",
@@ -113,8 +116,8 @@ export const successStories: SuccessStory[] = [
   },
   {
     name: "Layla N.",
-    destination: "Qatar",
-    countrySlug: "qatar",
+    destination: "Annual Corporate PRO Package",
+    serviceSlug: "annual-corporate-pro-package",
     flag: "🇶🇦",
     visaType: "Corporate PRO",
     title: "PRO & licensing rhythm",

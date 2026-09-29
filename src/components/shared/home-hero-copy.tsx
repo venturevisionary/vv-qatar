@@ -13,7 +13,6 @@ type TrustStat = {
 };
 
 type HomeHeroCopyProps = {
-  eyebrow: string;
   title: string;
   description: string;
   whatsappLink: string;
@@ -28,7 +27,6 @@ const ctaClass =
   "inline-flex w-full min-w-0 items-center justify-center rounded-full border border-[#d4af37]/60 bg-transparent px-3.5 py-2 text-center text-[11px] font-semibold text-[#f5dfa1] transition hover:bg-[#d4af37]/15 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm";
 
 export function HomeHeroCopy({
-  eyebrow,
   title,
   description,
   whatsappLink,
@@ -41,21 +39,12 @@ export function HomeHeroCopy({
       eager
       className="relative z-10 w-full min-w-0 max-w-3xl space-y-3 sm:space-y-6 md:space-y-7"
     >
-      {/* Desktop-only eyebrow */}
-      <StaggerItem className="hidden min-w-0 sm:block">
-        <p className="inline-flex max-w-full rounded-full border border-[#d4af37]/45 bg-[#d4af37]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5dfa1]">
-          {eyebrow}
-        </p>
-      </StaggerItem>
-
-      <StaggerItem className="min-w-0 space-y-1.5 sm:space-y-4">
-        {/* Mobile: brand + one line only */}
+      <StaggerItem className="min-w-0 space-y-2 sm:space-y-4">
         <p className="font-display text-[1.55rem] leading-none text-[#f5dfa1] sm:text-3xl md:text-4xl">
           Venture Visionary
         </p>
-        <h1 className="font-heading w-full max-w-full text-[0.95rem] font-medium leading-snug text-white/90 sm:text-5xl sm:font-semibold sm:leading-tight sm:text-white lg:text-6xl">
-          <span className="sm:hidden">Visas &amp; business setup.</span>
-          <span className="hidden sm:inline">{title}</span>
+        <h1 className="font-heading w-full max-w-full text-[1.7rem] font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
+          {title}
         </h1>
         <p className="type-copy hidden w-full max-w-xl text-base leading-7 text-slate-100/90 sm:block sm:!text-lg sm:leading-8">
           {description}

@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 
 const AUTH_PAGES = new Set(["/admin/login", "/admin/create"]);
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (!pathname.startsWith("/admin")) {

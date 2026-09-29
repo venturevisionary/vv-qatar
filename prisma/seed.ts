@@ -246,7 +246,7 @@ async function main() {
     serviceHighlights.map((service, index) => {
       const slug = toSlug(service.title);
       const serviceImages = [
-        "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=85",
+        "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=85",
         "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
         "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85",
         "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
@@ -478,17 +478,27 @@ async function main() {
 
   await Promise.all(
     successStories.map((story) => {
-      const country = countriesBySlug.get(story.countrySlug);
+      const country = story.countrySlug
+        ? countriesBySlug.get(story.countrySlug)
+        : undefined;
+      const serviceSlug = story.serviceSlug ?? null;
 
-      if (!country) {
+      if (!country && !serviceSlug) {
         return Promise.resolve();
       }
+
+      const link = {
+        pillar: story.pillar ?? "visa",
+        badgeLabel: story.badgeLabel ?? null,
+        countryId: country?.id ?? null,
+        serviceSlug: country ? null : serviceSlug,
+      };
 
       return prisma.successStory.upsert({
         where: { id: `seed-story-${toSlug(story.name)}` },
         update: {
           clientName: story.name,
-          countryId: country.id,
+          ...link,
           visaType: story.visaType,
           title: story.title,
           story: story.story,
@@ -498,7 +508,7 @@ async function main() {
         create: {
           id: `seed-story-${toSlug(story.name)}`,
           clientName: story.name,
-          countryId: country.id,
+          ...link,
           visaType: story.visaType,
           title: story.title,
           story: story.story,

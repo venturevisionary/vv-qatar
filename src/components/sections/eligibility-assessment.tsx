@@ -29,6 +29,7 @@ import {
 import { PhoneInputWithCountryCode } from "@/components/shared/phone-input-with-country-code";
 import { isValidFullPhone } from "@/data/phone-country-codes";
 import { showError, showSuccess } from "@/lib/sweetalert";
+import { trackLead } from "@/lib/tracking";
 
 type DestinationOption = {
   name: string;
@@ -278,6 +279,10 @@ export function EligibilityAssessment({
         await showError("Assessment failed", message);
         return;
       }
+      trackLead("eligibility_check", {
+        destination: answers.destinationCountry,
+        purpose: answers.purpose,
+      });
       setAnalysis(data.analysis as EligibilityAnalysis);
       await showSuccess(
         "Assessment ready",

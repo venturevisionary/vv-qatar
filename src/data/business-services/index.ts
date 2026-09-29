@@ -12,7 +12,7 @@ export function getVisaServiceHighlights() {
         "Course selection guidance, application preparation, financial document review, and country-fit planning.",
       href: "/visa-types/student-visa",
       image:
-        "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=85",
+        "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=85",
     },
     {
       slug: "immigration-and-migration-support",
@@ -39,7 +39,7 @@ export function getVisaServiceHighlights() {
         "Short-stay application preparation with itinerary, hotel, and embassy-readiness guidance.",
       href: "/visa-types/tourist-visa",
       image:
-        "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=85",
+        "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
     },
   ] as const;
 }

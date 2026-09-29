@@ -8,8 +8,9 @@ export type BlogArticle = {
   /** Optional cover — null/empty means UI must not show a default image */
   image: string | null;
   region: string;
-  readTime: string;
   publishedAt: string;
+  /** Byline chosen in admin, e.g. "Manager" */
+  publishedBy?: string;
   /** Full briefing body — HTML from CMS or bundled copy */
   content: string;
   takeaways?: string[];
@@ -26,7 +27,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1400&q=85",
     region: "United Kingdom",
-    readTime: "6 min",
     publishedAt: "2026-07-18",
     takeaways: [
       "Course fit must match your academic history and career story",
@@ -59,7 +59,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85",
     region: "Global",
-    readTime: "5 min",
     publishedAt: "2026-07-12",
     takeaways: [
       "Purpose, dates, and bookings must tell one trip story",
@@ -91,7 +90,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=1400&q=85",
     region: "Australia",
-    readTime: "7 min",
     publishedAt: "2026-07-04",
     takeaways: [
       "Skills assessment often takes longer than the visa form itself",
@@ -123,7 +121,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1400&q=85",
     region: "Europe",
-    readTime: "4 min",
     publishedAt: "2026-06-28",
     takeaways: [
       "Apply to the country that is the main destination or longest stay",
@@ -155,7 +152,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1400&q=85",
     region: "Canada",
-    readTime: "5 min",
     publishedAt: "2026-06-20",
     takeaways: [
       "A short, specific purpose beats a long generic letter",
@@ -187,7 +183,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?auto=format&fit=crop&w=1400&q=85",
     region: "United States",
-    readTime: "6 min",
     publishedAt: "2026-06-11",
     takeaways: [
       "Meetings, not employment, should be the purpose of the trip",
@@ -219,7 +214,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
     region: "Qatar",
-    readTime: "6 min",
     publishedAt: "2026-07-08",
     takeaways: [
       "Activity wording must match what the company will actually sell",
@@ -251,7 +245,6 @@ export const blogArticles: BlogArticle[] = [
     image:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
     region: "Qatar",
-    readTime: "5 min",
     publishedAt: "2026-05-28",
     takeaways: [
       "One calendar for CR, immigration, and municipality renewals",

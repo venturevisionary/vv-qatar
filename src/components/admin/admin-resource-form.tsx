@@ -32,9 +32,33 @@ export type AdminField = {
     | "country";
   placeholder?: string;
   required?: boolean;
-  options?: Array<{ value: string; label: string }>;
+  defaultValue?: string;
+  /** Only render (and validate) this field when another field has the given value. */
+  showWhen?: { field: string; equals: string };
+  options?: Array<{ value: string; label: string; group?: string }>;
   countryOptions?: AdminCountryOption[];
 };
+
+function isFieldVisible(
+  field: AdminField,
+  values: Record<string, string | boolean>
+) {
+  if (!field.showWhen) return true;
+  return String(values[field.showWhen.field] ?? "") === field.showWhen.equals;
+}
+
+function groupOptions(options: NonNullable<AdminField["options"]>) {
+  const groups: Array<{ label?: string; items: typeof options }> = [];
+  for (const opt of options) {
+    const last = groups[groups.length - 1];
+    if (last && last.label === opt.group) {
+      last.items.push(opt);
+    } else {
+      groups.push({ label: opt.group, items: [opt] });
+    }
+  }
+  return groups;
+}
 
 type AdminResourceFormProps = {
   title?: string;
@@ -68,8 +92,8 @@ function toFormValues(
         raw === null || raw === undefined || raw === ""
           ? "Student Visa"
           : String(raw);
-    } else if (raw === null || raw === undefined) {
-      values[field.name] = "";
+    } else if (raw === null || raw === undefined || raw === "") {
+      values[field.name] = field.defaultValue ?? "";
     } else {
       values[field.name] = String(raw);
     }
@@ -112,7 +136,7 @@ function AdminResourceFormInner({
     setOk(null);
     try {
       for (const field of fields) {
-        if (!field.required) continue;
+        if (!field.required || !isFieldVisible(field, values)) continue;
         const val = values[field.name];
         if (field.type === "checkbox" || field.type === "links") continue;
         const text =
@@ -168,7 +192,7 @@ function AdminResourceFormInner({
   const form = (
     <form onSubmit={onSubmit}>
       <div className="grid gap-3 sm:grid-cols-2">
-        {fields.map((field) =>
+        {fields.filter((field) => isFieldVisible(field, values)).map((field) =>
           field.type === "blog-category" ? (
             <AdminBlogCategoryField
               key={field.name}
@@ -264,12 +288,24 @@ function AdminResourceFormInner({
                   }
                   className="w-full rounded-xl border border-[#073646]/12 bg-[#f7fbfc] px-3 py-2.5 text-sm outline-none transition focus:border-[#d4af37] focus:bg-white"
                 >
-                  <option value="">Select…</option>
-                  {(field.options || []).map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
+                  <option value="">{field.placeholder || "Select…"}</option>
+                  {groupOptions(field.options || []).map((group, index) =>
+                    group.label ? (
+                      <optgroup key={`${group.label}-${index}`} label={group.label}>
+                        {group.items.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : (
+                      group.items.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))
+                    )
+                  )}
                 </select>
               ) : (
                 <input
@@ -350,6 +386,7 @@ export function AdminEditButton({
             coverImage?: string | null;
             content?: string;
             links?: unknown;
+            publishedBy?: string | null;
             isPublished?: boolean;
             category?: { name?: string | null } | null;
           }
@@ -361,6 +398,7 @@ export function AdminEditButton({
           content: post.content ?? "",
           category: post.category?.name ?? "Student Visa",
           links: JSON.stringify(post.links ?? []),
+          publishedBy: post.publishedBy ?? "",
           isPublished: Boolean(post.isPublished),
         });
       } else {

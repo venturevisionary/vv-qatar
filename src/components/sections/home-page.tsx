@@ -152,7 +152,7 @@ export async function HomePage() {
     getSiteSetting("premiumFeatures", fallbackPremiumFeatures),
     getSiteSetting("processTimeline", fallbackProcessTimeline),
     getTestimonials(),
-    getSuccessStories("visa"),
+    getSuccessStories(),
     getBlogPosts(),
     getSiteSetting("faqs", fallbackFaqs),
     getSiteSetting("homeHero", {
@@ -165,10 +165,9 @@ export async function HomePage() {
 
   // Landing always communicates dual offering, even if CMS still has older visa-only copy.
   const heroCopy = {
-    eyebrow: "Visa & Business Consultancy in Qatar",
-    title: "Global visas and Qatar business setup under one trusted brand.",
+    title: "Global Visa Solutions & Business Setup in Qatar",
     description:
-      "From immigration pathways to company formation, corporate PRO, HR, and compliance — Venture Visionary is your premium consultancy for families and investors in Qatar.",
+      "Professional visa assistance, business setup and corporate support for individuals, families and businesses from Qatar.",
   };
 
   const stackingServiceCards = services.map((service, index) => ({
@@ -202,7 +201,6 @@ export async function HomePage() {
         <div className="mesh-overlay pointer-events-none absolute inset-0 opacity-10 sm:opacity-15" />
         <div className="relative mx-auto grid w-full max-w-7xl min-w-0 gap-4 px-4 pb-6 pt-3 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14 lg:px-8 lg:pb-20 lg:pt-12">
           <HomeHeroCopy
-            eyebrow={heroCopy.eyebrow}
             title={heroCopy.title}
             description={heroCopy.description}
             whatsappLink={whatsappLink}
@@ -293,7 +291,7 @@ export async function HomePage() {
           title="Visa pathways mapped for clear next steps."
           description="Choose your purpose — study, work, visit, business travel, family, or long-term migration — and start with a clear consultation path."
         />
-        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid auto-rows-fr gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
           {visaCategories.map((category, index) => {
             const Icon =
               visaCategoryIcons[
@@ -301,8 +299,8 @@ export async function HomePage() {
               ];
 
             return (
-              <HoverLift key={category.slug} lift={8}>
-                <Reveal delay={index * 0.07} variant="scale">
+              <HoverLift key={category.slug} lift={8} className="h-full">
+                <Reveal delay={index * 0.07} variant="scale" className="h-full">
                   <Link
                     href={`/visa-types/${category.slug}`}
                     className="group visa-card-3d teal-card flex h-full flex-col rounded-[1.5rem] border border-[#073646]/8 bg-gradient-to-br from-white via-[#edf6f7] to-[#f8f2df] p-5 transition hover:border-[#d4af37]/45 sm:rounded-[2rem] sm:p-6"
@@ -445,7 +443,7 @@ export async function HomePage() {
         stories={successStories}
         eyebrow="Our Success Stories"
         title="Real journeys. New destinations. Life-changing moments."
-        description="Meet some of the people who moved forward with a clear visa plan and dedicated guidance from our Doha team."
+        description="Visa approvals and business launches — meet some of the people who moved forward with clear guidance from our Doha team."
       />
 
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
