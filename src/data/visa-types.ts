@@ -81,7 +81,7 @@ export const visaCategories: VisaCategory[] = [
       "Prepare a clear short-stay application with travel plans, reservations, financial evidence, and destination-specific supporting documents.",
     icon: "Plane",
     image:
-      "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=85",
+      "https://images.unsplash.com/photo-1500835556837-99ac94a94552?auto=format&fit=crop&w=1400&q=85",
     highlights: [
       "Destination requirement check",
       "Itinerary and reservation guidance",

@@ -1,0 +1,1408 @@
+{
+  "pages": 371,
+  "nonOk": [],
+  "slow": [],
+  "nextError": [
+    "/",
+    "/about",
+    "/visa-types",
+    "/services",
+    "/countries",
+    "/blog",
+    "/embassies",
+    "/contact",
+    "/career",
+    "/eligibility",
+    "/privacy-policy",
+    "/cookie-policy",
+    "/terms-and-conditions",
+    "/refund-policy",
+    "/visa-types/student-visa",
+    "/visa-types/work-visa",
+    "/visa-types/tourist-visa",
+    "/visa-types/visit-visa",
+    "/visa-types/family-visa",
+    "/visa-types/permanent-residency",
+    "/visa-types/business-visa",
+    "/services/51-49-partnership-wll",
+    "/services/100-percent-gcc-ownership-wll",
+    "/services/qatar-financial-centre-qfc",
+    "/services/100-percent-foreign-ownership-wll",
+    "/services/holding-company",
+    "/services/media-city-qatar",
+    "/services/qatar-free-zones-qfz",
+    "/services/qatar-science-technology-park-qstp",
+    "/services/special-purpose-company",
+    "/services/trade-representative-office",
+    "/services/legal-translation",
+    "/services/foreign-branch-office",
+    "/services/document-attestation",
+    "/services/company-renewals",
+    "/services/conversion-to-100-percent-foreign-wll",
+    "/services/share-transfer",
+    "/services/company-liquidation",
+    "/services/company-classification",
+    "/services/articles-of-association-amendment",
+    "/services/add-or-remove-activities",
+    "/services/legal-contract-drafting",
+    "/services/power-of-attorney",
+    "/services/recruitment-services",
+    "/services/outsourcing-services",
+    "/services/annual-corporate-pro-package",
+    "/services/employer-of-record-eor",
+    "/services/offshore-contract-staffing",
+    "/services/trademark-registration",
+    "/services/executive-search-headhunting",
+    "/services/trademark-search",
+    "/services/copyright-registration",
+    "/services/patent-registration",
+    "/services/local-qatari-sponsorship",
+    "/services/corporate-sponsorship",
+    "/services/compliance-management",
+    "/services/iso-certification",
+    "/services/icv-certification",
+    "/services/business-center",
+    "/services/business-setup-serbia",
+    "/services/gate-pass-services",
+    "/countries/albania",
+    "/countries/andorra",
+    "/countries/afghanistan",
+    "/countries/algeria",
+    "/countries/angola",
+    "/countries/argentina",
+    "/countries/antigua-and-barbuda",
+    "/countries/armenia",
+    "/countries/australia",
+    "/countries/austria",
+    "/countries/azerbaijan",
+    "/countries/bahamas",
+    "/countries/bahrain",
+    "/countries/barbados",
+    "/countries/bangladesh",
+    "/countries/belarus",
+    "/countries/belize",
+    "/countries/benin",
+    "/countries/belgium",
+    "/countries/bhutan",
+    "/countries/bolivia",
+    "/countries/bosnia-and-herzegovina",
+    "/countries/botswana",
+    "/countries/brazil",
+    "/countries/brunei",
+    "/countries/burkina-faso",
+    "/countries/bulgaria",
+    "/countries/burundi",
+    "/countries/cameroon",
+    "/countries/cape-verde",
+    "/countries/cambodia",
+    "/countries/canada",
+    "/countries/chad",
+    "/countries/chile",
+    "/countries/china",
+    "/countries/colombia",
+    "/countries/central-african-republic",
+    "/countries/comoros",
+    "/countries/cuba",
+    "/countries/cyprus",
+    "/countries/croatia",
+    "/countries/costa-rica",
+    "/countries/denmark",
+    "/countries/czechia",
+    "/countries/djibouti",
+    "/countries/dominica",
+    "/countries/dr-congo",
+    "/countries/dominican-republic",
+    "/countries/egypt",
+    "/countries/ecuador",
+    "/countries/el-salvador",
+    "/countries/eritrea",
+    "/countries/equatorial-guinea",
+    "/countries/estonia",
+    "/countries/eswatini",
+    "/countries/fiji",
+    "/countries/ethiopia",
+    "/countries/finland",
+    "/countries/france",
+    "/countries/gabon",
+    "/countries/georgia",
+    "/countries/gambia",
+    "/countries/germany",
+    "/countries/greece",
+    "/countries/grenada",
+    "/countries/ghana",
+    "/countries/guatemala",
+    "/countries/guinea",
+    "/countries/guinea-bissau",
+    "/countries/guyana",
+    "/countries/haiti",
+    "/countries/honduras",
+    "/countries/hungary",
+    "/countries/iceland",
+    "/countries/india",
+    "/countries/indonesia",
+    "/countries/iran",
+    "/countries/ireland",
+    "/countries/iraq",
+    "/countries/israel",
+    "/countries/italy",
+    "/countries/jamaica",
+    "/countries/ivory-coast",
+    "/countries/jordan",
+    "/countries/japan",
+    "/countries/kazakhstan",
+    "/countries/kenya",
+    "/countries/kiribati",
+    "/countries/kuwait",
+    "/countries/kyrgyzstan",
+    "/countries/laos",
+    "/countries/latvia",
+    "/countries/lebanon",
+    "/countries/lesotho",
+    "/countries/liberia",
+    "/countries/libya",
+    "/countries/liechtenstein",
+    "/countries/lithuania",
+    "/countries/luxembourg",
+    "/countries/malawi",
+    "/countries/malaysia",
+    "/countries/madagascar",
+    "/countries/maldives",
+    "/countries/mali",
+    "/countries/marshall-islands",
+    "/countries/malta",
+    "/countries/mauritania",
+    "/countries/mauritius",
+    "/countries/mexico",
+    "/countries/micronesia",
+    "/countries/moldova",
+    "/countries/monaco",
+    "/countries/mongolia",
+    "/countries/montenegro",
+    "/countries/mozambique",
+    "/countries/myanmar",
+    "/countries/morocco",
+    "/countries/namibia",
+    "/countries/nauru",
+    "/countries/netherlands",
+    "/countries/nepal",
+    "/countries/new-zealand",
+    "/countries/nicaragua",
+    "/countries/nigeria",
+    "/countries/niger",
+    "/countries/north-korea",
+    "/countries/north-macedonia",
+    "/countries/norway",
+    "/countries/oman",
+    "/countries/pakistan",
+    "/countries/palau",
+    "/countries/papua-new-guinea",
+    "/countries/paraguay",
+    "/countries/panama",
+    "/countries/peru",
+    "/countries/poland",
+    "/countries/portugal",
+    "/countries/philippines",
+    "/countries/qatar",
+    "/countries/republic-of-the-congo",
+    "/countries/romania",
+    "/countries/russia",
+    "/countries/rwanda",
+    "/countries/saint-lucia",
+    "/countries/saint-vincent-and-the-grenadines",
+    "/countries/saint-kitts-and-nevis",
+    "/countries/samoa",
+    "/countries/san-marino",
+    "/countries/s-o-tom-and-pr-ncipe",
+    "/countries/saudi-arabia",
+    "/countries/senegal",
+    "/countries/serbia",
+    "/countries/sierra-leone",
+    "/countries/seychelles",
+    "/countries/singapore",
+    "/countries/slovakia",
+    "/countries/slovenia",
+    "/countries/somalia",
+    "/countries/solomon-islands",
+    "/countries/south-africa",
+    "/countries/south-korea",
+    "/countries/south-sudan",
+    "/countries/spain",
+    "/countries/sri-lanka",
+    "/countries/suriname",
+    "/countries/sweden",
+    "/countries/sudan",
+    "/countries/switzerland",
+    "/countries/syria",
+    "/countries/tanzania",
+    "/countries/tajikistan",
+    "/countries/thailand",
+    "/countries/timor-leste",
+    "/countries/togo",
+    "/countries/tonga",
+    "/countries/trinidad-and-tobago",
+    "/countries/tunisia",
+    "/countries/turkmenistan",
+    "/countries/t-rkiye",
+    "/countries/tuvalu",
+    "/countries/uganda",
+    "/countries/ukraine",
+    "/countries/united-arab-emirates",
+    "/countries/united-kingdom",
+    "/countries/uruguay",
+    "/countries/uzbekistan",
+    "/countries/united-states",
+    "/countries/vanuatu",
+    "/countries/vatican-city",
+    "/countries/vietnam",
+    "/countries/venezuela",
+    "/countries/yemen",
+    "/countries/zambia",
+    "/countries/zimbabwe",
+    "/blog/australia-tourist-visa-from-qatar-complete-guide-for-qatar-residents-in-2026",
+    "/blog/canada-visitor-visa-from-qatar-complete-guide-for-qatar-residents-in-2026",
+    "/blog/usa-tourist-visa-from-qatar-complete-guide-for-qatar-residents-in-2026",
+    "/blog/schengen-visa-from-qatar-complete-guide-for-qatar-residents-in-2026",
+    "/blog/japan-tourist-visa-from-qatar-2026-complete-guide-for-qatar-residents",
+    "/blog/uk-visit-visa-from-qatar-a-complete-guide-for-qatar-residents-in-2026",
+    "/embassies/algeria",
+    "/embassies/afghanistan",
+    "/embassies/albania",
+    "/embassies/angola",
+    "/embassies/armenia",
+    "/embassies/australia",
+    "/embassies/argentina",
+    "/embassies/azerbaijan",
+    "/embassies/austria",
+    "/embassies/bangladesh",
+    "/embassies/belarus",
+    "/embassies/belgium",
+    "/embassies/bosnia-and-herzegovina",
+    "/embassies/benin",
+    "/embassies/brazil",
+    "/embassies/brunei",
+    "/embassies/burkina-faso",
+    "/embassies/bulgaria",
+    "/embassies/canada",
+    "/embassies/china",
+    "/embassies/costa-rica",
+    "/embassies/cuba",
+    "/embassies/croatia",
+    "/embassies/cyprus",
+    "/embassies/dominican-republic",
+    "/embassies/ecuador",
+    "/embassies/egypt",
+    "/embassies/el-salvador",
+    "/embassies/eritrea",
+    "/embassies/ethiopia",
+    "/embassies/france",
+    "/embassies/gambia",
+    "/embassies/georgia",
+    "/embassies/germany",
+    "/embassies/greece",
+    "/embassies/ghana",
+    "/embassies/guyana",
+    "/embassies/guinea",
+    "/embassies/haiti",
+    "/embassies/hungary",
+    "/embassies/indonesia",
+    "/embassies/india",
+    "/embassies/iran",
+    "/embassies/iraq",
+    "/embassies/italy",
+    "/embassies/ivory-coast",
+    "/embassies/japan",
+    "/embassies/jordan",
+    "/embassies/kazakhstan",
+    "/embassies/kenya",
+    "/embassies/kosovo",
+    "/embassies/kuwait",
+    "/embassies/kyrgyzstan",
+    "/embassies/lebanon",
+    "/embassies/liberia",
+    "/embassies/libya",
+    "/embassies/malawi",
+    "/embassies/malaysia",
+    "/embassies/malta",
+    "/embassies/mali",
+    "/embassies/mauritania",
+    "/embassies/moldova",
+    "/embassies/mexico",
+    "/embassies/morocco",
+    "/embassies/mozambique",
+    "/embassies/netherlands",
+    "/embassies/nepal",
+    "/embassies/nigeria",
+    "/embassies/niger",
+    "/embassies/north-macedonia",
+    "/embassies/oman",
+    "/embassies/pakistan",
+    "/embassies/palestine",
+    "/embassies/panama",
+    "/embassies/paraguay",
+    "/embassies/peru",
+    "/embassies/philippines",
+    "/embassies/poland",
+    "/embassies/portugal",
+    "/embassies/romania",
+    "/embassies/russia",
+    "/embassies/rwanda",
+    "/embassies/saudi-arabia",
+    "/embassies/senegal",
+    "/embassies/serbia",
+    "/embassies/singapore",
+    "/embassies/somalia",
+    "/embassies/south-africa",
+    "/embassies/south-korea",
+    "/embassies/spain",
+    "/embassies/sri-lanka",
+    "/embassies/sudan",
+    "/embassies/sweden",
+    "/embassies/switzerland",
+    "/embassies/syria",
+    "/embassies/tajikistan",
+    "/embassies/tanzania",
+    "/embassies/thailand",
+    "/embassies/tunisia",
+    "/embassies/t-rkiye",
+    "/embassies/uganda",
+    "/embassies/ukraine",
+    "/embassies/united-kingdom",
+    "/embassies/united-states",
+    "/embassies/uruguay",
+    "/embassies/venezuela",
+    "/embassies/vietnam",
+    "/embassies/yemen"
+  ],
+  "noTitle": [],
+  "genericTitle": [
+    "/",
+    "/about",
+    "/visa-types",
+    "/services",
+    "/countries",
+    "/blog",
+    "/embassies",
+    "/contact",
+    "/eligibility",
+    "/embassies/algeria",
+    "/embassies/afghanistan",
+    "/embassies/albania",
+    "/embassies/angola",
+    "/embassies/armenia",
+    "/embassies/australia",
+    "/embassies/argentina",
+    "/embassies/azerbaijan",
+    "/embassies/austria",
+    "/embassies/bangladesh",
+    "/embassies/belarus",
+    "/embassies/belgium",
+    "/embassies/bosnia-and-herzegovina",
+    "/embassies/benin",
+    "/embassies/brazil",
+    "/embassies/brunei",
+    "/embassies/burkina-faso",
+    "/embassies/bulgaria",
+    "/embassies/canada",
+    "/embassies/china",
+    "/embassies/costa-rica",
+    "/embassies/cuba",
+    "/embassies/croatia",
+    "/embassies/cyprus",
+    "/embassies/dominican-republic",
+    "/embassies/ecuador",
+    "/embassies/egypt",
+    "/embassies/el-salvador",
+    "/embassies/eritrea",
+    "/embassies/ethiopia",
+    "/embassies/france",
+    "/embassies/gambia",
+    "/embassies/georgia",
+    "/embassies/germany",
+    "/embassies/greece",
+    "/embassies/ghana",
+    "/embassies/guyana",
+    "/embassies/guinea",
+    "/embassies/haiti",
+    "/embassies/hungary",
+    "/embassies/indonesia",
+    "/embassies/india",
+    "/embassies/iran",
+    "/embassies/iraq",
+    "/embassies/italy",
+    "/embassies/ivory-coast",
+    "/embassies/japan",
+    "/embassies/jordan",
+    "/embassies/kazakhstan",
+    "/embassies/kenya",
+    "/embassies/kosovo",
+    "/embassies/kuwait",
+    "/embassies/kyrgyzstan",
+    "/embassies/lebanon",
+    "/embassies/liberia",
+    "/embassies/libya",
+    "/embassies/malawi",
+    "/embassies/malaysia",
+    "/embassies/malta",
+    "/embassies/mali",
+    "/embassies/mauritania",
+    "/embassies/moldova",
+    "/embassies/mexico",
+    "/embassies/morocco",
+    "/embassies/mozambique",
+    "/embassies/netherlands",
+    "/embassies/nepal",
+    "/embassies/nigeria",
+    "/embassies/niger",
+    "/embassies/north-macedonia",
+    "/embassies/oman",
+    "/embassies/pakistan",
+    "/embassies/palestine",
+    "/embassies/panama",
+    "/embassies/paraguay",
+    "/embassies/peru",
+    "/embassies/philippines",
+    "/embassies/poland",
+    "/embassies/portugal",
+    "/embassies/romania",
+    "/embassies/russia",
+    "/embassies/rwanda",
+    "/embassies/saudi-arabia",
+    "/embassies/senegal",
+    "/embassies/serbia",
+    "/embassies/singapore",
+    "/embassies/somalia",
+    "/embassies/south-africa",
+    "/embassies/south-korea",
+    "/embassies/spain",
+    "/embassies/sri-lanka",
+    "/embassies/sudan",
+    "/embassies/sweden",
+    "/embassies/switzerland",
+    "/embassies/syria",
+    "/embassies/tajikistan",
+    "/embassies/tanzania",
+    "/embassies/thailand",
+    "/embassies/tunisia",
+    "/embassies/t-rkiye",
+    "/embassies/uganda",
+    "/embassies/ukraine",
+    "/embassies/united-kingdom",
+    "/embassies/united-states",
+    "/embassies/uruguay",
+    "/embassies/venezuela",
+    "/embassies/vietnam",
+    "/embassies/yemen"
+  ],
+  "longTitle": [
+    "/refund-policy (68)",
+    "/services/qatar-financial-centre-qfc (68)",
+    "/services/100-percent-foreign-ownership-wll (66)",
+    "/services/qatar-science-technology-park-qstp (80)",
+    "/services/trade-representative-office (67)",
+    "/services/conversion-to-100-percent-foreign-wll (70)",
+    "/services/articles-of-association-amendment (73)",
+    "/services/annual-corporate-pro-package (76)",
+    "/services/employer-of-record-eor (67)",
+    "/services/offshore-contract-staffing (66)",
+    "/services/executive-search-headhunting (70)",
+    "/countries/saint-vincent-and-the-grenadines (68)",
+    "/blog/australia-tourist-visa-from-qatar-complete-guide-for-qatar-residents-in-2026 (97)",
+    "/blog/canada-visitor-visa-from-qatar-complete-guide-for-qatar-residents-in-2026 (94)",
+    "/blog/usa-tourist-visa-from-qatar-complete-guide-for-qatar-residents-in-2026 (91)",
+    "/blog/schengen-visa-from-qatar-complete-guide-for-qatar-residents-in-2026 (88)",
+    "/blog/japan-tourist-visa-from-qatar-2026-complete-guide-for-qatar-residents (90)",
+    "/blog/uk-visit-visa-from-qatar-a-complete-guide-for-qatar-residents-in-2026 (90)"
+  ],
+  "duplicateTitles": [
+    {
+      "title": "Venture Visionary",
+      "count": 117,
+      "pages": [
+        "/",
+        "/about",
+        "/visa-types",
+        "/services",
+        "/countries",
+        "/blog"
+      ]
+    }
+  ],
+  "noDescription": [],
+  "duplicateDescriptions": [
+    {
+      "description": "A premium visa and business consultancy platform for immigration pathways, company formati",
+      "count": 117,
+      "pages": [
+        "/",
+        "/about",
+        "/visa-types",
+        "/services",
+        "/countries",
+        "/blog"
+      ]
+    }
+  ],
+  "shortOrLongDesc": [
+    "/terms-and-conditions (175)"
+  ],
+  "noCanonical": 369,
+  "h1Problems": [],
+  "missingAlt": [],
+  "textIssues": [],
+  "brokenInternal": [
+    {
+      "href": "/embassies/andorra",
+      "status": 404,
+      "from": [
+        "/countries/andorra"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/antigua-and-barbuda",
+      "status": 404,
+      "from": [
+        "/countries/antigua-and-barbuda"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/bahamas",
+      "status": 404,
+      "from": [
+        "/countries/bahamas"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/bahrain",
+      "status": 404,
+      "from": [
+        "/countries/bahrain"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/barbados",
+      "status": 404,
+      "from": [
+        "/countries/barbados"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/belize",
+      "status": 404,
+      "from": [
+        "/countries/belize"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/bhutan",
+      "status": 404,
+      "from": [
+        "/countries/bhutan"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/bolivia",
+      "status": 404,
+      "from": [
+        "/countries/bolivia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/botswana",
+      "status": 404,
+      "from": [
+        "/countries/botswana"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/burundi",
+      "status": 404,
+      "from": [
+        "/countries/burundi"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/cameroon",
+      "status": 404,
+      "from": [
+        "/countries/cameroon"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/cape-verde",
+      "status": 404,
+      "from": [
+        "/countries/cape-verde"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/cambodia",
+      "status": 404,
+      "from": [
+        "/countries/cambodia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/chad",
+      "status": 404,
+      "from": [
+        "/countries/chad"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/chile",
+      "status": 404,
+      "from": [
+        "/countries/chile"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/colombia",
+      "status": 404,
+      "from": [
+        "/countries/colombia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/central-african-republic",
+      "status": 404,
+      "from": [
+        "/countries/central-african-republic"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/comoros",
+      "status": 404,
+      "from": [
+        "/countries/comoros"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/denmark",
+      "status": 404,
+      "from": [
+        "/countries/denmark"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/czechia",
+      "status": 404,
+      "from": [
+        "/countries/czechia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/djibouti",
+      "status": 404,
+      "from": [
+        "/countries/djibouti"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/dominica",
+      "status": 404,
+      "from": [
+        "/countries/dominica"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/dr-congo",
+      "status": 404,
+      "from": [
+        "/countries/dr-congo"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/equatorial-guinea",
+      "status": 404,
+      "from": [
+        "/countries/equatorial-guinea"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/estonia",
+      "status": 404,
+      "from": [
+        "/countries/estonia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/eswatini",
+      "status": 404,
+      "from": [
+        "/countries/eswatini"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/fiji",
+      "status": 404,
+      "from": [
+        "/countries/fiji"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/finland",
+      "status": 404,
+      "from": [
+        "/countries/finland"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/gabon",
+      "status": 404,
+      "from": [
+        "/countries/gabon"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/grenada",
+      "status": 404,
+      "from": [
+        "/countries/grenada"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/guatemala",
+      "status": 404,
+      "from": [
+        "/countries/guatemala"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/guinea-bissau",
+      "status": 404,
+      "from": [
+        "/countries/guinea-bissau"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/honduras",
+      "status": 404,
+      "from": [
+        "/countries/honduras"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/iceland",
+      "status": 404,
+      "from": [
+        "/countries/iceland"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/ireland",
+      "status": 404,
+      "from": [
+        "/countries/ireland"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/israel",
+      "status": 404,
+      "from": [
+        "/countries/israel"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/jamaica",
+      "status": 404,
+      "from": [
+        "/countries/jamaica"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/kiribati",
+      "status": 404,
+      "from": [
+        "/countries/kiribati"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/laos",
+      "status": 404,
+      "from": [
+        "/countries/laos"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/latvia",
+      "status": 404,
+      "from": [
+        "/countries/latvia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/lesotho",
+      "status": 404,
+      "from": [
+        "/countries/lesotho"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/liechtenstein",
+      "status": 404,
+      "from": [
+        "/countries/liechtenstein"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/lithuania",
+      "status": 404,
+      "from": [
+        "/countries/lithuania"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/luxembourg",
+      "status": 404,
+      "from": [
+        "/countries/luxembourg"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/madagascar",
+      "status": 404,
+      "from": [
+        "/countries/madagascar"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/maldives",
+      "status": 404,
+      "from": [
+        "/countries/maldives"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/marshall-islands",
+      "status": 404,
+      "from": [
+        "/countries/marshall-islands"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/mauritius",
+      "status": 404,
+      "from": [
+        "/countries/mauritius"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/micronesia",
+      "status": 404,
+      "from": [
+        "/countries/micronesia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/monaco",
+      "status": 404,
+      "from": [
+        "/countries/monaco"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/mongolia",
+      "status": 404,
+      "from": [
+        "/countries/mongolia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/montenegro",
+      "status": 404,
+      "from": [
+        "/countries/montenegro"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/myanmar",
+      "status": 404,
+      "from": [
+        "/countries/myanmar"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/namibia",
+      "status": 404,
+      "from": [
+        "/countries/namibia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/nauru",
+      "status": 404,
+      "from": [
+        "/countries/nauru"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/new-zealand",
+      "status": 404,
+      "from": [
+        "/countries/new-zealand"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/nicaragua",
+      "status": 404,
+      "from": [
+        "/countries/nicaragua"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/north-korea",
+      "status": 404,
+      "from": [
+        "/countries/north-korea"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/norway",
+      "status": 404,
+      "from": [
+        "/countries/norway"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/palau",
+      "status": 404,
+      "from": [
+        "/countries/palau"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/papua-new-guinea",
+      "status": 404,
+      "from": [
+        "/countries/papua-new-guinea"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/qatar",
+      "status": 404,
+      "from": [
+        "/countries/qatar"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/republic-of-the-congo",
+      "status": 404,
+      "from": [
+        "/countries/republic-of-the-congo"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/saint-lucia",
+      "status": 404,
+      "from": [
+        "/countries/saint-lucia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/saint-vincent-and-the-grenadines",
+      "status": 404,
+      "from": [
+        "/countries/saint-vincent-and-the-grenadines"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/saint-kitts-and-nevis",
+      "status": 404,
+      "from": [
+        "/countries/saint-kitts-and-nevis"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/samoa",
+      "status": 404,
+      "from": [
+        "/countries/samoa"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/san-marino",
+      "status": 404,
+      "from": [
+        "/countries/san-marino"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/s-o-tom-and-pr-ncipe",
+      "status": 404,
+      "from": [
+        "/countries/s-o-tom-and-pr-ncipe"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/sierra-leone",
+      "status": 404,
+      "from": [
+        "/countries/sierra-leone"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/seychelles",
+      "status": 404,
+      "from": [
+        "/countries/seychelles"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/slovakia",
+      "status": 404,
+      "from": [
+        "/countries/slovakia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/slovenia",
+      "status": 404,
+      "from": [
+        "/countries/slovenia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/solomon-islands",
+      "status": 404,
+      "from": [
+        "/countries/solomon-islands"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/south-sudan",
+      "status": 404,
+      "from": [
+        "/countries/south-sudan"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/suriname",
+      "status": 404,
+      "from": [
+        "/countries/suriname"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/timor-leste",
+      "status": 404,
+      "from": [
+        "/countries/timor-leste"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/togo",
+      "status": 404,
+      "from": [
+        "/countries/togo"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/tonga",
+      "status": 404,
+      "from": [
+        "/countries/tonga"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/trinidad-and-tobago",
+      "status": 404,
+      "from": [
+        "/countries/trinidad-and-tobago"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/turkmenistan",
+      "status": 404,
+      "from": [
+        "/countries/turkmenistan"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/tuvalu",
+      "status": 404,
+      "from": [
+        "/countries/tuvalu"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/united-arab-emirates",
+      "status": 404,
+      "from": [
+        "/countries/united-arab-emirates"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/uzbekistan",
+      "status": 404,
+      "from": [
+        "/countries/uzbekistan"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/vanuatu",
+      "status": 404,
+      "from": [
+        "/countries/vanuatu"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/vatican-city",
+      "status": 404,
+      "from": [
+        "/countries/vatican-city"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/zambia",
+      "status": 404,
+      "from": [
+        "/countries/zambia"
+      ],
+      "fromCount": 1
+    },
+    {
+      "href": "/embassies/zimbabwe",
+      "status": 404,
+      "from": [
+        "/countries/zimbabwe"
+      ],
+      "fromCount": 1
+    }
+  ],
+  "brokenExternal": [
+    {
+      "href": "https://hukoomi.gov.qa/en/directory?path=embassies",
+      "status": 403,
+      "fromCount": 109,
+      "from": [
+        "/embassies",
+        "/embassies/algeria",
+        "/embassies/afghanistan"
+      ]
+    },
+    {
+      "href": "https://doha.mfa.gov.az/en",
+      "status": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "fromCount": 1,
+      "from": [
+        "/embassies/azerbaijan"
+      ]
+    },
+    {
+      "href": "https://www.cancilleria.gob.ec/catar/?fbclid=IwAR2h5rest4hnkTfoSGpFhQsQJ99-1RP0prW5mPotXFg8l23uJDkfovkcZyI",
+      "status": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "fromCount": 1,
+      "from": [
+        "/embassies/ecuador"
+      ]
+    },
+    {
+      "href": "http://www.mfa.gov.cy/mfa/embassies/embassy_doha.nsf/DMLcontactus_en/DMLcontactus_en?OpenDocument",
+      "status": 404,
+      "fromCount": 1,
+      "from": [
+        "/embassies/cyprus"
+      ]
+    },
+    {
+      "href": "https://www.kln.gov.my/web/qat_doha",
+      "status": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "fromCount": 1,
+      "from": [
+        "/embassies/malaysia"
+      ]
+    },
+    {
+      "href": "http://qatar.mfa.md/",
+      "status": "ENOTFOUND",
+      "fromCount": 1,
+      "from": [
+        "/embassies/moldova"
+      ]
+    },
+    {
+      "href": "https://qatar.mfa.gov.ir/",
+      "status": "fetch failed",
+      "fromCount": 1,
+      "from": [
+        "/embassies/iran"
+      ]
+    },
+    {
+      "href": "https://doha.foreignaffairs.gov.ng/",
+      "status": "ERR_TLS_CERT_ALTNAME_INVALID",
+      "fromCount": 1,
+      "from": [
+        "/embassies/nigeria"
+      ]
+    },
+    {
+      "href": "https://doha.mfa.gov.mk/en/",
+      "status": "CERT_HAS_EXPIRED",
+      "fromCount": 1,
+      "from": [
+        "/embassies/north-macedonia"
+      ]
+    },
+    {
+      "href": "https://www.mre.gov.py/index.php/representaciones/embajadas-del-paraguay-en-el-mundo/asia/embapar-qatar?fbclid=IwAR0spWdhoCBi-9tFwWFf28wQmMZyEIgbCMKve",
+      "status": 403,
+      "fromCount": 1,
+      "from": [
+        "/embassies/paraguay"
+      ]
+    },
+    {
+      "href": "https://dohape.dfa.gov.ph/",
+      "status": 403,
+      "fromCount": 1,
+      "from": [
+        "/embassies/philippines"
+      ]
+    },
+    {
+      "href": "https://mire.gob.pa/ministerio/embajada-y-consulado/doha-embajada-y-seccion-cultural/",
+      "status": 404,
+      "fromCount": 1,
+      "from": [
+        "/embassies/panama"
+      ]
+    },
+    {
+      "href": "http://doha.mae.ro/en",
+      "status": 503,
+      "fromCount": 1,
+      "from": [
+        "/embassies/romania"
+      ]
+    },
+    {
+      "href": "https://syrembassy.com",
+      "status": "ERR_TLS_CERT_ALTNAME_INVALID",
+      "fromCount": 1,
+      "from": [
+        "/embassies/syria"
+      ]
+    },
+    {
+      "href": "https://qatar.mfa.gov.ua/en",
+      "status": 403,
+      "fromCount": 1,
+      "from": [
+        "/embassies/ukraine"
+      ]
+    },
+    {
+      "href": "https://qa.usembassy.gov/",
+      "status": "UND_ERR_HEADERS_OVERFLOW",
+      "fromCount": 1,
+      "from": [
+        "/embassies/united-states"
+      ]
+    },
+    {
+      "href": "https://overseas.mofa.go.kr/qa-en/index.do",
+      "status": "The operation was aborted due to timeout",
+      "fromCount": 1,
+      "from": [
+        "/embassies/south-korea"
+      ]
+    },
+    {
+      "href": "https://www.vietnamembassy-qatar.org/",
+      "status": "The operation was aborted due to timeout",
+      "fromCount": 1,
+      "from": [
+        "/embassies/vietnam"
+      ]
+    }
+  ],
+  "internalLinkCount": 325,
+  "externalLinkCount": 441
+}

@@ -78,9 +78,9 @@ export default async function ServicesPage() {
             </p>
           </Reveal>
 
-          <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
+          <div className="grid auto-rows-fr gap-4 sm:gap-6 md:grid-cols-2">
             {visaServices.map((service, index) => (
-              <Reveal key={service.slug} delay={index * 0.05}>
+              <Reveal key={service.slug} delay={index * 0.05} className="h-full">
                 <Link
                   href={service.href}
                   className="group flex h-full flex-col rounded-[1.35rem] border border-[#073646]/10 bg-white p-5 shadow-[0_16px_40px_rgba(7,54,70,0.08)] transition hover:-translate-y-1 hover:border-[#d4af37]/45 sm:rounded-[1.75rem] sm:p-7"
