@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!service) return { title: "Service" };
 
   return {
-    title: `${service.title} | Venture Visionary`,
+    title: service.seoTitle ?? `${service.title} | Venture Visionary`,
     description: service.shortDesc,
   };
 }

@@ -8,6 +8,11 @@ export type BusinessServiceSection = {
   items?: string[];
 };
 
+export type BusinessServiceProcessStep = {
+  title: string;
+  detail: string;
+};
+
 export type BusinessService = {
   slug: string;
   category:
@@ -19,6 +24,8 @@ export type BusinessService = {
     | "other";
   categoryLabel: string;
   title: string;
+  /** Optional browser/SEO title; falls back to `${title} | Venture Visionary`. */
+  seoTitle?: string;
   shortDesc: string;
   eyebrow: string;
   headline: string;
@@ -28,6 +35,8 @@ export type BusinessService = {
   benefitsTitle: string;
   benefits: string[];
   sections: BusinessServiceSection[];
+  /** When set, replaces the default process timeline on the service page. */
+  processSteps?: BusinessServiceProcessStep[];
   whyUsTitle: string;
   whyUs: string[];
   ctaTitle: string;
