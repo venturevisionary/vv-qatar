@@ -1984,40 +1984,76 @@ export const businessServices: BusinessService[] = [
     "slug": "business-setup-serbia",
     "category": "other",
     "categoryLabel": "Other Services",
-    "title": "Business Setup in Serbia",
-    "shortDesc": "Global business setup support for entrepreneurs expanding beyond Qatar into Serbia.",
-    "eyebrow": "Global Business Setup",
-    "headline": "Expand Beyond Qatar with Confident Global Setup",
-    "subheadline": "Explore company formation support in Serbia as part of Venture Visionary’s global business setup advisory.",
+    "title": "Serbia Business Setup & Market Entry",
+    "seoTitle": "Serbia Business Setup from Qatar",
+    "shortDesc": "Establish your business in Serbia from Qatar with professional business setup, documentation, local coordination and market-entry support from Venture Visionary.",
+    "eyebrow": "Serbia Business Setup from Qatar",
+    "headline": "Set up in Serbia while you stay rooted in Qatar",
+    "subheadline": "Professional business setup, documentation and market-entry support for Qatar residents, entrepreneurs and companies expanding into Serbia — coordinated through Venture Visionary with local Serbian professionals.",
     "overviewTitle": "Overview",
-    "overview": "For entrepreneurs seeking international expansion, we provide guided support for business setup pathways in Serbia — from structure selection to documentation readiness — coordinated with your Qatar base.",
+    "overview": "Venture Visionary helps Qatar-based entrepreneurs, business owners and companies establish a presence in Serbia. From first consultation to company formation and market-entry readiness, we guide the journey Qatar → Venture Visionary → Serbia business setup → local Serbian professional coordination — without turning this into a Serbian law-firm partnership pitch.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
-      "Strategic market-entry advisory",
-      "Entity structure guidance",
-      "Documentation readiness support",
-      "Cross-border coordination with your Qatar operations",
-      "Dedicated consultant for expansion planning"
+      "Built for Qatar residents, entrepreneurs and companies",
+      "Clear Serbia company formation pathway",
+      "Document checklist and preparation support",
+      "Coordination with qualified Serbian local professionals",
+      "Market-entry guidance aligned to your Qatar base",
+      "Dedicated consultant through every stage"
     ],
     "sections": [
       {
         "title": "How We Help",
         "items": [
-          "Initial feasibility consultation",
+          "Initial feasibility consultation for Serbia market entry",
           "Company structure recommendations",
           "Document checklist and preparation guidance",
-          "Coordination with trusted local partners"
+          "Coordination with Serbian authorities and local professionals",
+          "Ongoing updates until your next practical step is clear"
         ]
+      },
+      {
+        "title": "Local Professional Partner Network",
+        "intro": "We collaborate with qualified Serbian lawyers, accountants, consultants and other local professionals to support company formation and market-entry services.",
+        "items": [
+          "Serbian lawyers for company formation filings",
+          "Accountants and tax-oriented local support",
+          "Consultants for practical market-entry coordination",
+          "Clear handoff between Venture Visionary and local professionals"
+        ]
+      }
+    ],
+    "processSteps": [
+      {
+        "title": "Consultation & assessment",
+        "detail": "Share your Serbia goal from Qatar. We map structure options, timeline and required documents."
+      },
+      {
+        "title": "Document preparation",
+        "detail": "We prepare checklists and guide every supporting file before filings begin."
+      },
+      {
+        "title": "Authority Submission",
+        "detail": "Our team coordinates the required filings and documentation with the relevant Serbian authorities and local professional partners."
+      },
+      {
+        "title": "Tracking & updates",
+        "detail": "You receive clear progress updates until your Serbia setup stage is complete."
+      },
+      {
+        "title": "Handover & next steps",
+        "detail": "We deliver outcomes and advise on banking, compliance and market-entry next steps."
       }
     ],
     "whyUsTitle": "Why Choose Venture Visionary?",
     "whyUs": [
-      "Qatar-rooted advisors with global expansion mindset",
+      "Qatar-based consultancy coordinating Serbia market entry",
+      "Customer-facing guidance — not a law-firm partnership page",
       "Transparent process and communication",
-      "End-to-end coordination support"
+      "End-to-end coordination with local Serbian professionals"
     ],
-    "ctaTitle": "Planning Business Setup in Serbia?",
-    "ctaBody": "Talk to our team about global company formation options.",
+    "ctaTitle": "Planning Serbia Business Setup from Qatar?",
+    "ctaBody": "Talk to our team about company formation, documentation and local coordination for Serbia market entry.",
     "primaryCta": "Get Free Consultation",
     "secondaryCta": "WhatsApp Us Now",
     "image": "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1600&q=85"

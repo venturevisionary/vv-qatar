@@ -38,6 +38,14 @@ type BusinessServiceViewProps = {
 };
 
 function deriveProcessSteps(service: BusinessService) {
+  if (service.processSteps?.length) {
+    return service.processSteps.map((step, index) => ({
+      step: String(index + 1).padStart(2, "0"),
+      title: step.title,
+      detail: step.detail,
+    }));
+  }
+
   const processSection = service.sections.find(
     (section) =>
       section.items?.length && /process|roadmap|method|steps/i.test(section.title)
