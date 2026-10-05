@@ -11,6 +11,10 @@ export type BlogArticle = {
   publishedAt: string;
   /** Byline chosen in admin, e.g. "Manager" */
   publishedBy?: string;
+  /** SEO title from admin — falls back to `title` in page metadata */
+  metaTitle?: string | null;
+  /** SEO / social description from admin — falls back to `excerpt` */
+  metaDesc?: string | null;
   /** Full briefing body — HTML from CMS or bundled copy */
   content: string;
   takeaways?: string[];

@@ -43,6 +43,18 @@ export default async function AdminBlogPage() {
   const fields = [
     { name: "title", label: "Title", required: true },
     {
+      name: "metaTitle",
+      label: "SEO / Meta title",
+      type: "text" as const,
+      placeholder: "Google title — leave empty to use the post title",
+    },
+    {
+      name: "metaDesc",
+      label: "Meta description",
+      type: "textarea" as const,
+      placeholder: "Short summary for Google & social previews (about 150–160 characters)",
+    },
+    {
       name: "category",
       label: "Category",
       type: "blog-category" as const,
@@ -76,7 +88,7 @@ export default async function AdminBlogPage() {
 
       <AdminCreateFormCard
         title="Create blog post"
-        description="Select Visa or Business, then choose from the dropdown. Custom stays free-text. Cover image is optional."
+        description="Select Visa or Business, then choose from the dropdown. Add SEO title and meta description for Google. Cover image is optional."
         endpoint="/api/cms/blog"
         submitLabel="Create post"
         fields={fields}
@@ -148,6 +160,8 @@ export default async function AdminBlogPage() {
                                 : categoryName,
                             coverImage: post.coverImage ?? "",
                             links: JSON.stringify(post.links ?? []),
+                            metaTitle: "",
+                            metaDesc: "",
                             publishedBy: post.publishedBy || DEFAULT_BLOG_PUBLISHER,
                             isPublished: post.isPublished,
                           }}

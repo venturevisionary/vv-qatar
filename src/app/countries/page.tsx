@@ -5,6 +5,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { CONTINENT_META, paramToContinent } from "@/lib/continents";
 import { getCountries, getPageContent } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/countries");
 
 type CountriesPageProps = {
   searchParams: Promise<{ continent?: string }>;

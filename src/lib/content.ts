@@ -661,6 +661,8 @@ function mapBlogPost(
     coverImage: string | null;
     tags: string[];
     links?: unknown;
+    metaTitle?: string | null;
+    metaDesc?: string | null;
     publishedAt: Date | null;
     publishedBy?: string | null;
     createdAt: Date;
@@ -686,13 +688,16 @@ function mapBlogPost(
     title: post.title,
     slug: post.slug,
     category,
-    excerpt: matched?.excerpt ?? excerptFromHtml(post.content),
+    excerpt:
+      post.metaDesc?.trim() || matched?.excerpt || excerptFromHtml(post.content),
     // Admin cover is optional — never inject default / static fallback images
     image: cover ? resolveMediaUrl(cover, cover) : null,
     region: regionTag ?? matched?.region ?? "Global",
     // Full timestamp — formatted in Qatar time so late-night posts keep the right day.
     publishedAt: (post.publishedAt ?? post.createdAt).toISOString(),
     publishedBy: post.publishedBy || DEFAULT_BLOG_PUBLISHER,
+    metaTitle: post.metaTitle?.trim() || null,
+    metaDesc: post.metaDesc?.trim() || null,
     content: contentLooksThin ? (matched?.content ?? rawContent) : rawContent,
     takeaways: matched?.takeaways,
     links: (() => {
@@ -713,6 +718,8 @@ export const getBlogPosts = cache(async (): Promise<BlogArticle[]> => {
           coverImage: true,
           tags: true,
           links: true,
+          metaTitle: true,
+          metaDesc: true,
           publishedAt: true,
           publishedBy: true,
           createdAt: true,

@@ -6,12 +6,13 @@ import { CareerPageContent } from "@/components/sections/career-page";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCanonical("/career", {
   title: "Career",
   description:
     "Join Venture Visionary in Doha. Explore open job vacancies in visa advisory, client relations, compliance, and growth.",
-};
+});
 
 export default async function CareerPage() {
   const page = await getPageContent("career", {

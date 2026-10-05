@@ -7,6 +7,9 @@ import { SocialLink } from "@/components/shared/social-link";
 import { pageHeroes } from "@/data/page-heroes";
 import { getGlobalContent, getPageContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/contact");
 
 export default async function ContactPage() {
   const [globalContent, page] = await Promise.all([

@@ -3,6 +3,9 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { AboutPageView } from "@/components/sections/about-page";
 import { defaultAboutPageContent } from "@/data/about";
 import { getGlobalContent, getSiteSetting } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/about");
 
 export default async function AboutPage() {
   const [{ officeLocations, siteConfig }, aboutContent] = await Promise.all([

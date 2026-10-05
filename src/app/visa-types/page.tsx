@@ -18,6 +18,9 @@ import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent, getSuccessStories, getVisaTypes } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/visa-types");
 
 const categoryIcons = {
   GraduationCap,

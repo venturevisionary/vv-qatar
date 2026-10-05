@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { BlogArticleView } from "@/components/sections/blog-article-view";
 import { PageShell } from "@/components/shared/page-shell";
 import { getBlogPost, getBlogPosts, getGlobalContent } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -77,8 +78,13 @@ export async function generateMetadata({
     return { title: "Briefing not found" };
   }
 
-  return {
-    title: article.title,
-    description: article.excerpt,
-  };
+  return withCanonical(`/blog/${slug}`, {
+    title: article.metaTitle?.trim() || article.title,
+    description: article.metaDesc?.trim() || article.excerpt,
+    openGraph: {
+      title: article.metaTitle?.trim() || article.title,
+      description: article.metaDesc?.trim() || article.excerpt,
+      images: article.image ? [{ url: article.image }] : undefined,
+    },
+  });
 }

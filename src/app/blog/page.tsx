@@ -5,6 +5,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { paramToBlogFilter, pillarLabel, type BlogPillarId } from "@/lib/blog-categories";
 import { getBlogPosts, getPageContent } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/blog");
 
 type BlogPageProps = {
   searchParams: Promise<{ category?: string }>;

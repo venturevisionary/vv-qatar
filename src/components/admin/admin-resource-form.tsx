@@ -386,6 +386,8 @@ export function AdminEditButton({
             coverImage?: string | null;
             content?: string;
             links?: unknown;
+            metaTitle?: string | null;
+            metaDesc?: string | null;
             publishedBy?: string | null;
             isPublished?: boolean;
             category?: { name?: string | null } | null;
@@ -398,6 +400,8 @@ export function AdminEditButton({
           content: post.content ?? "",
           category: post.category?.name ?? "Student Visa",
           links: JSON.stringify(post.links ?? []),
+          metaTitle: post.metaTitle ?? "",
+          metaDesc: post.metaDesc ?? "",
           publishedBy: post.publishedBy ?? "",
           isPublished: Boolean(post.isPublished),
         });

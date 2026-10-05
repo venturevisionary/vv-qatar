@@ -124,6 +124,10 @@ export async function POST(request: Request) {
   }
 
   const categoryId = await resolveCategoryId(categoryName);
+  const metaTitle =
+    typeof body.metaTitle === "string" ? body.metaTitle.trim() || null : null;
+  const metaDesc =
+    typeof body.metaDesc === "string" ? body.metaDesc.trim() || null : null;
 
   const post = await prisma.blogPost.create({
     data: {
@@ -136,6 +140,8 @@ export async function POST(request: Request) {
           : body.coverImage || null,
       tags: Array.isArray(body.tags) ? body.tags : [],
       links: parseBlogLinks(body.links),
+      metaTitle,
+      metaDesc,
       isPublished: Boolean(body.isPublished),
       publishedAt: body.isPublished ? new Date() : null,
       publishedBy: normalizeBlogPublisher(body.publishedBy),
@@ -177,6 +183,12 @@ export async function PATCH(request: Request) {
     data.coverImage = body.coverImage.trim() || null;
   }
   if (body.links !== undefined) data.links = parseBlogLinks(body.links);
+  if (typeof body.metaTitle === "string") {
+    data.metaTitle = body.metaTitle.trim() || null;
+  }
+  if (typeof body.metaDesc === "string") {
+    data.metaDesc = body.metaDesc.trim() || null;
+  }
   if (body.publishedBy !== undefined) {
     data.publishedBy = normalizeBlogPublisher(body.publishedBy);
   }

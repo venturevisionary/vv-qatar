@@ -9,6 +9,7 @@ import {
   getCountriesForContinent,
 } from "@/lib/continents";
 import { getCountries, getCountry, getGlobalContent, getSuccessStories } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
 
 export default async function CountryDetailPage({
   params,
@@ -75,8 +76,8 @@ export async function generateMetadata({
     return { title: "Country not found" };
   }
 
-  return {
+  return withCanonical(`/countries/${slug}`, {
     title: `${country.name} Visa from Qatar`,
     description: `Apply for a ${country.name} visa from Qatar with Venture Visionary — documents, processing guidance, and expert support.`,
-  };
+  });
 }
