@@ -2,6 +2,8 @@ import type { BlogLink } from "@/lib/blog-links";
 
 export type BlogArticle = {
   title: string;
+  /** On-page H1 — falls back to `title` when empty */
+  h1?: string | null;
   slug: string;
   category: string;
   excerpt: string;

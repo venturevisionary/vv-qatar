@@ -6,6 +6,13 @@ import { FloatingWhatsAppButton } from "@/components/shared/floating-whatsapp-bu
 import { TrackingNoscript, TrackingScripts } from "@/components/shared/tracking-scripts";
 import { WelcomeLeadPopup } from "@/components/shared/welcome-lead-popup";
 import { siteConfig } from "@/data/site";
+import { getSiteSetting } from "@/lib/content";
+import {
+  buildOrganizationJsonLd,
+  DEFAULT_SITE_SEO,
+  parseSiteSeo,
+  SITE_SEO_SETTING_KEY,
+} from "@/lib/site-seo";
 
 /** Brand moments only — logo, hero brand name, short accent marks */
 const displayFont = Berkshire_Swash({
@@ -31,72 +38,72 @@ const bodyFont = Alice({
 // Refresh database-backed public content without requiring a full redeploy.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.website),
-  title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
-  authors: [{ name: siteConfig.name, url: siteConfig.website }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
-  keywords: [
-    "visa consultancy Qatar",
-    "business consultancy Qatar",
-    "company formation Qatar",
-    "Venture Visionary",
-    "study visa",
-    "visit visa",
-    "immigration Doha",
-    "QFC company setup",
-  ],
-  icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-    ],
-    shortcut: "/favicon.png",
-    apple: "/apple-touch-icon.png",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_GB",
-    url: siteConfig.website,
-    siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: siteConfig.brandLogoAlt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: ["/og.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const raw = await getSiteSetting(SITE_SEO_SETTING_KEY, DEFAULT_SITE_SEO);
+  const seo = parseSiteSeo(raw);
+
+  return {
+    metadataBase: new URL(siteConfig.website),
+    title: {
+      default: seo.defaultTitle || siteConfig.name,
+      template: `%s | ${siteConfig.name}`,
+    },
+    description: seo.metaDescription || siteConfig.description,
+    applicationName: siteConfig.name,
+    authors: [{ name: siteConfig.name, url: siteConfig.website }],
+    creator: siteConfig.name,
+    publisher: siteConfig.name,
+    keywords: seo.keywords.length ? seo.keywords : DEFAULT_SITE_SEO.keywords,
+    icons: {
+      icon: [
+        { url: "/favicon.png", type: "image/png", sizes: "32x32" },
+        { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      ],
+      shortcut: "/favicon.png",
+      apple: "/apple-touch-icon.png",
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_GB",
+      url: siteConfig.website,
+      siteName: siteConfig.name,
+      title: seo.defaultTitle || siteConfig.name,
+      description: seo.metaDescription || siteConfig.description,
+      images: [
+        {
+          url: seo.ogImage || "/og.png",
+          width: 1200,
+          height: 630,
+          alt: siteConfig.brandLogoAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.defaultTitle || siteConfig.name,
+      description: seo.metaDescription || siteConfig.description,
+      images: [seo.ogImage || "/og.png"],
+    },
+    robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
     },
-  },
-};
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const raw = await getSiteSetting(SITE_SEO_SETTING_KEY, DEFAULT_SITE_SEO);
+  const seo = parseSiteSeo(raw);
+  const organizationJsonLd = buildOrganizationJsonLd(seo);
+
   return (
     <html
       lang="en"
@@ -104,6 +111,12 @@ export default function RootLayout({
       className={`${displayFont.variable} ${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
       <body className="flex min-h-full min-w-0 flex-col overflow-x-clip bg-[var(--background)] pb-[calc(6.25rem+env(safe-area-inset-bottom))] text-[#073646] md:pb-0">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         <TrackingNoscript />
         {children}
         <WelcomeLeadPopup />

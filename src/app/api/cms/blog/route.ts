@@ -128,10 +128,12 @@ export async function POST(request: Request) {
     typeof body.metaTitle === "string" ? body.metaTitle.trim() || null : null;
   const metaDesc =
     typeof body.metaDesc === "string" ? body.metaDesc.trim() || null : null;
+  const h1 = typeof body.h1 === "string" ? body.h1.trim() || null : null;
 
   const post = await prisma.blogPost.create({
     data: {
       title,
+      h1,
       slug,
       content,
       coverImage:
@@ -178,6 +180,7 @@ export async function PATCH(request: Request) {
     }
   }
   if (typeof body.title === "string") data.title = body.title.trim();
+  if (typeof body.h1 === "string") data.h1 = body.h1.trim() || null;
   if (typeof body.content === "string") data.content = body.content.trim();
   if (typeof body.coverImage === "string") {
     data.coverImage = body.coverImage.trim() || null;

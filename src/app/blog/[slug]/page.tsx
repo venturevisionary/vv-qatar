@@ -46,10 +46,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <SiteHeader />
       <PageShell
         eyebrow={article.category}
-        title={article.title}
-        description={article.excerpt}
+        title={article.h1?.trim() || article.title}
+        description={article.metaDesc?.trim() || article.excerpt}
         heroImage={article.image ?? undefined}
-        heroImageAlt={article.title}
+        heroImageAlt={article.h1?.trim() || article.title}
         heroVariant="article"
       >
         <BlogArticleView

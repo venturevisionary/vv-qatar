@@ -30,6 +30,7 @@ const PROVIDER_STYLE: Record<TrackingProvider, { icon: LucideIcon; color: string
   ga4: { icon: BarChart3, color: "#e37400", tint: "#fdf0e1" },
   gtm: { icon: Tags, color: "#246fdb", tint: "#e6effc" },
   tiktok: { icon: Video, color: "#111827", tint: "#eef0f3" },
+  linkedinInsight: { icon: Radar, color: "#0a66c2", tint: "#e8f1fb" },
 };
 
 const GTM_EVENTS = [

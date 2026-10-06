@@ -1,7 +1,12 @@
 /** Site setting key that stores the pixel / analytics configuration. */
 export const TRACKING_SETTING_KEY = "tracking";
 
-export type TrackingProvider = "metaPixel" | "ga4" | "gtm" | "tiktok";
+export type TrackingProvider =
+  | "metaPixel"
+  | "ga4"
+  | "gtm"
+  | "tiktok"
+  | "linkedinInsight";
 
 export type TrackingEntry = { id: string; enabled: boolean };
 
@@ -12,6 +17,7 @@ export const EMPTY_TRACKING_CONFIG: TrackingConfig = {
   ga4: { id: "", enabled: false },
   gtm: { id: "", enabled: false },
   tiktok: { id: "", enabled: false },
+  linkedinInsight: { id: "", enabled: false },
 };
 
 /**
@@ -24,6 +30,7 @@ export const TRACKING_ID_PATTERNS: Record<TrackingProvider, RegExp> = {
   ga4: /^G-[A-Z0-9]{4,16}$/,
   gtm: /^GTM-[A-Z0-9]{4,12}$/,
   tiktok: /^[A-Z0-9]{10,30}$/,
+  linkedinInsight: /^\d{5,12}$/,
 };
 
 export const TRACKING_PROVIDERS: Array<{
@@ -61,6 +68,14 @@ export const TRACKING_PROVIDERS: Array<{
     help: "Tracks page views and form submissions for TikTok ads.",
     whereToFind: "TikTok Ads Manager → Assets → Events → Web events → Pixel ID",
   },
+  {
+    key: "linkedinInsight",
+    label: "LinkedIn Insight Tag",
+    placeholder: "e.g. 1234567",
+    help: "Tracks website visits and conversions for LinkedIn Campaign Manager.",
+    whereToFind:
+      "LinkedIn Campaign Manager → Analyze → Insight Tag → Partner ID (numeric)",
+  },
 ];
 
 /** Pulls the ID out of a pasted install snippet or URL (e.g. the whole GTM <script> block). */
@@ -71,7 +86,9 @@ const EMBEDDED_ID_PATTERNS: Partial<Record<TrackingProvider, RegExp>> = {
 
 export function normalizeTrackingId(provider: TrackingProvider, raw: unknown) {
   const value = String(raw ?? "").trim();
-  if (provider === "metaPixel") return value.replace(/\s/g, "");
+  if (provider === "metaPixel" || provider === "linkedinInsight") {
+    return value.replace(/\D/g, "");
+  }
   const embedded = EMBEDDED_ID_PATTERNS[provider]?.exec(value);
   return (embedded ? embedded[0] : value).toUpperCase();
 }
