@@ -91,7 +91,7 @@ export const aboutTeam = [
     bio: "Provides pathway-focused guidance for clients exploring education, travel, work, family, or migration options.",
     bioMobile: "Guidance for study, visit, work, family, and migration.",
   },
-] as const;
+];
 
 export const aboutPrinciples = [
   {

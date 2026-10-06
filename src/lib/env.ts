@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+const emptyToUndefined = (value: string | undefined) => {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+};
+
 const envSchema = z.object({
   DATABASE_URL: z.string().min(1).optional(),
   AUTH_SECRET: z.string().min(1).optional(),
@@ -11,12 +16,12 @@ const envSchema = z.object({
 });
 
 export const env = envSchema.parse({
-  DATABASE_URL: process.env.DATABASE_URL,
-  AUTH_SECRET: process.env.AUTH_SECRET,
-  AUTH_URL: process.env.AUTH_URL,
-  ADMIN_MASTER_KEY: process.env.ADMIN_MASTER_KEY,
-  IMGBB_API_KEY: process.env.IMGBB_API_KEY,
-  CAL_COM_BOOKING_URL: process.env.CAL_COM_BOOKING_URL,
+  DATABASE_URL: emptyToUndefined(process.env.DATABASE_URL),
+  AUTH_SECRET: emptyToUndefined(process.env.AUTH_SECRET),
+  AUTH_URL: emptyToUndefined(process.env.AUTH_URL),
+  ADMIN_MASTER_KEY: emptyToUndefined(process.env.ADMIN_MASTER_KEY),
+  IMGBB_API_KEY: emptyToUndefined(process.env.IMGBB_API_KEY),
+  CAL_COM_BOOKING_URL: emptyToUndefined(process.env.CAL_COM_BOOKING_URL),
 });
 
 export function requireServerEnv(name: keyof typeof env) {

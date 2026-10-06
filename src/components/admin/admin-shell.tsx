@@ -17,6 +17,7 @@ import {
   Settings,
   Shield,
   Sparkles,
+  UserRound,
   Users,
 } from "lucide-react";
 
@@ -28,6 +29,7 @@ const nav = [
   { href: "/admin/dashboard/blog", label: "Blog / News", icon: Newspaper },
   { href: "/admin/dashboard/success-stories", label: "Success Stories", icon: Sparkles },
   { href: "/admin/dashboard/testimonials", label: "Testimonials", icon: MessageSquareQuote },
+  { href: "/admin/dashboard/about-team", label: "About Team", icon: UserRound },
   { href: "/admin/dashboard/services", label: "Services", icon: BookOpen },
   { href: "/admin/dashboard/visa-types", label: "Visa Types", icon: FileText },
   { href: "/admin/dashboard/countries", label: "Countries", icon: Globe2 },
