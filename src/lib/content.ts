@@ -656,6 +656,7 @@ export type BlogCardContent = BlogArticle;
 function mapBlogPost(
   post: {
     title: string;
+    h1?: string | null;
     slug: string;
     content: string;
     coverImage: string | null;
@@ -686,6 +687,7 @@ function mapBlogPost(
 
   return {
     title: post.title,
+    h1: post.h1?.trim() || null,
     slug: post.slug,
     category,
     excerpt:
@@ -714,6 +716,7 @@ export const getBlogPosts = cache(async (): Promise<BlogArticle[]> => {
         where: { isPublished: true },
         select: {
           title: true,
+          h1: true,
           slug: true,
           coverImage: true,
           tags: true,

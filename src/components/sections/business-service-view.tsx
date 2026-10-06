@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -17,6 +18,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { HoverLift, Reveal, Stagger, StaggerItem } from "@/components/shared/reveal";
 import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
+import { BusinessLeadDialog } from "@/components/shared/business-lead-dialog";
 import { SafeImage } from "@/components/shared/safe-image";
 import type { BusinessService } from "@/data/business-services";
 import type { SuccessStory } from "@/data/success-stories";
@@ -110,6 +112,7 @@ export function BusinessServiceView({
   successStories = [],
 }: BusinessServiceViewProps) {
   const shouldReduceMotion = useReducedMotion();
+  const [businessFormOpen, setBusinessFormOpen] = useState(false);
   const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
     `Hello, I would like consultation for ${service.title}.`
   )}`;
@@ -177,14 +180,15 @@ export function BusinessServiceView({
             </StaggerItem>
             <StaggerItem className="flex w-full min-w-0 flex-col gap-2.5 pt-1 sm:flex-row sm:gap-3 sm:pt-2">
               <HoverLift lift={4} className="w-full sm:w-auto">
-                <Link
-                  href="/contact"
+                <button
+                  type="button"
+                  onClick={() => setBusinessFormOpen(true)}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#d4af37] px-5 py-3.5 text-center text-sm font-semibold text-[#073646] transition hover:bg-white sm:w-auto sm:px-6"
                 >
                   <span className="sm:hidden">{mobilePrimaryCta}</span>
                   <span className="hidden sm:inline">{service.primaryCta}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
-                </Link>
+                </button>
               </HoverLift>
               <HoverLift lift={4} className="w-full sm:w-auto">
                 <a
@@ -223,13 +227,14 @@ export function BusinessServiceView({
                 <Phone className="h-4 w-4 shrink-0 text-[#087d8c]" />
                 {siteConfig.phoneNumber}
               </a>
-              <Link
-                href="/eligibility"
+              <button
+                type="button"
+                onClick={() => setBusinessFormOpen(true)}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#073646] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto"
               >
-                Free consultation
+                Free business consultation
                 <ArrowRight className="h-4 w-4 shrink-0" />
-              </Link>
+              </button>
             </div>
           </Reveal>
 
@@ -478,14 +483,15 @@ export function BusinessServiceView({
                 ) : null}
               </div>
               <div className="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto lg:flex-col">
-                <Link
-                  href="/contact"
+                <button
+                  type="button"
+                  onClick={() => setBusinessFormOpen(true)}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#d4af37] px-5 py-3.5 text-center text-sm font-semibold text-[#073646] hover:bg-white sm:w-auto sm:px-6"
                 >
                   <span className="sm:hidden">{mobilePrimaryCta}</span>
                   <span className="hidden sm:inline">{service.primaryCta}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
-                </Link>
+                </button>
                 <a
                   href={whatsappLink}
                   target="_blank"
@@ -576,13 +582,14 @@ export function BusinessServiceView({
             </h2>
           </div>
           <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
-            <Link
-              href="/contact"
+            <button
+              type="button"
+              onClick={() => setBusinessFormOpen(true)}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#073646] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:px-6"
             >
               Get Free Consultation
               <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
+            </button>
             <a
               href={whatsappLink}
               target="_blank"
@@ -595,6 +602,13 @@ export function BusinessServiceView({
           </div>
         </div>
       </section>
+
+      <BusinessLeadDialog
+        open={businessFormOpen}
+        onClose={() => setBusinessFormOpen(false)}
+        serviceSlug={service.slug}
+        serviceTitle={service.title}
+      />
     </div>
   );
 }

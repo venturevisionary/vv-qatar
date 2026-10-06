@@ -9,6 +9,15 @@ import { isValidFullPhone } from "@/data/phone-country-codes";
 import { showError, showSuccess } from "@/lib/sweetalert";
 import { trackLead } from "@/lib/tracking";
 
+const VISA_INTERESTS = [
+  "Study / student visa",
+  "Visit / tourist visa",
+  "Work / employment visa",
+  "Family / dependent visa",
+  "Migration / long-term pathway",
+  "General visa consultation",
+] as const;
+
 type QuickIntakeFormProps = {
   sourcePage: string;
   interest?: string;
@@ -20,6 +29,9 @@ type QuickIntakeFormProps = {
   footnote?: string;
   showLegalNote?: boolean;
   variant?: "light" | "card";
+  /** Show labelled fields + visa pathway picker (contact page). */
+  showFieldLabels?: boolean;
+  showInterestPicker?: boolean;
 };
 
 type Status = "idle" | "loading";
@@ -35,10 +47,13 @@ export function QuickIntakeForm({
   footnote = "Share your details and our visa experts will guide the next steps.",
   showLegalNote = false,
   variant = "light",
+  showFieldLabels = false,
+  showInterestPicker = false,
 }: QuickIntakeFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [selectedInterest, setSelectedInterest] = useState(interest);
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -69,7 +84,7 @@ export function QuickIntakeForm({
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
-          interest,
+          interest: selectedInterest,
           sourcePage,
           subject,
         }),
@@ -88,14 +103,15 @@ export function QuickIntakeForm({
         return;
       }
 
-      trackLead("quick_intake", { page: sourcePage, interest });
+      trackLead("quick_intake", { page: sourcePage, interest: selectedInterest });
       setName("");
       setEmail("");
       setPhone("");
+      setSelectedInterest(interest);
       setStatus("idle");
       await showSuccess(
-        "Details received",
-        "Thank you — your enquiry is saved. Our visa experts will contact you shortly."
+        "Visa enquiry received",
+        "Thank you — saved as a Visa Consultancy lead. Our visa experts will contact you shortly."
       );
     } catch {
       setStatus("idle");
@@ -132,34 +148,67 @@ export function QuickIntakeForm({
       ) : null}
 
       <form className="grid gap-3 sm:gap-4" onSubmit={handleSubmit}>
-        <input
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className={inputClass}
-          placeholder="Full name"
-          autoComplete="name"
-        />
-        <input
-          required
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={inputClass}
-          placeholder="Email address"
-          autoComplete="email"
-        />
+        <label className="block space-y-1.5">
+          {showFieldLabels ? (
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+              Full name
+            </span>
+          ) : null}
+          <input
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={inputClass}
+            placeholder="Full name"
+            autoComplete="name"
+          />
+        </label>
+        <label className="block space-y-1.5">
+          {showFieldLabels ? (
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+              Email address
+            </span>
+          ) : null}
+          <input
+            required
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={inputClass}
+            placeholder="Email address"
+            autoComplete="email"
+          />
+        </label>
         <PhoneInputWithCountryCode
           label="Phone or WhatsApp"
           value={phone}
           onChange={setPhone}
           defaultDialCode="+974"
         />
+        {showInterestPicker ? (
+          <label className="block space-y-1.5">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
+              Visa pathway you need
+            </span>
+            <select
+              required
+              value={selectedInterest}
+              onChange={(e) => setSelectedInterest(e.target.value)}
+              className={inputClass}
+            >
+              {VISA_INTERESTS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
 
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#073646] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646] disabled:opacity-70"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#073646] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646] disabled:opacity-70"
         >
           {status === "loading" ? (
             <>

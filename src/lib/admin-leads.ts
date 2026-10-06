@@ -9,6 +9,7 @@ export type LeadSource =
   | "contact"
   | "popup"
   | "intake"
+  | "business"
   | "eligibility"
   | "callback"
   | "newsletter";
@@ -94,8 +95,18 @@ export function describePage(path?: string | null) {
   return path;
 }
 
-function contactSource(sourcePage: string | null): LeadSource {
+function contactSource(
+  sourcePage: string | null,
+  message?: string | null
+): LeadSource {
   if (sourcePage === "/welcome-popup") return "popup";
+  if (
+    sourcePage?.startsWith("/services/") ||
+    /^Business interest:/i.test(message || "") ||
+    /^Business Consultancy/i.test(message || "")
+  ) {
+    return "business";
+  }
   if (!sourcePage || sourcePage === "/contact") return "contact";
   return "intake";
 }
@@ -115,6 +126,8 @@ function stringList(value: unknown) {
 
 /** Welcome/intake leads store "Visa interest: X. Lead captured from Y." — pull out X. */
 function extractInterest(message: string) {
+  const business = message.match(/^Business interest:\s*(.+?)\./i);
+  if (business?.[1]?.trim()) return business[1].trim();
   const match = message.match(/^Visa interest:\s*(.+?)\.\s*Lead captured from/i);
   const interest = match?.[1]?.trim();
   // Forms without an interest picker send placeholder values — not useful to show.
@@ -128,8 +141,11 @@ function splitContact(contact: string) {
 }
 
 export function fromContactInquiry(item: ContactInquiry): AdminLead {
-  const source = contactSource(item.sourcePage);
-  const interest = source === "contact" ? undefined : extractInterest(item.message);
+  const rawSource = contactSource(item.sourcePage, item.message);
+  const interest = extractInterest(item.message);
+  const isVisaTagged = /^\[VISA\]/i.test(item.subject || "");
+  const source: LeadSource =
+    rawSource === "contact" && isVisaTagged ? "intake" : rawSource;
   const pageLabel = describePage(item.sourcePage ?? "/contact");
 
   return {
@@ -140,12 +156,22 @@ export function fromContactInquiry(item: ContactInquiry): AdminLead {
     email: item.email,
     phone: item.phone,
     title: interest
-      ? `Interested in: ${interest}`
+      ? source === "business"
+        ? `Business: ${interest}`
+        : `Visa: ${interest}`
       : source === "contact"
         ? item.subject
-        : "Free consultation request",
-    preview: source === "contact" ? item.message : item.subject,
-    message: source === "contact" ? item.message : undefined,
+        : source === "business"
+          ? "Business consultancy request"
+          : isVisaTagged
+            ? "Visa Consultancy enquiry"
+            : "Free consultation request",
+    preview:
+      source === "contact" || source === "business" ? item.message : item.subject,
+    message:
+      source === "contact" || source === "business" || isVisaTagged
+        ? item.message
+        : undefined,
     status: item.status,
     createdAt: item.createdAt.toISOString(),
     updatedAt: item.updatedAt.toISOString(),

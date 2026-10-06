@@ -41,18 +41,33 @@ export default async function AdminBlogPage() {
   });
 
   const fields = [
-    { name: "title", label: "Title", required: true },
+    {
+      name: "title",
+      label: "Post title (cards / listings)",
+      required: true,
+      hint: "Used in blog cards and admin lists. Not the SEO title and not necessarily the H1.",
+    },
+    {
+      name: "h1",
+      label: "H1 — page headline",
+      type: "text" as const,
+      placeholder: "Visible H1 on the article page",
+      hint: "On-page H1 only. Keep this separate from SEO title. Do not put the H1 inside the content editor.",
+    },
     {
       name: "metaTitle",
-      label: "SEO / Meta title",
+      label: "SEO title",
       type: "text" as const,
-      placeholder: "Google title — leave empty to use the post title",
+      placeholder: "Google SERP title (≈30–60 characters)",
+      hint: "Shown in Google / browser tab. Separate from H1. Leave empty to fall back to the post title.",
     },
     {
       name: "metaDesc",
       label: "Meta description",
       type: "textarea" as const,
-      placeholder: "Short summary for Google & social previews (about 150–160 characters)",
+      placeholder:
+        "Keyword + benefit + soft next step — aim for 120–160 characters (ideal ≈155)",
+      hint: "Format: primary keyword + clear benefit + soft CTA. Keep 120–160 characters for best SERP display.",
     },
     {
       name: "category",
@@ -66,7 +81,13 @@ export default async function AdminBlogPage() {
       type: "image" as const,
       placeholder: "Leave empty for a text-only post — no default image",
     },
-    { name: "content", label: "Content", type: "richtext" as const, required: true },
+    {
+      name: "content",
+      label: "Article content",
+      type: "richtext" as const,
+      required: true,
+      hint: "Body copy only — start with H2/H3 sections. Do not add another H1 here; set H1 in the field above.",
+    },
     { name: "links", label: "Useful links", type: "links" as const },
     {
       name: "publishedBy",
@@ -88,7 +109,7 @@ export default async function AdminBlogPage() {
 
       <AdminCreateFormCard
         title="Create blog post"
-        description="Select Visa or Business, then choose from the dropdown. Add SEO title and meta description for Google. Cover image is optional."
+        description="Set H1 and SEO title separately. Meta description should be 120–160 characters. Body content must not contain a second H1."
         endpoint="/api/cms/blog"
         submitLabel="Create post"
         fields={fields}
@@ -154,6 +175,7 @@ export default async function AdminBlogPage() {
                           fetchOnOpen
                           initialValues={{
                             title: post.title,
+                            h1: "",
                             category:
                               categoryName === "Uncategorized"
                                 ? "Visa Blog"
