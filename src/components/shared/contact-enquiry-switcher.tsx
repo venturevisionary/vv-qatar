@@ -173,10 +173,6 @@ export function ContactEnquirySwitcher() {
           >
             {track === "visa" ? (
               <div className="rounded-[1.15rem] border border-[#087d8c]/18 bg-[#f7fbfc]/80 p-3.5 sm:rounded-[1.35rem] sm:border-[#087d8c]/20 sm:bg-[linear-gradient(180deg,#f7fbfc_0%,#ffffff_40%)] sm:p-7">
-                <p className="mb-3 hidden rounded-2xl border border-[#087d8c]/15 bg-[#087d8c]/8 px-4 py-3 text-sm text-[#073646] sm:mb-5 sm:block">
-                  <span className="font-semibold text-[#087d8c]">Visa track · </span>
-                  Saved in admin as a <strong>Visa Consultancy</strong> lead.
-                </p>
                 <QuickIntakeForm
                   sourcePage="/contact"
                   interest="General visa consultation"
@@ -193,10 +189,6 @@ export function ContactEnquirySwitcher() {
               </div>
             ) : (
               <div className="rounded-[1.15rem] border border-[#d4af37]/35 bg-[#fffaf0]/70 p-3.5 sm:rounded-[1.35rem] sm:bg-[linear-gradient(180deg,#fffaf0_0%,#ffffff_45%)] sm:p-7">
-                <p className="mb-3 hidden rounded-2xl border border-[#d4af37]/30 bg-[#d4af37]/12 px-4 py-3 text-sm text-[#073646] sm:mb-5 sm:block">
-                  <span className="font-semibold text-[#8a6a12]">Business track · </span>
-                  Saved in admin as a <strong>Business Consultancy</strong> lead.
-                </p>
                 <BusinessIntakeForm
                   sourcePage="/contact"
                   serviceSlug="business-consultancy"
