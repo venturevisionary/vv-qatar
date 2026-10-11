@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Smaller self-contained server output for VPS / PM2 deploys
+  output: "standalone",
   async redirects() {
     return [
       { source: "/sitemap", destination: "/sitemap.xml", permanent: false },
