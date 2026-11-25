@@ -59,7 +59,7 @@ export default async function AdminCountriesPage() {
               {countries.map((country) => (
                 <tr key={country.id} className="border-t border-[#073646]/8">
                   <td className="px-4 py-3 font-medium">{country.name}</td>
-                  <td className="px-4 py-3">{country.region || "—"}</td>
+                  <td className="px-4 py-3">{country.region || ", "}</td>
                   <td className="px-4 py-3">
                     <TogglePublishButton
                       endpoint="/api/cms/countries"

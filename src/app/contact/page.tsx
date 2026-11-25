@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ConsultationBookingSection } from "@/components/sections/consultation-booking-section";
@@ -8,21 +10,31 @@ import { SocialLink } from "@/components/shared/social-link";
 import { pageHeroes } from "@/data/page-heroes";
 import { getGlobalContent, getPageContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = withCanonical("/contact");
+const contactFallback = {
+  eyebrow: "Contact",
+  title: "Visit us in Rawdat Al Khail or reach our visa experts anytime.",
+  description:
+    "Call, WhatsApp, or visit our Doha office for consultation support across study, work, visit, business, and migration pathways.",
+  heroImage: pageHeroes.contact.image,
+  heroAlt: pageHeroes.contact.alt,
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPageContent("contact", contactFallback);
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: "/contact",
+    image: page.heroImage,
+  });
+}
 
 export default async function ContactPage() {
   const [globalContent, page] = await Promise.all([
     getGlobalContent(),
-    getPageContent("contact", {
-      eyebrow: "Contact",
-      title: "Visit us in Rawdat Al Khail or reach our visa experts anytime.",
-      description:
-        "Call, WhatsApp, or visit our Doha office for consultation support across study, work, visit, business, and migration pathways.",
-      heroImage: pageHeroes.contact.image,
-      heroAlt: pageHeroes.contact.alt,
-    }),
+    getPageContent("contact", contactFallback),
   ]);
   const { businessHours, officeLocations, siteConfig, socialLinks } =
     globalContent;
@@ -42,6 +54,7 @@ export default async function ContactPage() {
         description={page.description}
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
+        path="/contact"
       >
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-8">
           <Reveal className="teal-card rounded-[1.5rem] p-5 sm:rounded-[2rem] sm:p-8">
@@ -170,7 +183,7 @@ export default async function ContactPage() {
                 Exact Office Map
               </p>
               <h2 className="mt-2 text-2xl font-semibold text-[#073646] sm:text-3xl">
-                Venture Visionary — Visa Consultancy in Qatar
+                Venture Visionary, Visa Consultancy in Qatar
               </h2>
               <p className="mt-2 text-sm text-slate-600">
                 403 B Ring Rd, Doha · Plus Code 7GGC+46

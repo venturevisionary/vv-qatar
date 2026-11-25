@@ -18,7 +18,7 @@ export const businessServices: BusinessService[] = [
     "overview": "Qatar has opened its market to global investors by allowing 100% foreign ownership in most sectors. This makes it one of the most attractive destinations for entrepreneurs and investors looking to expand in the GCC region. With our expert guidance, you can set up your company quickly while ensuring full compliance with local regulations.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
-      "100% foreign ownership — no local sponsor required",
+      "100% foreign ownership, no local sponsor required",
       "Full control over operations and decision-making",
       "Limited liability protection for shareholders",
       "Corporate bank account opening support",
@@ -137,7 +137,7 @@ export const businessServices: BusinessService[] = [
       },
       {
         "title": "Ownership & Control Insight",
-        "intro": "Although the legal structure requires a 51% Qatari partner, we help implement side agreements for profit distribution, management control clauses, and decision-making authority protection — so your business remains operationally controlled by you.",
+        "intro": "Although the legal structure requires a 51% Qatari partner, we help implement side agreements for profit distribution, management control clauses, and decision-making authority protection, so your business remains operationally controlled by you.",
         "items": [
           "Side agreements for profit distribution",
           "Management control clauses",
@@ -167,7 +167,7 @@ export const businessServices: BusinessService[] = [
     "shortDesc": "GCC nationals can establish a Qatar company with full ownership and equal commercial rights.",
     "eyebrow": "Business Setup",
     "headline": "Start Your Business in Qatar with Full GCC Ownership",
-    "subheadline": "If you are a GCC national, establish your company in Qatar with 100% ownership and enjoy rights and privileges comparable to Qatari citizens — without a local partner.",
+    "subheadline": "If you are a GCC national, establish your company in Qatar with 100% ownership and enjoy rights and privileges comparable to Qatari citizens, without a local partner.",
     "overviewTitle": "Overview",
     "overview": "Leverage Qatar’s powerful economy, strategic location, and business-friendly environment to expand your success across the Gulf with a fully owned GCC company structure.",
     "benefitsTitle": "Why Choose This Structure?",
@@ -227,7 +227,7 @@ export const businessServices: BusinessService[] = [
     "shortDesc": "Form a QFC company with 100% foreign ownership, English common law, and international market access.",
     "eyebrow": "Business Setup",
     "headline": "Establish Your Business in a World-Class Financial Hub",
-    "subheadline": "Set up your company in the Qatar Financial Centre — a globally recognised platform offering 100% foreign ownership, a robust legal framework, and access to international markets.",
+    "subheadline": "Set up your company in the Qatar Financial Centre, a globally recognised platform offering 100% foreign ownership, a robust legal framework, and access to international markets.",
     "overviewTitle": "Overview",
     "overview": "Position your business in the heart of the Middle East with a system designed for growth, scalability, and global expansion under an independent regulatory environment.",
     "benefitsTitle": "Why Choose QFC?",
@@ -385,7 +385,7 @@ export const businessServices: BusinessService[] = [
     "whyUs": [
       "Free zone specialists with proven experience",
       "Fast and smooth incorporation process",
-      "Transparent pricing — no hidden costs",
+      "Transparent pricing, no hidden costs",
       "Dedicated account manager",
       "Full business support after setup"
     ],
@@ -551,7 +551,7 @@ export const businessServices: BusinessService[] = [
       "Turnkey execution including banking assistance"
     ],
     "ctaTitle": "Ready to Elevate Your Corporate Structure?",
-    "ctaBody": "Don’t just own a business — build an empire. Request a confidential holding company assessment.",
+    "ctaBody": "Don’t just own a business, build an empire. Request a confidential holding company assessment.",
     "primaryCta": "Initiate Your Strategy Briefing",
     "secondaryCta": "WhatsApp Us Now",
     "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=85"
@@ -566,7 +566,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Engineered for Security. Structured for Success.",
     "subheadline": "Protect core assets and streamline high-stakes transactions with a Special Purpose Company in Qatar.",
     "overviewTitle": "The Ultimate Shield for High-Value Transactions",
-    "overview": "An SPC (or SPV) is a distinct legal entity created for a narrow objective — isolating risk, managing a single asset, or facilitating complex financing and acquisitions.",
+    "overview": "An SPC (or SPV) is a distinct legal entity created for a narrow objective, isolating risk, managing a single asset, or facilitating complex financing and acquisitions.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Absolute risk isolation from the parent organisation",
@@ -617,10 +617,10 @@ export const businessServices: BusinessService[] = [
     "headline": "Establish Presence. Observe. Conquer.",
     "subheadline": "Test the pulse of the Qatari market with a Trade Representative Office under 100% foreign control.",
     "overviewTitle": "The Low-Risk Gateway to the GCC",
-    "overview": "A Trade Representative Office is ideal when you are not yet ready for full commercial launch. It promotes your brand, conducts research, and liaises with clients — without direct sales or trading.",
+    "overview": "A Trade Representative Office is ideal when you are not yet ready for full commercial launch. It promotes your brand, conducts research, and liaises with clients, without direct sales or trading.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
-      "100% foreign ownership — no local partner required",
+      "100% foreign ownership, no local partner required",
       "On-ground market intelligence in Doha",
       "Legal brand presence and visibility",
       "Direct liaison with clients and government entities",
@@ -666,7 +666,7 @@ export const businessServices: BusinessService[] = [
     "shortDesc": "Expand into Qatar as a direct extension of your parent company with 100% foreign control.",
     "eyebrow": "Market Entry",
     "headline": "Extend Your Global Footprint. Retain Your Corporate Identity.",
-    "subheadline": "Seamlessly expand international operations into Qatar with a Foreign Branch Office — 100% control and no local equity requirement.",
+    "subheadline": "Seamlessly expand international operations into Qatar with a Foreign Branch Office, 100% control and no local equity requirement.",
     "overviewTitle": "A Direct Line to Qatar’s Growth",
     "overview": "A Foreign Branch Office is ideal for companies with a contract in Qatar or those wanting a direct legal extension of the parent entity. Leverage your global track record without forming a separate subsidiary.",
     "benefitsTitle": "Key Benefits",
@@ -788,7 +788,7 @@ export const businessServices: BusinessService[] = [
     "shortDesc": "End-to-end attestation across home country, embassy, and MOFA Qatar for personal and corporate documents.",
     "eyebrow": "Corporate PRO",
     "headline": "Your Credentials. Globally Validated.",
-    "subheadline": "Unlock opportunities in Qatar with seamless document attestation — from degrees to corporate contracts.",
+    "subheadline": "Unlock opportunities in Qatar with seamless document attestation, from degrees to corporate contracts.",
     "overviewTitle": "The Gateway to Legal Recognition",
     "overview": "We manage the full authentication chain across local ministries, international embassies, and the Ministry of Foreign Affairs (MOFA) so your documents are legally valid in Qatar.",
     "benefitsTitle": "Key Benefits",
@@ -1058,7 +1058,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Elevate Your Status. Access Qatar’s Largest Projects.",
     "subheadline": "Secure Company Classification Certificates required for high-value government tenders.",
     "overviewTitle": "Overview",
-    "overview": "Classification by the Ministry of Finance evaluates financial strength, technical expertise, and past performance — your ticket to Vision 2030 projects.",
+    "overview": "Classification by the Ministry of Finance evaluates financial strength, technical expertise, and past performance, your ticket to Vision 2030 projects.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Direct government tender eligibility",
@@ -1267,7 +1267,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Your Dedicated Government Relations Desk in Qatar",
     "subheadline": "Outsource day-to-day PRO work to a dedicated team that keeps your company compliant all year.",
     "overviewTitle": "Overview",
-    "overview": "Our annual PRO package covers immigration, licensing renewals, document submissions, and ministerial follow-ups — so your management team stays focused on growth.",
+    "overview": "Our annual PRO package covers immigration, licensing renewals, document submissions, and ministerial follow-ups, so your management team stays focused on growth.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Dedicated PRO relationship manager",
@@ -1310,7 +1310,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Architecting Elite Teams. Powering Your Vision.",
     "subheadline": "Venture Visionary delivers recruitment solutions that align talent with Qatar’s market demands and your culture.",
     "overviewTitle": "Overview",
-    "overview": "We combine local market intelligence with a global reach to identify, vet, and secure specialists and leaders who transform the business — not just fill roles.",
+    "overview": "We combine local market intelligence with a global reach to identify, vet, and secure specialists and leaders who transform the business, not just fill roles.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Multi-layered candidate vetting",
@@ -1352,7 +1352,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Delegate the Complexity. Focus on the Vision.",
     "subheadline": "Scale without overhead through high-performance outsourcing tailored to Qatari corporate goals.",
     "overviewTitle": "Overview",
-    "overview": "We take over critical back-office pillars — payroll, PRO, HR, and administration — so executives can focus on market expansion.",
+    "overview": "We take over critical back-office pillars, payroll, PRO, HR, and administration, so executives can focus on market expansion.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Significant overhead reduction",
@@ -1394,7 +1394,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Visionary Leadership. Secured.",
     "subheadline": "Connect your boardroom with world-class C-suite talent through research-driven executive search.",
     "overviewTitle": "Overview",
-    "overview": "We specialise in headhunting passive leaders who can navigate GCC complexity — with discretion, cultural alignment, and rigorous assessment.",
+    "overview": "We specialise in headhunting passive leaders who can navigate GCC complexity, with discretion, cultural alignment, and rigorous assessment.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Access to the invisible talent market",
@@ -1431,7 +1431,7 @@ export const businessServices: BusinessService[] = [
     "category": "hr",
     "categoryLabel": "HR Services",
     "title": "Employer of Record Services",
-    "shortDesc": "Hire in Qatar without a local entity — we employ your team while you retain management control.",
+    "shortDesc": "Hire in Qatar without a local entity, we employ your team while you retain management control.",
     "eyebrow": "HR Services",
     "headline": "Hire in Qatar. No Entity Required. Total Compliance.",
     "subheadline": "Expand into Qatar in days, not months, with Venture Visionary as your Employer of Record.",
@@ -1478,7 +1478,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Global Talent. Local Impact. Optimised Costs.",
     "subheadline": "Scale your Doha headquarters with dedicated high-performance teams in global talent hubs.",
     "overviewTitle": "Overview",
-    "overview": "Unlike traditional outsourcing, offshore staff work exclusively for your enterprise — integrated into your workflows, supported by our managed infrastructure.",
+    "overview": "Unlike traditional outsourcing, offshore staff work exclusively for your enterprise, integrated into your workflows, supported by our managed infrastructure.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Significant labour and overhead savings",
@@ -1563,7 +1563,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Clear the Path. Secure Your Identity.",
     "subheadline": "Get granular trademark intelligence before you invest in registration fees.",
     "overviewTitle": "Overview",
-    "overview": "In Qatar’s first-to-file system, uniqueness matters. Our search identifies conflicts that could trigger rejection or opposition — saving time and capital.",
+    "overview": "In Qatar’s first-to-file system, uniqueness matters. Our search identifies conflicts that could trigger rejection or opposition, saving time and capital.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Risk mitigation for confusingly similar marks",
@@ -1605,7 +1605,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Your Originality. Your Ownership. Your Legacy.",
     "subheadline": "Protect intellectual labour from unauthorised use with formal copyright registration in Qatar.",
     "overviewTitle": "Overview",
-    "overview": "Formal MOCI registration creates an indisputable public record of ownership — essential for litigation, licensing, and commercial control.",
+    "overview": "Formal MOCI registration creates an indisputable public record of ownership, essential for litigation, licensing, and commercial control.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Prerequisite strength for infringement actions",
@@ -1738,7 +1738,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Institutional Stability. Absolute Equity Protection.",
     "subheadline": "Replace individual sponsorship risk with corporate partners built for continuity and professionalism.",
     "overviewTitle": "Overview",
-    "overview": "Corporate sponsorship partners you with a Qatari-owned legal entity rather than an individual — delivering succession stability, credibility, and stronger governance.",
+    "overview": "Corporate sponsorship partners you with a Qatari-owned legal entity rather than an individual, delivering succession stability, credibility, and stronger governance.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Continuous succession without personal disruption risk",
@@ -1779,7 +1779,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Navigate Complexity with Absolute Certainty.",
     "subheadline": "Shield your enterprise from penalties with elite compliance oversight across Qatar’s regulatory landscape.",
     "overviewTitle": "Overview",
-    "overview": "We act as your external compliance officer — managing licenses, tax standing, labour files, and filings so you can scale with peace of mind.",
+    "overview": "We act as your external compliance officer, managing licenses, tax standing, labour files, and filings so you can scale with peace of mind.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Proactive penalty prevention",
@@ -1948,7 +1948,7 @@ export const businessServices: BusinessService[] = [
     "headline": "Seamless Access. Uninterrupted Operations.",
     "subheadline": "Secure rapid, compliant access for personnel, vehicles, and equipment to restricted Qatari zones.",
     "overviewTitle": "Overview",
-    "overview": "We manage gate pass and security clearances for Ras Laffan, Mesaieed, Dukhan, ports, and major project sites — so your team focuses on execution.",
+    "overview": "We manage gate pass and security clearances for Ras Laffan, Mesaieed, Dukhan, ports, and major project sites, so your team focuses on execution.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Rapid deployment and reduced downtime",
@@ -1989,9 +1989,9 @@ export const businessServices: BusinessService[] = [
     "shortDesc": "Establish your business in Serbia from Qatar with professional business setup, documentation, local coordination and market-entry support from Venture Visionary.",
     "eyebrow": "Serbia Business Setup from Qatar",
     "headline": "Set up in Serbia while you stay rooted in Qatar",
-    "subheadline": "Professional business setup, documentation and market-entry support for Qatar residents, entrepreneurs and companies expanding into Serbia — coordinated through Venture Visionary with local Serbian professionals.",
+    "subheadline": "Professional business setup, documentation and market-entry support for Qatar residents, entrepreneurs and companies expanding into Serbia, coordinated through Venture Visionary with local Serbian professionals.",
     "overviewTitle": "Overview",
-    "overview": "Venture Visionary helps Qatar-based entrepreneurs, business owners and companies establish a presence in Serbia. From first consultation to company formation and market-entry readiness, we guide the journey Qatar → Venture Visionary → Serbia business setup → local Serbian professional coordination — without turning this into a Serbian law-firm partnership pitch.",
+    "overview": "Venture Visionary helps Qatar-based entrepreneurs, business owners and companies establish a presence in Serbia. From first consultation to company formation and market-entry readiness, we guide the journey Qatar → Venture Visionary → Serbia business setup → local Serbian professional coordination, without turning this into a Serbian law-firm partnership pitch.",
     "benefitsTitle": "Key Benefits",
     "benefits": [
       "Built for Qatar residents, entrepreneurs and companies",
@@ -2048,7 +2048,7 @@ export const businessServices: BusinessService[] = [
     "whyUsTitle": "Why Choose Venture Visionary?",
     "whyUs": [
       "Qatar-based consultancy coordinating Serbia market entry",
-      "Customer-facing guidance — not a law-firm partnership page",
+      "Customer-facing guidance, not a law-firm partnership page",
       "Transparent process and communication",
       "End-to-end coordination with local Serbian professionals"
     ],

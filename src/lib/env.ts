@@ -55,7 +55,8 @@ function isPlaceholder(value: string) {
 
 /**
  * Reads Cal.com booking config from CAL_COM_BOOKING_URL.
- * Accepts either a full https://cal.com/... URL or a short "user/event" path.
+ * Accepts a full https://cal.com/... URL or a short "user/event" path.
+ * Team links (team/name/event) and profile links (username) are both valid.
  */
 export function getCalComBooking(): CalComBooking | null {
   const raw = env.CAL_COM_BOOKING_URL?.trim();
@@ -65,23 +66,34 @@ export function getCalComBooking(): CalComBooking | null {
   }
 
   let calLink = raw.replace(/^\/+|\/+$/g, "");
+  const params = new URLSearchParams();
 
   if (/^https?:\/\//i.test(raw)) {
     try {
       const url = new URL(raw);
+      if (!/(^|\.)cal\.com$/i.test(url.hostname)) {
+        return null;
+      }
       calLink = url.pathname.replace(/^\/+|\/+$/g, "");
+      url.searchParams.forEach((value, key) => {
+        if (!["embed", "layout", "theme", "overlayCalendar"].includes(key)) {
+          params.set(key, value);
+        }
+      });
     } catch {
       return null;
     }
   }
 
-  if (!calLink || !calLink.includes("/")) {
+  calLink = calLink.replace(/\/embed$/, "");
+  if (!calLink || calLink.includes("..")) {
     return null;
   }
 
+  const search = params.toString();
   return {
     calLink,
-    bookingUrl: `https://cal.com/${calLink}`,
+    bookingUrl: `https://cal.com/${calLink}${search ? `?${search}` : ""}`,
   };
 }
 

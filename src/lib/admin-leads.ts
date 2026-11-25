@@ -124,13 +124,13 @@ function stringList(value: unknown) {
   return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
 }
 
-/** Welcome/intake leads store "Visa interest: X. Lead captured from Y." — pull out X. */
+/** Welcome/intake leads store "Visa interest: X. Lead captured from Y.", pull out X. */
 function extractInterest(message: string) {
   const business = message.match(/^Business interest:\s*(.+?)\./i);
   if (business?.[1]?.trim()) return business[1].trim();
   const match = message.match(/^Visa interest:\s*(.+?)\.\s*Lead captured from/i);
   const interest = match?.[1]?.trim();
-  // Forms without an interest picker send placeholder values — not useful to show.
+  // Forms without an interest picker send placeholder values, not useful to show.
   if (!interest || /quick intake|general visa consultation/i.test(interest)) return undefined;
   return interest;
 }

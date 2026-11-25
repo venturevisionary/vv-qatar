@@ -146,7 +146,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
             <div className="h-px w-full bg-[linear-gradient(90deg,transparent,#f5dfa1,transparent)]" />
 
             <div className="grid lg:grid-cols-[240px_minmax(0,1fr)_280px]">
-              {/* Continents — same role as Services categories */}
+              {/* Continents, same role as Services categories */}
               <div className="border-b border-white/10 bg-black/20 p-3.5 lg:border-b-0 lg:border-r lg:border-white/10">
                 <p className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]/90">
                   Continents
@@ -342,7 +342,7 @@ export function CountriesNavMenu({ countries }: CountriesNavMenuProps) {
                 </div>
               </div>
 
-              {/* Featured country — same slot as Featured service */}
+              {/* Featured country, same slot as Featured service */}
               <div className="hidden border-t border-white/10 p-4 lg:block lg:border-l lg:border-t-0 lg:border-white/10 lg:p-5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f5dfa1]/90">
                   Featured country

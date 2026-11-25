@@ -51,7 +51,7 @@ export function CountryFlagBadge({
 }
 
 /**
- * Single expanding panel — search + list stay inside one card (no floating gap).
+ * Single expanding panel, search + list stay inside one card (no floating gap).
  */
 export function CountryPicker({
   label,
@@ -160,7 +160,7 @@ export function CountryPicker({
                 <span className="mt-0.5 block text-[11px] text-slate-500">
                   {selected?.code
                     ? `Passport country · ${selected.code}`
-                    : "Open list — search & scroll all countries"}
+                    : "Open list, search & scroll all countries"}
                 </span>
               </span>
             </span>

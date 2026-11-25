@@ -86,7 +86,7 @@ type StaggerProps = {
   fast?: boolean;
 };
 
-/** Parent for staggered children — wrap with StaggerItem inside */
+/** Parent for staggered children, wrap with StaggerItem inside */
 export function Stagger({
   children,
   className,

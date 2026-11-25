@@ -30,7 +30,7 @@ function applyWhatsAppHref(job: JobVacancy) {
 }
 
 function applyEmailHref(job: JobVacancy) {
-  const subject = `Application — ${job.title}`;
+  const subject = `Application, ${job.title}`;
   const body = `Hello Venture Visionary team,%0D%0A%0D%0AI would like to apply for the ${job.title} position.%0D%0A%0D%0AName:%0D%0APhone / WhatsApp:%0D%0ACV attached / link:%0D%0A%0D%0AThank you.`;
   return `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(subject)}&body=${body}`;
 }
@@ -193,7 +193,7 @@ export function CareerPageContent() {
               Current job vacancies
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-7 text-slate-600">
-              {filtered.length} opening{filtered.length === 1 ? "" : "s"} — apply via WhatsApp
+              {filtered.length} opening{filtered.length === 1 ? "" : "s"}, apply via WhatsApp
               or email with your CV.
             </p>
           </div>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,9 +19,26 @@ import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent, getSuccessStories, getVisaTypes } from "@/lib/content";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = withCanonical("/visa-types");
+const visaTypesFallback = {
+  eyebrow: "Visa Types",
+  title: "Explore the right visa pathway for your next chapter.",
+  description:
+    "Choose a category to view its benefits, document checklist, application process, and expert support options from Qatar.",
+  heroImage: pageHeroes.visaTypes.image,
+  heroAlt: pageHeroes.visaTypes.alt,
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPageContent("visa-types", visaTypesFallback);
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: "/visa-types",
+    image: page.heroImage,
+  });
+}
 
 const categoryIcons = {
   GraduationCap,
@@ -35,14 +53,7 @@ const categoryIcons = {
 export default async function VisaTypesPage() {
   const [visaCategories, page, visaStories] = await Promise.all([
     getVisaTypes(),
-    getPageContent("visa-types", {
-      eyebrow: "Visa Types",
-      title: "Explore the right visa pathway for your next chapter.",
-      description:
-        "Choose a category to view its benefits, document checklist, application process, and expert support options from Qatar.",
-      heroImage: pageHeroes.visaTypes.image,
-      heroAlt: pageHeroes.visaTypes.alt,
-    }),
+    getPageContent("visa-types", visaTypesFallback),
     getSuccessStories("visa"),
   ]);
 
@@ -55,6 +66,7 @@ export default async function VisaTypesPage() {
         description={page.description}
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
+        path="/visa-types"
       >
         <div className="mb-10 max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#087d8c]">
@@ -120,7 +132,7 @@ export default async function VisaTypesPage() {
         stories={visaStories}
         eyebrow="Visa Success Stories"
         title="Families and travellers who moved with confidence."
-        description="Published visa stories from our admin desk — each linked to a destination country you can open anytime."
+        description="Published visa stories from our admin desk, each linked to a destination country you can open anytime."
         ctaLabel="Book a consultation"
       />
       <SiteFooter />

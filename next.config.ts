@@ -5,9 +5,64 @@ const nextConfig: NextConfig = {
   // Smaller self-contained server output for VPS / PM2 deploys
   output: "standalone",
   async redirects() {
+    const permanent = true;
+    const toVisaTypes = [
+      "/digital-marketing",
+      "/digital-marketing-landing",
+      "/digital-marketing-landing-page",
+      "/digital-marketing-services",
+      "/digitalmarketing",
+      "/digital-marketing-qatar",
+      "/landing/digital-marketing",
+      "/lp/digital-marketing",
+      "/services/digital-marketing",
+      "/marketing",
+      "/marketing-landing",
+      "/online-marketing",
+    ];
+    const aliases: { source: string; destination: string }[] = [
+      { source: "/about-us", destination: "/about" },
+      { source: "/aboutus", destination: "/about" },
+      { source: "/contact-us", destination: "/contact" },
+      { source: "/contactus", destination: "/contact" },
+      { source: "/consultation", destination: "/contact" },
+      { source: "/free-consultation", destination: "/contact" },
+      { source: "/free-consultancy", destination: "/contact" },
+      { source: "/book", destination: "/contact" },
+      { source: "/book-consultation", destination: "/contact" },
+      { source: "/book-now", destination: "/contact" },
+      { source: "/visa", destination: "/visa-types" },
+      { source: "/visas", destination: "/visa-types" },
+      { source: "/visa-type", destination: "/visa-types" },
+      { source: "/privacy", destination: "/privacy-policy" },
+      { source: "/terms", destination: "/terms-and-conditions" },
+      { source: "/cookies", destination: "/cookie-policy" },
+      { source: "/refund", destination: "/refund-policy" },
+      { source: "/home", destination: "/" },
+      { source: "/index.html", destination: "/" },
+      { source: "/sitemap", destination: "/sitemap.xml" },
+      { source: "/robots", destination: "/robots.txt" },
+    ];
+
     return [
-      { source: "/sitemap", destination: "/sitemap.xml", permanent: false },
-      { source: "/robots", destination: "/robots.txt", permanent: false },
+      {
+        source: "/",
+        has: [{ type: "host", value: "vvqatar.com" }],
+        destination: "https://www.vvqatar.com",
+        permanent,
+      },
+      {
+        source: "/:path+",
+        has: [{ type: "host", value: "vvqatar.com" }],
+        destination: "https://www.vvqatar.com/:path+",
+        permanent,
+      },
+      ...toVisaTypes.map((source) => ({
+        source,
+        destination: "/visa-types",
+        permanent,
+      })),
+      ...aliases.map((item) => ({ ...item, permanent })),
     ];
   },
   images: {

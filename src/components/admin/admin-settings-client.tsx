@@ -178,7 +178,7 @@ export function AdminSettingsClient({
         setError(data.error || "Save failed");
         return;
       }
-      setOk("Saved — public site will pick this up on the next refresh.");
+      setOk("Saved, public site will pick this up on the next refresh.");
       router.refresh();
     } catch {
       setError("Save failed");
@@ -191,7 +191,7 @@ export function AdminSettingsClient({
     <div className="space-y-6">
       <AdminPageHeader
         title="Site settings"
-        description="These JSON keys power homepage sections, contact details, About content, and more. Edit here — the live site reads from the database."
+        description="These JSON keys power homepage sections, contact details, About content, and more. Edit here, the live site reads from the database."
       />
 
       <AdminPanel
@@ -203,7 +203,7 @@ export function AdminSettingsClient({
       >
         {!isSuperAdmin && (
           <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            View only — SUPER_ADMIN required to edit.
+            View only, SUPER_ADMIN required to edit.
           </p>
         )}
 
@@ -287,7 +287,7 @@ export function AdminSettingsClient({
               {settings.length === 0 && (
                 <tr>
                   <td className="px-4 py-6 text-slate-500" colSpan={2}>
-                    No settings yet — pick a preset above and save.
+                    No settings yet, pick a preset above and save.
                   </td>
                 </tr>
               )}
@@ -314,7 +314,7 @@ export function AdminSettingsClient({
                   <td className="px-4 py-3">{office.country}</td>
                   <td className="px-4 py-3 text-slate-600">{office.address}</td>
                   <td className="px-4 py-3 text-xs text-slate-600">
-                    {[office.phone, office.email].filter(Boolean).join(" · ") || "—"}
+                    {[office.phone, office.email].filter(Boolean).join(" · ") || ", "}
                   </td>
                 </tr>
               ))}

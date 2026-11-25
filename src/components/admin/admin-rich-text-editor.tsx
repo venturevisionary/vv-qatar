@@ -2,6 +2,10 @@
 
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
+import { Table } from "@tiptap/extension-table";
+import { TableCell } from "@tiptap/extension-table-cell";
+import { TableHeader } from "@tiptap/extension-table-header";
+import { TableRow } from "@tiptap/extension-table-row";
 import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
 import { EditorContent, useEditor } from "@tiptap/react";
@@ -18,6 +22,10 @@ import {
   Link2Off,
   List,
   ListOrdered,
+  Plus,
+  Rows3,
+  Table2,
+  Trash2,
   Underline as UnderlineIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -91,6 +99,13 @@ export function AdminRichTextEditor({
           target: null,
         },
       }),
+      Table.configure({
+        resizable: true,
+        HTMLAttributes: { class: "blog-table" },
+      }),
+      TableRow,
+      TableHeader,
+      TableCell,
       Placeholder.configure({ placeholder }),
     ],
     content: value || "",
@@ -237,6 +252,42 @@ export function AdminRichTextEditor({
         >
           <ListOrdered className="h-4 w-4" />
         </ToolbarButton>
+        <span className="mx-1 h-5 w-px bg-[#073646]/15" />
+        <ToolbarButton
+          label="Insert table"
+          active={editor.isActive("table")}
+          onClick={() =>
+            editor
+              .chain()
+              .focus()
+              .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+              .run()
+          }
+        >
+          <Table2 className="h-4 w-4" />
+        </ToolbarButton>
+        {editor.isActive("table") ? (
+          <>
+            <ToolbarButton
+              label="Add row"
+              onClick={() => editor.chain().focus().addRowAfter().run()}
+            >
+              <Rows3 className="h-4 w-4" />
+            </ToolbarButton>
+            <ToolbarButton
+              label="Add column"
+              onClick={() => editor.chain().focus().addColumnAfter().run()}
+            >
+              <Plus className="h-4 w-4" />
+            </ToolbarButton>
+            <ToolbarButton
+              label="Delete table"
+              onClick={() => editor.chain().focus().deleteTable().run()}
+            >
+              <Trash2 className="h-4 w-4" />
+            </ToolbarButton>
+          </>
+        ) : null}
         <span className="mx-1 h-5 w-px bg-[#073646]/15" />
         <ToolbarButton
           label="Align left"

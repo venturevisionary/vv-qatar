@@ -41,7 +41,7 @@ async function getDashboardCounts(): Promise<DashboardCounts> {
   };
 
   try {
-    // One round-trip / one pooled client — avoids exhausting Supabase session slots
+    // One round-trip / one pooled client, avoids exhausting Supabase session slots
     const rows = await prisma.$queryRaw<DashboardCounts[]>(Prisma.sql`
       SELECT
         (SELECT COUNT(*)::int FROM "ContactInquiry") AS "contactCount",

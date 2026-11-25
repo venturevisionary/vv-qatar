@@ -5,7 +5,7 @@ import { useState } from "react";
 type FlagBadgeProps = {
   src: string;
   alt: string;
-  /** Visual size — width drives height at ~3:2. */
+  /** Visual size, width drives height at ~3:2. */
   size?: "sm" | "md" | "lg";
   className?: string;
 };
@@ -19,7 +19,7 @@ const sizeClass = {
 /**
  * Rectangular national flag badge.
  * Uses a plain <img> (not next/image) so flags always paint inside
- * hover mega-menus / portals — Next image fill often left blank tiles.
+ * hover mega-menus / portals, Next image fill often left blank tiles.
  */
 export function FlagBadge({
   src,

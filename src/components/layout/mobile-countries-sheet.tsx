@@ -149,7 +149,7 @@ export function MobileCountriesSheet({
                     Countries
                   </h2>
                   <p className="mt-1.5 max-w-[18rem] text-sm leading-5 text-slate-300">
-                    Same map zoom as desktop — tap a continent or flag pin.
+                    Same map zoom as desktop, tap a continent or flag pin.
                   </p>
                 </motion.div>
 

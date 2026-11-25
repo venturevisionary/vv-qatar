@@ -278,19 +278,19 @@ export function AboutPageView({
             >
               {hero.eyebrow}
             </motion.p>
-            <motion.h1
+            <motion.p
               variants={shouldReduceMotion ? undefined : heroItem}
               className="font-display text-[2.1rem] leading-[1.1] text-white sm:text-5xl lg:text-6xl"
             >
               {siteConfig.name}
-            </motion.h1>
-            <motion.p
+            </motion.p>
+            <motion.h1
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-lead max-w-2xl text-xl text-[#f5dfa1] sm:text-2xl lg:text-[1.85rem]"
             >
               <Mobile>{hero.titleMobile}</Mobile>
               <Desktop>{hero.title}</Desktop>
-            </motion.p>
+            </motion.h1>
             <motion.p
               variants={shouldReduceMotion ? undefined : heroItem}
               className="type-copy max-w-2xl text-slate-200"

@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   BadgeCheck,
@@ -26,15 +27,14 @@ import {
 } from "@/data/business-services";
 import { FaqSection } from "@/components/sections/faq-section";
 import { NewsInsightsSection } from "@/components/sections/news-insights-section";
-import { SuccessStoriesGallery } from "@/components/sections/success-stories-gallery";
 import { CountryImageCard } from "@/components/shared/country-image-card";
 import { HomeHeroBackground } from "@/components/shared/home-hero-background";
 import { HomeHeroCopy } from "@/components/shared/home-hero-copy";
+import { JsonLd } from "@/components/shared/json-ld";
 import { QuickIntakeForm } from "@/components/shared/quick-intake-form";
 import { HoverLift, Reveal } from "@/components/shared/reveal";
 import { RotatingEarth } from "@/components/shared/rotating-earth";
 import { SafeImage } from "@/components/shared/safe-image";
-import { StackingCards } from "@/components/shared/StackingCards";
 import {
   getBlogPosts,
   getGlobalContent,
@@ -46,6 +46,16 @@ import {
   getVisaTypes,
 } from "@/lib/content";
 import { DEFAULT_FALLBACK_IMAGE, serviceImageForIndex } from "@/lib/media";
+import { faqJsonLd } from "@/lib/seo";
+
+const SuccessStoriesGallery = dynamic(() =>
+  import("@/components/sections/success-stories-gallery").then(
+    (mod) => mod.SuccessStoriesGallery
+  )
+);
+const StackingCards = dynamic(() =>
+  import("@/components/shared/StackingCards").then((mod) => mod.StackingCards)
+);
 
 const visaCategoryIcons = {
   GraduationCap,
@@ -72,7 +82,7 @@ const dualPillars = [
     eyebrow: "Visa Consultancy",
     title: "Global mobility from Qatar",
     description:
-      "Study, work, visit, business travel, family, and long-term migration — with document strategy and expert consultation.",
+      "Study, work, visit, business travel, family, and long-term migration, with document strategy and expert consultation.",
     href: "/visa-types",
     cta: "Explore visa pathways",
     points: [
@@ -86,7 +96,7 @@ const dualPillars = [
     eyebrow: "Business Consultancy",
     title: "Qatar company setup & corporate support",
     description:
-      "Company formation, corporate PRO, HR, IP, and compliance — built for entrepreneurs and investors establishing in Qatar.",
+      "Company formation, corporate PRO, HR, IP, and compliance, built for entrepreneurs and investors establishing in Qatar.",
     href: "/services#business-setup",
     cta: "Explore business services",
     points: [
@@ -157,7 +167,7 @@ export async function HomePage() {
     getSiteSetting("faqs", fallbackFaqs),
     getSiteSetting("homeHero", {
       image:
-        "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=88",
+        "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=70",
       alt: "Golden desert dunes representing premium travel from Qatar",
     }),
   ]);
@@ -196,6 +206,7 @@ export async function HomePage() {
 
   return (
     <div className="brand-surface min-w-0 overflow-x-clip text-[#073646]">
+      <JsonLd data={faqJsonLd(faqs)} />
       <section className="hero-grid relative -mt-[var(--site-header-height)] min-h-[min(88svh,920px)] overflow-x-clip overflow-y-hidden pt-[var(--site-header-height)] sm:min-h-[min(100svh,920px)]">
         <HomeHeroBackground image={homeHero.image} alt={homeHero.alt} />
         <div className="mesh-overlay pointer-events-none absolute inset-0 opacity-10 sm:opacity-15" />
@@ -223,11 +234,11 @@ export async function HomePage() {
                   <QuickIntakeForm
                     sourcePage="/"
                     interest="Home page quick intake"
-                    subject="Home Quick Intake — Free Consultation"
+                    subject="Home Quick Intake, Free Consultation"
                     eyebrow="Quick Intake"
                     title="Start your free consultation"
                     submitLabel="Start Application"
-                    footnote="Tell us if you need visa guidance, business setup, or both — our consultants will guide next steps."
+                    footnote="Tell us if you need visa guidance, business setup, or both, our consultants will guide next steps."
                   />
                 </div>
               </div>
@@ -289,7 +300,7 @@ export async function HomePage() {
         <SectionTitle
           eyebrow="Visa Consultancy"
           title="Visa pathways mapped for clear next steps."
-          description="Choose your purpose — study, work, visit, business travel, family, or long-term migration — and start with a clear consultation path."
+          description="Choose your purpose, study, work, visit, business travel, family, or long-term migration, and start with a clear consultation path."
         />
         <div className="mt-8 grid auto-rows-fr gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
           {visaCategories.map((category, index) => {
@@ -349,7 +360,7 @@ export async function HomePage() {
         <div className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <SectionTitle
             eyebrow="Business Consultancy"
-            title="Qatar business setup, PRO, HR, and compliance — ready when you are."
+            title="Qatar business setup, PRO, HR, and compliance, ready when you are."
             description="Company formation and corporate services for entrepreneurs and investors. Browse by category, then open the full service playbook."
           />
           <div className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-2 xl:grid-cols-3">
@@ -409,7 +420,7 @@ export async function HomePage() {
           <SectionTitle
             eyebrow="Destination Focus"
             title="A quick preview of popular visa destinations."
-            description="We show a small selection on the home page. Explore the full world gallery on the countries page — same beautiful card style for every country."
+            description="We show a small selection on the home page. Explore the full world gallery on the countries page, same beautiful card style for every country."
           />
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-2 xl:grid-cols-4">
             {homePreviewCountries.map((country, index) => (
@@ -432,7 +443,7 @@ export async function HomePage() {
                 href="/countries#explore-countries"
                 className="inline-flex w-full rounded-full bg-[#073646] px-8 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#d4af37] hover:text-[#073646] sm:w-auto sm:text-base"
               >
-                Explore Now — All Countries
+                Explore Now, All Countries
               </Link>
             </HoverLift>
           </div>
@@ -443,7 +454,7 @@ export async function HomePage() {
         stories={successStories}
         eyebrow="Our Success Stories"
         title="Real journeys. New destinations. Life-changing moments."
-        description="Visa approvals and business launches — meet some of the people who moved forward with clear guidance from our Doha team."
+        description="Visa approvals and business launches, meet some of the people who moved forward with clear guidance from our Doha team."
       />
 
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
@@ -476,7 +487,7 @@ export async function HomePage() {
           <SectionTitle
             eyebrow="Premium Experience"
             title="Priority handling and process clarity for visas and business setup."
-            description="Expert consultation, document readiness, corporate support, and end-to-end reassurance — presented with the polish clients expect from a premium Qatar consultancy."
+            description="Expert consultation, document readiness, corporate support, and end-to-end reassurance, presented with the polish clients expect from a premium Qatar consultancy."
             light
           />
           <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-[0.9fr_1.1fr]">

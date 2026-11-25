@@ -5,7 +5,7 @@ import {
 } from "@/data/business-services";
 import { visaCategories } from "@/data/visa-types";
 
-/** Blog / Insights pillars — not service “consultancy” labels. */
+/** Blog / Insights pillars, not service “consultancy” labels. */
 export type BlogPillarId = "visa" | "business";
 
 export const BLOG_PILLARS: {
@@ -103,7 +103,7 @@ export function isBusinessBlogTopic(category?: string | null) {
   return BUSINESS_TOPIC_KEYS.has(category.trim().toLowerCase());
 }
 
-/** Canonical display name — keep specific visa/service topics as-is. */
+/** Canonical display name, keep specific visa/service topics as-is. */
 export function normalizeBlogCategoryName(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return "";
@@ -173,7 +173,7 @@ export function legacySlugsForPillar(pillar: BlogPillarId) {
   return LEGACY_PILLAR_SLUGS[pillar];
 }
 
-/** True when a post has a real cover — empty/null must not show a default image. */
+/** True when a post has a real cover, empty/null must not show a default image. */
 export function hasBlogCoverImage(image?: string | null) {
   return Boolean(image && image.trim());
 }
@@ -235,7 +235,7 @@ export function customCategoriesFromArticles(articles: BlogArticle[]) {
   for (const article of articles) {
     const name = article.category.trim();
     if (!name) continue;
-    // Visa pathways + business services belong to desks — not custom chips.
+    // Visa pathways + business services belong to desks, not custom chips.
     if (getBlogPillar(name)) continue;
     if (seen.has(name.toLowerCase())) continue;
     seen.add(name.toLowerCase());

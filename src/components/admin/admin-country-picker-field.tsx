@@ -60,7 +60,7 @@ export function AdminCountryPickerField({
         {required ? " *" : ""}
       </span>
       <p className="mb-3 text-xs leading-5 text-slate-500">
-        Link this story to a destination — it will appear on that country&apos;s
+        Link this story to a destination, it will appear on that country&apos;s
         detail page and on the matching services galleries.
       </p>
 

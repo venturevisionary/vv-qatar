@@ -5,9 +5,9 @@ export const aboutHero = {
   description:
     "Founded in Qatar to help people avoid misinformation and visa-related fraud, Venture Visionary provides clear, practical support for study, visit, work, family, and migration pathways.",
   descriptionMobile:
-    "Qatar-based support for study, visit, work, family, and migration—without false promises.",
+    "Qatar-based support for study, visit, work, family, and migration, without false promises.",
   supportLine:
-    "We help you understand the process, prepare your documents, and move forward with confidence—without false promises.",
+    "We help you understand the process, prepare your documents, and move forward with confidence, without false promises.",
   trustLine:
     "Qatar-based support • Transparent guidance • Your visa decision remains with the relevant embassy or authority",
   trustLineMobile: "Qatar-based • Transparent • No false promises",
@@ -28,7 +28,7 @@ export const aboutStory = {
     "We work with individuals, students, professionals, families, and business travellers who need reliable support for visa applications, document preparation, appointments, and destination planning. Our goal is not to promise an outcome, but to help every client understand the process, prepare properly, and move forward with greater confidence.",
   ],
   paragraphsMobile: [
-    "Founded in Qatar on 3 February 2025 to help people make informed visa decisions—without confusing advice or false promises.",
+    "Founded in Qatar on 3 February 2025 to help people make informed visa decisions, without confusing advice or false promises.",
     "We support study, visit, work, family, and migration pathways with clear guidance and practical document help.",
   ],
 };
@@ -43,7 +43,7 @@ export const aboutFounder = {
     "We do not believe in false guarantees. We believe in honest advice, transparent communication, and practical support from the first consultation to application readiness.",
   ],
   quoteMobile:
-    "We were founded to replace confusing visa advice with honest guidance—so every client can prepare properly and decide with confidence.",
+    "We were founded to replace confusing visa advice with honest guidance, so every client can prepare properly and decide with confidence.",
 };
 
 export const aboutTeamIntro = {
@@ -51,9 +51,9 @@ export const aboutTeamIntro = {
   title: "Meet the people behind Venture Visionary",
   titleMobile: "The people behind Venture Visionary",
   description:
-    "At Venture Visionary, we believe visa guidance should feel clear and personal—not confusing or transactional. Our team is here to listen, explain each step, and help clients prepare with confidence.",
+    "At Venture Visionary, we believe visa guidance should feel clear and personal, not confusing or transactional. Our team is here to listen, explain each step, and help clients prepare with confidence.",
   descriptionMobile:
-    "Clear, personal guidance—listen, explain, and prepare with confidence.",
+    "Clear, personal guidance, listen, explain, and prepare with confidence.",
 };
 
 /**
@@ -104,7 +104,7 @@ export const aboutPrinciples = [
     title: "Honest guidance",
     description:
       "We do not make false promises. Visa decisions always remain with the relevant embassy or authority.",
-    descriptionMobile: "No false promises—decisions stay with the embassy.",
+    descriptionMobile: "No false promises, decisions stay with the embassy.",
   },
   {
     title: "Personal support",
@@ -174,7 +174,7 @@ export const aboutWhy = {
       titleMobile: "No False Promises",
       description:
         "We do not guarantee visa approvals. All final decisions remain with the relevant embassy or authority; our role is to help you prepare properly and make informed decisions.",
-      descriptionMobile: "We prepare you well—approval stays with the embassy.",
+      descriptionMobile: "We prepare you well, approval stays with the embassy.",
       icon: "shield" as const,
     },
   ],
@@ -186,7 +186,7 @@ export const aboutProcess = {
   titleMobile: "From first question to application-ready.",
   description:
     "Our process is designed to keep you informed, organised, and confident at every stage.",
-  descriptionMobile: "Informed, organised, and confident—at every stage.",
+  descriptionMobile: "Informed, organised, and confident, at every stage.",
   note: "Venture Visionary provides guidance and document-preparation support. Visa approval decisions are made solely by the relevant embassy, consulate, or immigration authority.",
   noteMobile:
     "We guide and prepare documents. Visa decisions stay with the embassy.",
@@ -246,7 +246,7 @@ export const aboutTrust = {
   description:
     "Choosing visa support is an important decision. Venture Visionary is committed to clear communication, respectful client care, and transparent guidance at every stage.",
   descriptionMobile:
-    "Clear communication, respectful care, and transparent guidance—every stage.",
+    "Clear communication, respectful care, and transparent guidance, every stage.",
   office: {
     title: "Qatar-Based Support",
     description:
@@ -257,7 +257,7 @@ export const aboutTrust = {
       "Building 185, Floor 07, Office 706",
       "Doha, Qatar",
     ],
-    mapLabel: "Venture Visionary — Visa Consultancy in Qatar",
+    mapLabel: "Venture Visionary, Visa Consultancy in Qatar",
   },
   business: {
     title: "Official Business Information",
@@ -294,7 +294,7 @@ export const aboutTrust = {
       titleMobile: "No guarantees",
       description:
         "We do not promise visa approval. Final decisions are always made by the relevant embassy, consulate, or immigration authority.",
-      descriptionMobile: "No approval promises—embassies decide.",
+      descriptionMobile: "No approval promises, embassies decide.",
     },
     {
       title: "Support with clarity",
@@ -313,16 +313,16 @@ export const aboutCta = {
   description:
     "Whether you are planning to study, visit, work, reunite with family, or explore a migration pathway, our team is ready to help you understand your next practical step.",
   descriptionMobile:
-    "Study, visit, work, family, or migration—we’ll map your next practical step.",
+    "Study, visit, work, family, or migration, we’ll map your next practical step.",
   supportLine:
     "No false promises. Just clear information, organised support, and respectful client care.",
-  supportLineMobile: "No false promises—just clear, respectful support.",
+  supportLineMobile: "No false promises, just clear, respectful support.",
   trustLine:
     "Qatar-based support • Transparent guidance • Your visa decision remains with the relevant embassy or authority",
   trustLineMobile: "Qatar-based • Transparent • Embassy decides",
 };
 
-/** Full About page payload — editable via SiteSetting key `aboutPage` in admin. */
+/** Full About page payload, editable via SiteSetting key `aboutPage` in admin. */
 export const defaultAboutPageContent = {
   hero: aboutHero,
   story: aboutStory,

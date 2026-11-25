@@ -65,6 +65,6 @@ export function trackPageView() {
       })
     );
   } catch {
-    // Ignore — analytics is best-effort.
+    // Ignore, analytics is best-effort.
   }
 }

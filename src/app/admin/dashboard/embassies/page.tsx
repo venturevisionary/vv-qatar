@@ -71,7 +71,7 @@ export default async function AdminEmbassiesPage() {
                 <tr key={embassy.id} className="border-t border-[#073646]/8">
                   <td className="px-4 py-3 font-medium">{embassy.name}</td>
                   <td className="px-4 py-3">{embassy.country.name}</td>
-                  <td className="px-4 py-3">{embassy.phone || "—"}</td>
+                  <td className="px-4 py-3">{embassy.phone || ", "}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <AdminEditButton

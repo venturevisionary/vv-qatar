@@ -3,10 +3,12 @@ import { Alice, Berkshire_Swash, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 import { FloatingWhatsAppButton } from "@/components/shared/floating-whatsapp-button";
+import { JsonLd } from "@/components/shared/json-ld";
 import { TrackingNoscript, TrackingScripts } from "@/components/shared/tracking-scripts";
 import { WelcomeLeadPopup } from "@/components/shared/welcome-lead-popup";
-import { siteConfig } from "@/data/site";
+import { siteConfig, socialLinks } from "@/data/site";
 import { getSiteSetting } from "@/lib/content";
+import { siteGraphJsonLd } from "@/lib/seo";
 import {
   buildOrganizationJsonLd,
   DEFAULT_SITE_SEO,
@@ -14,18 +16,21 @@ import {
   SITE_SEO_SETTING_KEY,
 } from "@/lib/site-seo";
 
-/** Brand moments only — logo, hero brand name, short accent marks */
+/** Brand moments only, logo, hero brand name, short accent marks */
 const displayFont = Berkshire_Swash({
   variable: "--font-display",
   weight: "400",
   subsets: ["latin"],
+  preload: false,
+  display: "swap",
 });
 
-/** Section & page titles — readable premium serif */
+/** Section & page titles, readable premium serif */
 const headingFont = Cormorant_Garamond({
   variable: "--font-heading",
   weight: ["500", "600", "700"],
   subsets: ["latin"],
+  display: "swap",
 });
 
 /** Body copy & UI text */
@@ -33,6 +38,7 @@ const bodyFont = Alice({
   variable: "--font-body",
   weight: "400",
   subsets: ["latin"],
+  display: "swap",
 });
 
 // Refresh database-backed public content without requiring a full redeploy.
@@ -116,6 +122,13 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd),
           }}
+        />
+        <JsonLd
+          data={siteGraphJsonLd(
+            [seo.linkedInUrl, ...seo.sameAs, ...socialLinks.map((link) => link.href)].filter(
+              (url, index, list) => Boolean(url) && list.indexOf(url) === index
+            )
+          )}
         />
         <TrackingNoscript />
         {children}

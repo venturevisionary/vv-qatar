@@ -20,7 +20,7 @@ import { getGlobalContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
 
 type SiteFooterProps = {
-  /** Contact already shows the full booking widget — skip the footer duplicate. */
+  /** Contact already shows the full booking widget, skip the footer duplicate. */
   hideCalBooking?: boolean;
 };
 
@@ -71,7 +71,7 @@ export async function SiteFooter({ hideCalBooking = false }: SiteFooterProps = {
             </h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:mt-5 sm:text-base">
               Qatar-based support for visa applications, company formation, corporate PRO,
-              and compliance — from first consultation to final submission.
+              and compliance, from first consultation to final submission.
             </p>
 
             <Link
@@ -295,17 +295,6 @@ export async function SiteFooter({ hideCalBooking = false }: SiteFooterProps = {
               <p className="mt-2 text-sm text-slate-300">
                 © 2026 {siteConfig.name}. All rights reserved.
               </p>
-              <p className="mt-2 text-sm tracking-wide text-slate-300">
-                Developed by{" "}
-                <a
-                  href="https://www.neoncode.co/ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[#f5dfa1] underline decoration-[#f5dfa1]/40 underline-offset-2 transition hover:decoration-[#f5dfa1]"
-                >
-                  neoncode
-                </a>
-              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
@@ -329,6 +318,12 @@ export async function SiteFooter({ hideCalBooking = false }: SiteFooterProps = {
                 className="rounded-full border border-[#d4af37]/35 bg-white/[0.04] px-2 py-1 text-[10px] font-medium leading-none text-slate-200 transition hover:border-[#d4af37] hover:bg-[#087d8c]/30 hover:text-[#f5dfa1]"
               >
                 Robots
+              </Link>
+              <Link
+                href="/llms.txt"
+                className="rounded-full border border-[#d4af37]/35 bg-white/[0.04] px-2 py-1 text-[10px] font-medium leading-none text-slate-200 transition hover:border-[#d4af37] hover:bg-[#087d8c]/30 hover:text-[#f5dfa1]"
+              >
+                LLMs
               </Link>
               <a
                 href="#"

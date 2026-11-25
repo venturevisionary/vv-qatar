@@ -79,7 +79,7 @@ export default async function AdminBlogPage() {
       name: "coverImage",
       label: "Cover image (optional)",
       type: "image" as const,
-      placeholder: "Leave empty for a text-only post — no default image",
+      placeholder: "Leave empty for a text-only post, no default image",
     },
     {
       name: "content",

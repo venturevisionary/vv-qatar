@@ -692,10 +692,10 @@ function mapBlogPost(
     category,
     excerpt:
       post.metaDesc?.trim() || matched?.excerpt || excerptFromHtml(post.content),
-    // Admin cover is optional — never inject default / static fallback images
+    // Admin cover is optional, never inject default / static fallback images
     image: cover ? resolveMediaUrl(cover, cover) : null,
     region: regionTag ?? matched?.region ?? "Global",
-    // Full timestamp — formatted in Qatar time so late-night posts keep the right day.
+    // Full timestamp, formatted in Qatar time so late-night posts keep the right day.
     publishedAt: (post.publishedAt ?? post.createdAt).toISOString(),
     publishedBy: post.publishedBy || DEFAULT_BLOG_PUBLISHER,
     metaTitle: post.metaTitle?.trim() || null,
@@ -731,7 +731,7 @@ export const getBlogPosts = cache(async (): Promise<BlogArticle[]> => {
         },
         orderBy: { publishedAt: "desc" },
       });
-      // Only published CMS posts — never inject bundled/static demo articles.
+      // Only published CMS posts, never inject bundled/static demo articles.
       return posts.map((post) => mapBlogPost(post, staticBlogArticles));
     },
     [],

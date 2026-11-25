@@ -6,7 +6,7 @@ export const siteConfig = {
   brandLogoAlt: "Venture Visionary Visa & Business Consultancy",
   favicon: "/favicon.png",
   tagline:
-    "Trusted visa and business consultancy from Qatar — global mobility and company setup under one roof.",
+    "Trusted visa and business consultancy from Qatar, global mobility and company setup under one roof.",
   description:
     "A premium visa and business consultancy platform for immigration pathways, company formation, corporate PRO, HR, IP, and compliance services in Qatar.",
   whatsappNumber: "97433101998",
@@ -257,7 +257,7 @@ export const faqs = [
   {
     question: "Which visa types do you support from Qatar?",
     answer:
-      "We guide student, work, tourist, visit, business, family, and permanent residency pathways — with country-specific document checklists and consultation support.",
+      "We guide student, work, tourist, visit, business, family, and permanent residency pathways, with country-specific document checklists and consultation support.",
   },
   {
     question: "Do you also help with company formation in Qatar?",

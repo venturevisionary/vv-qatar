@@ -7,7 +7,7 @@
   --secondary: #087d8c;
   --neutral: #c6cfd8;
   --accent: #d4af37;
-  /* Content row only — safe-area is added into --site-header-height */
+  /* Content row only, safe-area is added into --site-header-height */
   --site-header-content-height: 3.5rem;
   --site-header-height: calc(
     var(--site-header-content-height) + env(safe-area-inset-top, 0px)
@@ -106,7 +106,7 @@ button {
   will-change: transform;
 }
 
-/* ——— Typography system ———
+/*, , , Typography system, , , 
    display  → brand / short signature moments (Berkshire Swash)
    heading  → page & section titles (Cormorant Garamond)
    body     → paragraphs, UI, forms (Alice)
@@ -232,7 +232,7 @@ a {
 .site-header-offset {
   height: var(--site-header-height);
   flex-shrink: 0;
-  /* Offset is only a layout spacer — never paint light seams */
+  /* Offset is only a layout spacer, never paint light seams */
   background: transparent;
   pointer-events: none;
 }
@@ -542,7 +542,7 @@ a {
   text-decoration: underline;
 }
 
-/* SweetAlert2 — Venture Visionary brand */
+/* SweetAlert2, Venture Visionary brand */
 .vv-swal-popup {
   border-radius: 1.25rem !important;
   border: 1px solid rgba(212, 175, 55, 0.35) !important;
@@ -661,4 +661,78 @@ a {
 
 .blog-prose a:hover {
   color: #073646;
+}
+
+.blog-prose h3,
+.tiptap h3 {
+  font-family: var(--font-heading), "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #073646;
+  margin: 1.35rem 0 0.5rem;
+  line-height: 1.35;
+}
+
+.blog-prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.2rem;
+  list-style: decimal;
+  color: #475569;
+}
+
+.blog-prose strong {
+  color: #073646;
+  font-weight: 700;
+}
+
+.blog-table-wrap,
+.tiptap .tableWrapper {
+  margin: 1.25rem 0 1.5rem;
+  overflow-x: auto;
+  border: 1px solid rgba(7, 54, 70, 0.12);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.blog-prose table,
+.tiptap table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.blog-prose th,
+.blog-prose td,
+.tiptap th,
+.tiptap td {
+  border-bottom: 1px solid rgba(7, 54, 70, 0.1);
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.blog-prose th,
+.tiptap th {
+  background: #073646;
+  color: #f5dfa1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.blog-prose tr:nth-child(even) td,
+.tiptap tr:nth-child(even) td {
+  background: #f7fbfc;
+}
+
+.blog-prose td,
+.tiptap td {
+  color: #334155;
+}
+
+.tiptap .selectedCell {
+  background: rgba(212, 175, 55, 0.16);
 }

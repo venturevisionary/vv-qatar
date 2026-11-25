@@ -203,7 +203,7 @@ export function LeadsInbox({
   generatedAt,
 }: {
   leads: AdminLead[];
-  /** Server render time — keeps relative dates stable between server and client. */
+  /** Server render time, keeps relative dates stable between server and client. */
   generatedAt: string;
 }) {
   const router = useRouter();
@@ -334,7 +334,7 @@ export function LeadsInbox({
           </p>
           <h1 className="font-heading mt-3 text-3xl text-[#073646] sm:text-4xl">Lead Inbox</h1>
           <p className="mt-2 text-sm leading-7 text-slate-600">
-            Every enquiry from the website in one place — see where each lead came from, follow up
+            Every enquiry from the website in one place, see where each lead came from, follow up
             in one click, and move it through your pipeline.
           </p>
         </div>
@@ -363,7 +363,7 @@ export function LeadsInbox({
           icon={BellRing}
           label="Needs follow-up"
           value={stats.newCount}
-          hint={stats.newCount ? "New leads waiting for a reply" : "Inbox zero — nice work"}
+          hint={stats.newCount ? "New leads waiting for a reply" : "Inbox zero, nice work"}
           accent="#d4af37"
           highlight={stats.newCount > 0}
           onClick={() => {
@@ -726,7 +726,7 @@ function LeadRow({
           <p className={`truncate text-sm text-[#073646] ${lead.status === "NEW" ? "font-bold" : "font-semibold"}`}>
             {lead.name}
           </p>
-          <p className="truncate text-xs text-slate-500">{contactLine || "—"}</p>
+          <p className="truncate text-xs text-slate-500">{contactLine || ", "}</p>
         </div>
         <span className="ml-auto lg:hidden">
           <SourceBadge source={lead.source} compact />

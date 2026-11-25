@@ -21,18 +21,28 @@ export function excerptFromHtml(input: string, max = 140) {
 export function articleBodyToHtml(content: string) {
   const trimmed = content.trim();
   if (!trimmed) return "";
-  const html = /<[a-z][\s\S]*>/i.test(trimmed)
+  let html = /<[a-z][\s\S]*>/i.test(trimmed)
     ? trimmed
     : trimmed
         .split(/\n{2,}/)
         .map((block) => `<p>${block.replace(/\n/g, "<br />")}</p>`)
         .join("");
 
-  return html.replace(
+  html = html
+    .replace(/\s*—\s*/g, ", ")
+    .replace(/<h1(\s[^>]*)?>/gi, (_, attrs: string | undefined) => `<h2${attrs ?? ""}>`)
+    .replace(/<\/h1>/gi, "</h2>");
+
+  html = html.replace(
     /<a\s([^>]*href=["'](https?:\/\/[^"']+)["'][^>]*)>/gi,
     (full, attrs: string) => {
       if (/\btarget=/i.test(attrs)) return full;
       return `<a ${attrs} target="_blank" rel="noopener noreferrer">`;
     }
+  );
+
+  return html.replace(
+    /<table\b[\s\S]*?<\/table>/gi,
+    (table) => `<div class="blog-table-wrap">${table}</div>`
   );
 }

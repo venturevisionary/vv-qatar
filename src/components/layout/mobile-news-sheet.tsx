@@ -97,7 +97,7 @@ export function MobileNewsSheet({
                   Insights
                 </p>
                 <p className="mt-1 text-sm text-slate-300">
-                  Pick a blog topic — Visa or Business stories.
+                  Pick a blog topic, Visa or Business stories.
                 </p>
               </div>
               <button

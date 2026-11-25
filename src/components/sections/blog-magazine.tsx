@@ -306,7 +306,7 @@ export function BlogMagazine({
                 Stay ahead of visa and business insights.
               </h3>
               <p className="mt-4 max-w-xl text-base leading-7 text-slate-200">
-                Get curated notes from our Visa Blog and Business Blog — written
+                Get curated notes from our Visa Blog and Business Blog, written
                 by the Venture Visionary Qatar team.
               </p>
             </div>

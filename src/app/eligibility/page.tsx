@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   ClipboardCheck,
   MessageCircle,
@@ -11,20 +12,29 @@ import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getCountries, getGlobalContent, getPageContent } from "@/lib/content";
 import { MENU_COUNTRY_SLUGS } from "@/lib/countries";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = withCanonical("/eligibility");
+const eligibilityFallback = {
+  eyebrow: "Eligibility Check",
+  title: "Discover the visa pathways that fit your profile.",
+  description: "A short guided check. Clear score. Clear next step.",
+  heroImage: pageHeroes.eligibility.image,
+  heroAlt: pageHeroes.eligibility.alt,
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPageContent("eligibility", eligibilityFallback);
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: "/eligibility",
+    image: page.heroImage,
+  });
+}
 
 export default async function EligibilityPage() {
   const [page, countries, global] = await Promise.all([
-    getPageContent("eligibility", {
-      eyebrow: "Eligibility Check",
-      title: "Discover the visa pathways that fit your profile.",
-      description:
-        "A short guided check. Clear score. Clear next step.",
-      heroImage: pageHeroes.eligibility.image,
-      heroAlt: pageHeroes.eligibility.alt,
-    }),
+    getPageContent("eligibility", eligibilityFallback),
     getCountries(),
     getGlobalContent(),
   ]);
@@ -62,6 +72,7 @@ export default async function EligibilityPage() {
         description={page.description}
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
+        path="/eligibility"
       >
         <div className="mb-8 grid gap-3 sm:grid-cols-3">
           {highlights.map((item) => {

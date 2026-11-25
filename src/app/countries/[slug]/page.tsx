@@ -8,8 +8,9 @@ import {
   getContinentId,
   getCountriesForContinent,
 } from "@/lib/continents";
+import { JsonLd } from "@/components/shared/json-ld";
 import { getCountries, getCountry, getGlobalContent, getSuccessStories } from "@/lib/content";
-import { withCanonical } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export default async function CountryDetailPage({
   params,
@@ -44,6 +45,13 @@ export default async function CountryDetailPage({
   return (
     <>
       <SiteHeader />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Countries", path: "/countries" },
+          { name: `${country.name} visa`, path: `/countries/${country.slug}` },
+        ])}
+      />
       <CountryDetailView
         country={country}
         continent={continent}
@@ -76,8 +84,10 @@ export async function generateMetadata({
     return { title: "Country not found" };
   }
 
-  return withCanonical(`/countries/${slug}`, {
+  return pageMetadata({
     title: `${country.name} Visa from Qatar`,
-    description: `Apply for a ${country.name} visa from Qatar with Venture Visionary — documents, processing guidance, and expert support.`,
+    description: `Apply for a ${country.name} visa from Qatar with Venture Visionary. Documents, processing guidance, and expert support.`,
+    path: `/countries/${country.slug}`,
+    image: country.image,
   });
 }

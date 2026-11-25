@@ -22,7 +22,7 @@ export const EMPTY_TRACKING_CONFIG: TrackingConfig = {
 
 /**
  * IDs are interpolated into inline <script> tags, so each one must match its
- * provider's exact format — this is the only thing standing between an admin
+ * provider's exact format, this is the only thing standing between an admin
  * typo (or a malicious value) and script injection on every public page.
  */
 export const TRACKING_ID_PATTERNS: Record<TrackingProvider, RegExp> = {

@@ -22,7 +22,7 @@ const highlights = [
   },
   {
     title: "Clear next steps",
-    text: "A practical pathway outline — not vague promises.",
+    text: "A practical pathway outline, not vague promises.",
   },
   {
     title: "Qatar-based team",
@@ -39,14 +39,8 @@ export function ConsultationBookingSection({
   )}`;
 
   return (
-    <section className="relative overflow-hidden rounded-[1.75rem] border border-[#073646]/12 bg-[linear-gradient(155deg,#03161c_0%,#05232c_48%,#041820_100%)] p-5 text-white shadow-[0_28px_70px_rgba(7,54,70,0.16)] sm:rounded-[2rem] sm:p-8 lg:p-10">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(212,175,55,0.14),transparent_34%),radial-gradient(circle_at_92%_18%,rgba(8,125,140,0.16),transparent_28%)]"
-      />
-      <div aria-hidden className="mesh-overlay pointer-events-none absolute inset-0 opacity-[0.06]" />
-
-      <div className="relative grid gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-10">
+    <section className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#041c24] p-4 text-white sm:rounded-[2rem] sm:p-6 lg:p-8">
+      <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
         <Reveal className="space-y-6">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f5dfa1]">
@@ -54,7 +48,7 @@ export function ConsultationBookingSection({
               Free consultation
             </p>
             <h2 className="font-heading mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.6rem]">
-              Speak with a visa advisor — on your schedule.
+              Speak with a visa advisor on your schedule.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-300 sm:text-[15px]">
               Reserve a short online session. We will review your goals and outline the
@@ -92,7 +86,7 @@ export function ConsultationBookingSection({
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="min-w-0 w-full">
           {booking ? (
             <CalBookingEmbed
               calLink={booking.calLink}

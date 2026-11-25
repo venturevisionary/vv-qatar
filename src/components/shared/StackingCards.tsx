@@ -205,7 +205,7 @@ export function StackingCards({
           {title}
         </h2>
         <p className="mt-3 max-w-xl text-xs text-slate-500 sm:text-base">
-          Keep scrolling — each service card stacks over the last.
+          Keep scrolling, each service card stacks over the last.
         </p>
       </div>
 
@@ -270,7 +270,7 @@ export function StackingCards({
   );
 }
 
-/** Example card set — drop into any page as demo / production content. */
+/** Example card set, drop into any page as demo / production content. */
 export const stackingServiceCardsExample: CardData[] = [
   {
     number: "01",
@@ -316,7 +316,7 @@ export const stackingServiceCardsExample: CardData[] = [
     number: "06",
     title: "End-to-End Case Handling",
     description:
-      "From first consultation to final submission updates — one dedicated team stays with your file.",
+      "From first consultation to final submission updates, one dedicated team stays with your file.",
     image:
       "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80",
   },

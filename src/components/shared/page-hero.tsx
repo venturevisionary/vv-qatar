@@ -17,13 +17,12 @@ type PageHeroProps = {
 };
 
 const copyVariants = {
-  hidden: { opacity: 0, y: 34, filter: "blur(8px)" },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: 0.85,
+      duration: 0.4,
       ease: easeSoft,
     },
   },
@@ -44,10 +43,11 @@ function ArticleHero({
             key={image}
             src={image}
             alt={imageAlt || title}
-            width={1920}
-            height={1080}
+            width={1600}
+            height={900}
             priority
-            sizes="100vw"
+            quality={68}
+            sizes="(max-width: 768px) 100vw, 1200px"
             className="mx-auto block h-auto w-full max-w-full object-contain object-center"
           />
         </div>
@@ -91,12 +91,7 @@ function DefaultHero({
       ref={heroRef}
       className="relative isolate -mt-[var(--site-header-height)] min-h-[calc(300px+var(--site-header-height))] overflow-x-clip overflow-y-hidden border-b border-white/10 pt-[var(--site-header-height)] text-white sm:min-h-[calc(520px+var(--site-header-height))]"
     >
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0"
-      >
+      <div className="absolute inset-0">
         <motion.div
           style={
             shouldReduceMotion
@@ -114,11 +109,12 @@ function DefaultHero({
             alt={imageAlt || title}
             fill
             priority
+            quality={68}
             sizes="100vw"
             className="object-cover"
           />
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.div
         aria-hidden="true"

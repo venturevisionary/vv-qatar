@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     name,
     email,
     phone,
-    subject: subject ?? "Website Lead — Free Consultation",
+    subject: subject ?? "Website Lead, Free Consultation",
     message: `Visa interest: ${interest}. Lead captured from ${sourcePage}.`,
     sourcePage,
   };

@@ -9,7 +9,6 @@ import {
   Search,
 } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { aboutProcess } from "@/data/about";
 
@@ -74,154 +73,243 @@ function iconClass(active: boolean, passed: boolean) {
 }
 
 export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
-  const pinRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const desktopRowRef = useRef<HTMLDivElement>(null);
   const desktopTrackRef = useRef<HTMLDivElement>(null);
   const desktopFillRef = useRef<HTMLDivElement>(null);
   const desktopPlaneRef = useRef<HTMLDivElement>(null);
   const desktopNodesRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const desktopCardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileRowRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const mobileFillRef = useRef<HTMLDivElement>(null);
   const mobilePlaneRef = useRef<HTMLDivElement>(null);
   const mobileNodesRef = useRef<(HTMLSpanElement | null)[]>([]);
-  const [active, setActive] = useState(() => {
-    if (typeof window === "undefined") return 0;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? Math.max(0, steps.length - 1)
-      : 0;
-  });
+  const mobileCardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const playedRef = useRef(false);
+  // Same on the server and the client. Reading matchMedia here mismatches
+  // hydration and can skip the entrance timeline entirely.
+  const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    const root = rootRef.current;
+    if (!root) return;
 
-    const pin = pinRef.current;
-    if (!pin) return;
-
+    const count = steps.length;
+    const last = Math.max(0, count - 1);
     const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
+    let alive = true;
 
-    if (reduceMotion) {
-      return;
-    }
-
-    const last = steps.length - 1;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 1024px)", () => {
-        const track = desktopTrackRef.current;
-        const fill = desktopFillRef.current;
-        const plane = desktopPlaneRef.current;
-        const nodes = desktopNodesRef.current.filter(Boolean) as HTMLSpanElement[];
-        if (!track || !fill || !plane || nodes.length < 2) return;
+      const mount = (horizontal: boolean) => {
+        const row = horizontal ? desktopRowRef.current : mobileRowRef.current;
+        const track = horizontal
+          ? desktopTrackRef.current
+          : mobileTrackRef.current;
+        const fill = horizontal
+          ? desktopFillRef.current
+          : mobileFillRef.current;
+        const plane = horizontal
+          ? desktopPlaneRef.current
+          : mobilePlaneRef.current;
+        const nodes = (horizontal
+          ? desktopNodesRef.current
+          : mobileNodesRef.current
+        ).slice(0, count).filter((node): node is HTMLSpanElement => node != null);
+        const cards = (horizontal
+          ? desktopCardsRef.current
+          : mobileCardsRef.current
+        ).slice(0, count).filter((card): card is HTMLDivElement => card != null);
 
-        const apply = (progress: number) => {
+        if (
+          !row ||
+          !track ||
+          !fill ||
+          !plane ||
+          nodes.length < 2 ||
+          cards.length !== count
+        ) {
+          return;
+        }
+
+        const progressRef = { current: 0 };
+
+        const measure = () => {
           const trackRect = track.getBoundingClientRect();
+          if (horizontal ? trackRect.width < 8 : trackRect.height < 8) {
+            return null;
+          }
           const points = nodes.map((node) => {
             const rect = node.getBoundingClientRect();
-            return rect.left + rect.width / 2 - trackRect.left;
+            return horizontal
+              ? rect.left + rect.width / 2 - trackRect.left
+              : rect.top + rect.height / 2 - trackRect.top;
           });
-          const start = points[0];
-          const end = points[points.length - 1];
-          const x = start + (end - start) * progress;
-          const idx = Math.round(progress * last);
-          gsap.set(fill, {
-            x: start,
-            width: Math.max(2, x - start),
-            scaleX: 1,
-          });
-          gsap.set(plane, {
-            x: x - plane.offsetWidth / 2,
-            y: -plane.offsetHeight / 2,
-          });
-          setActive((prev) => (prev === idx ? prev : idx));
+          if (Math.abs(points[points.length - 1] - points[0]) < 8) return null;
+          return points;
         };
 
-        apply(0);
-
-        ScrollTrigger.create({
-          trigger: pin,
-          start: "top 22%",
-          end: "+=1600",
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.65,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => apply(self.progress),
-        });
-      });
-
-      mm.add("(max-width: 1023px)", () => {
-        const track = mobileTrackRef.current;
-        const fill = mobileFillRef.current;
-        const plane = mobilePlaneRef.current;
-        const nodes = mobileNodesRef.current.filter(Boolean) as HTMLSpanElement[];
-        if (!track || !fill || !plane || nodes.length < 2) return;
-
-        const apply = (progress: number) => {
-          const trackRect = track.getBoundingClientRect();
-          const points = nodes.map((node) => {
-            const rect = node.getBoundingClientRect();
-            return rect.top + rect.height / 2 - trackRect.top;
-          });
+        const place = (progress: number) => {
+          const points = measure();
+          if (!points) return;
           const start = points[0];
           const end = points[points.length - 1];
-          const y = start + (end - start) * progress;
-          const idx = Math.round(progress * last);
-          gsap.set(fill, {
-            y: start,
-            height: Math.max(2, y - start),
-            scaleY: 1,
-          });
-          gsap.set(plane, {
-            left: "50%",
-            xPercent: -50,
-            x: 0,
-            y: y - plane.offsetHeight / 2,
-          });
-          setActive((prev) => (prev === idx ? prev : idx));
+          const pos = start + (end - start) * progress;
+          progressRef.current = progress;
+          if (horizontal) {
+            gsap.set(fill, { x: start, width: Math.max(0, pos - start) });
+            gsap.set(plane, {
+              x: pos - plane.offsetWidth / 2,
+              y: -plane.offsetHeight / 2,
+            });
+          } else {
+            gsap.set(fill, { y: start, height: Math.max(0, pos - start) });
+            gsap.set(plane, {
+              xPercent: -50,
+              x: 0,
+              y: pos - plane.offsetHeight / 2,
+            });
+          }
         };
 
-        apply(0);
+        const showCards = () => {
+          gsap.set(cards, { opacity: 1, clearProps: "opacity,visibility" });
+        };
 
-        ScrollTrigger.create({
-          trigger: pin,
-          start: "top 18%",
-          end: "+=1100",
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.55,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => apply(self.progress),
+        const showFinal = () => {
+          playedRef.current = true;
+          showCards();
+          place(1);
+          if (alive) setActive(last);
+        };
+
+        const onResize = () => {
+          place(playedRef.current ? 1 : progressRef.current);
+        };
+        window.addEventListener("resize", onResize);
+        const fontsReady = document.fonts?.ready.then(() => {
+          if (!alive) return;
+          place(playedRef.current ? 1 : progressRef.current);
         });
-      });
-    }, pin);
 
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    window.addEventListener("resize", refresh);
+        if (reduceMotion || playedRef.current) {
+          showFinal();
+          return () => window.removeEventListener("resize", onResize);
+        }
+
+        gsap.set(cards, { opacity: 0 });
+        place(0);
+        if (alive) setActive(0);
+
+        const proxy = { p: 0 };
+        const tl = gsap.timeline({
+          paused: true,
+          onComplete: () => {
+            playedRef.current = true;
+            showCards();
+            place(1);
+            if (alive) setActive(last);
+          },
+        });
+
+        cards.forEach((card, index) => {
+          const at = index * 0.46;
+          tl.call(
+            () => {
+              if (alive) setActive(index);
+            },
+            [],
+            at,
+          );
+          tl.to(
+            card,
+            { opacity: 1, duration: 0.4, ease: "power2.out" },
+            at,
+          );
+          tl.to(
+            proxy,
+            {
+              p: last === 0 ? 1 : index / last,
+              duration: index === 0 ? 0.01 : 0.42,
+              ease: "power2.inOut",
+              onUpdate: () => place(proxy.p),
+            },
+            at,
+          );
+        });
+
+        let started = false;
+        const play = () => {
+          if (started || playedRef.current) return;
+          started = true;
+          place(0);
+          tl.play(0);
+        };
+
+        const rect = row.getBoundingClientRect();
+        const inView =
+          rect.top < window.innerHeight * 0.86 && rect.bottom > 64;
+        const alreadyPassed = rect.bottom < 80 && rect.top < 0;
+
+        let observer: IntersectionObserver | null = null;
+        if (alreadyPassed) {
+          showFinal();
+        } else if (inView) {
+          play();
+        } else {
+          observer = new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((entry) => entry.isIntersecting)) return;
+              observer?.disconnect();
+              play();
+            },
+            { threshold: 0, rootMargin: "0px 0px -10% 0px" },
+          );
+          observer.observe(row);
+        }
+
+        const failSafe = window.setTimeout(() => {
+          if (playedRef.current || started) return;
+          const next = row.getBoundingClientRect();
+          if (next.top < window.innerHeight * 0.92 && next.bottom > 48) {
+            play();
+          }
+        }, 900);
+
+        return () => {
+          window.clearTimeout(failSafe);
+          observer?.disconnect();
+          window.removeEventListener("resize", onResize);
+          tl.kill();
+        };
+      };
+
+      mm.add("(min-width: 1024px)", () => mount(true));
+      mm.add("(max-width: 1023px)", () => mount(false));
+    }, root);
 
     return () => {
-      window.removeEventListener("load", refresh);
-      window.removeEventListener("resize", refresh);
+      alive = false;
       ctx.revert();
     };
   }, [steps.length]);
 
   return (
-    <div ref={pinRef} className="mt-2">
+    <div ref={rootRef} className="mt-2">
       {children}
       {/* Mobile vertical */}
-      <div className="relative mt-10 lg:hidden">
+      <div ref={mobileRowRef} className="relative mt-10 lg:hidden">
         <div
           ref={mobileTrackRef}
-          className="pointer-events-none absolute bottom-2 left-[22px] top-2 z-20 w-0.5 -translate-x-1/2 overflow-visible"
+          className="pointer-events-none absolute bottom-2 left-[21px] top-2 w-0.5 overflow-visible"
         >
           <div
             ref={mobileFillRef}
-            className="absolute left-0 top-0 w-0.5 rounded-full bg-transparent"
+            className="absolute left-0 top-0 h-0 w-0.5 rounded-full bg-[#d4af37]"
           />
           <div
             ref={mobilePlaneRef}
@@ -237,7 +325,13 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
             const isActive = index === active;
             const passed = index < active;
             return (
-              <div key={step.number} className="relative flex gap-3.5">
+              <div
+                key={step.number}
+                ref={(el) => {
+                  mobileCardsRef.current[index] = el;
+                }}
+                className="relative flex gap-3.5"
+              >
                 <span
                   ref={(el) => {
                     mobileNodesRef.current[index] = el;
@@ -246,11 +340,7 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
                 >
                   {step.number}
                 </span>
-                <div
-                  className={`min-w-0 flex-1 pb-1 pt-0.5 transition duration-300 ${
-                    isActive ? "opacity-100" : "opacity-70"
-                  }`}
-                >
+                <div className="min-w-0 flex-1 pb-1 pt-0.5">
                   <div
                     className={`mb-1.5 inline-flex items-center gap-2 ${
                       isActive ? "text-[#d4af37]" : "text-[#087d8c]"
@@ -270,18 +360,18 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
       </div>
 
       {/* Desktop horizontal */}
-      <div className="relative mt-14 hidden lg:block">
+      <div ref={desktopRowRef} className="relative mt-14 hidden lg:block">
         <div
           ref={desktopTrackRef}
           className="pointer-events-none absolute left-0 right-0 top-7 h-px overflow-visible"
         >
           <div
             ref={desktopFillRef}
-            className="absolute left-0 top-0 h-0.5 w-0 origin-left bg-transparent"
+            className="absolute left-0 top-0 h-0.5 w-0 rounded-full bg-[#d4af37]"
           />
           <div
             ref={desktopPlaneRef}
-            className="absolute left-0 top-0 z-20"
+            className="absolute left-0 top-0 z-30"
             aria-hidden
           >
             <JourneyPlane heading="right" />
@@ -295,9 +385,10 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
             return (
               <div
                 key={step.number}
-                className={`relative flex flex-col items-center text-center transition duration-300 ${
-                  isActive ? "opacity-100" : "opacity-75"
-                }`}
+                ref={(el) => {
+                  desktopCardsRef.current[index] = el;
+                }}
+                className="relative flex min-w-0 flex-col items-center text-center"
               >
                 <span
                   ref={(el) => {

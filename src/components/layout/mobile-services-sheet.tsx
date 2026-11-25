@@ -215,7 +215,7 @@ export function MobileServicesSheet({ open, onClose }: MobileServicesSheetProps)
                     Our Services
                   </h2>
                   <p className="mt-1.5 max-w-[17rem] text-sm leading-5 text-slate-300">
-                    Choose a pathway — visa, business, PRO, HR & more.
+                    Choose a pathway, visa, business, PRO, HR & more.
                   </p>
                 </motion.div>
 

@@ -1,4 +1,4 @@
-/** Shared media helpers — keep remote image URLs valid for next/image */
+/** Shared media helpers, keep remote image URLs valid for next/image */
 
 export const DEFAULT_FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1400&q=85";

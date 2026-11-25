@@ -108,7 +108,7 @@ export function WelcomeLeadPopup() {
           phone: form.phone.trim(),
           interest: form.interest,
           sourcePage: "/welcome-popup",
-          subject: "Welcome Popup — Free Consultation",
+          subject: "Welcome Popup, Free Consultation",
         }),
       });
       const data = (await response.json()) as { ok?: boolean; message?: string };

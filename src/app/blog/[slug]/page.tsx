@@ -5,8 +5,9 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { BlogArticleView } from "@/components/sections/blog-article-view";
 import { PageShell } from "@/components/shared/page-shell";
+import { JsonLd } from "@/components/shared/json-ld";
 import { getBlogPost, getBlogPosts, getGlobalContent } from "@/lib/content";
-import { withCanonical } from "@/lib/seo";
+import { articleJsonLd, pageMetadata } from "@/lib/seo";
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -38,12 +39,21 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     .slice(0, 3);
 
   const whatsappLink = `https://wa.me/${globalContent.siteConfig.whatsappNumber}?text=${encodeURIComponent(
-    `Hello Venture Visionary — I read “${article.title}” and would like a consultation.`
+    `Hello Venture Visionary, I read “${article.title}” and would like a consultation.`
   )}`;
 
   return (
     <>
       <SiteHeader />
+      <JsonLd
+        data={articleJsonLd({
+          title: article.title,
+          description: article.excerpt,
+          path: `/blog/${article.slug}`,
+          image: article.image,
+          publishedAt: article.publishedAt,
+        })}
+      />
       <PageShell
         eyebrow={article.category}
         title={article.h1?.trim() || article.title}
@@ -51,6 +61,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         heroImage={article.image ?? undefined}
         heroImageAlt={article.h1?.trim() || article.title}
         heroVariant="article"
+        path={`/blog/${article.slug}`}
       >
         <BlogArticleView
           article={article}
@@ -78,13 +89,12 @@ export async function generateMetadata({
     return { title: "Briefing not found" };
   }
 
-  return withCanonical(`/blog/${slug}`, {
+  return pageMetadata({
     title: article.metaTitle?.trim() || article.title,
     description: article.metaDesc?.trim() || article.excerpt,
-    openGraph: {
-      title: article.metaTitle?.trim() || article.title,
-      description: article.metaDesc?.trim() || article.excerpt,
-      images: article.image ? [{ url: article.image }] : undefined,
-    },
+    path: `/blog/${slug}`,
+    image: article.image,
+    type: "article",
+    publishedTime: article.publishedAt || undefined,
   });
 }

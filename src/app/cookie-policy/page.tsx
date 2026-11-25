@@ -5,11 +5,12 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { LegalDocumentPage } from "@/components/sections/legal-document-page";
 import { PageShell } from "@/components/shared/page-shell";
 import { cookiePolicy } from "@/data/legal";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = withCanonical("/cookie-policy", {
+export const metadata: Metadata = pageMetadata({
   title: cookiePolicy.title,
   description: cookiePolicy.description,
+  path: "/cookie-policy",
 });
 
 export default function CookiePolicyPage() {
@@ -22,6 +23,7 @@ export default function CookiePolicyPage() {
         description={cookiePolicy.description}
         heroImage={cookiePolicy.heroImage}
         heroImageAlt={cookiePolicy.heroAlt}
+        path="/cookie-policy"
       >
         <LegalDocumentPage document={cookiePolicy} />
       </PageShell>

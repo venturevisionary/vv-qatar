@@ -111,7 +111,7 @@ export async function POST(request: Request) {
 
   if (!categoryName) {
     return NextResponse.json(
-      { error: "Category is required — pick Visa Blog, Business Blog, or Custom" },
+      { error: "Category is required, pick Visa Blog, Business Blog, or Custom" },
       { status: 400 }
     );
   }
@@ -204,7 +204,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Category is required — pick Visa Blog, Business Blog, or Custom",
+            "Category is required, pick Visa Blog, Business Blog, or Custom",
         },
         { status: 400 }
       );

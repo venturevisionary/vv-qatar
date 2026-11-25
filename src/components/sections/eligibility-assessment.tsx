@@ -304,7 +304,7 @@ export function EligibilityAssessment({
   }
 
   const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    `Hello Venture Visionary — eligibility check for ${answers.destinationCountry} (${PURPOSE_SHORT[answers.purpose] || answers.purpose}). Score ${analysis?.score ?? "—"}/100. I'd like a free consultation.`
+    `Hello Venture Visionary, eligibility check for ${answers.destinationCountry} (${PURPOSE_SHORT[answers.purpose] || answers.purpose}). Score ${analysis?.score ?? ", "}/100. I'd like a free consultation.`
   )}`;
 
   if (analysis) {
@@ -474,7 +474,7 @@ export function EligibilityAssessment({
                   label="Nationality / passport"
                   value={answers.nationality}
                   destinations={destinations}
-                  placeholder="Tap here — select your passport country"
+                  placeholder="Tap here, select your passport country"
                   onChange={(name) => patch({ nationality: name })}
                 />
                 <p className="-mt-2 text-[11px] text-slate-500">
@@ -604,7 +604,7 @@ export function EligibilityAssessment({
                 </label>
                 <p className="sm:col-span-2 inline-flex items-start gap-2 rounded-xl bg-[#edf4f6] px-4 py-3 text-xs leading-5 text-slate-600">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#087d8c]" />
-                  Preparation guidance only — not a visa guarantee.
+                  Preparation guidance only, not a visa guarantee.
                 </p>
               </div>
             )}

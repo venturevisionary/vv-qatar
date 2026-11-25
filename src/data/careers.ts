@@ -14,7 +14,7 @@ export type JobVacancy = {
 export const careerCulture = [
   {
     title: "Client-first craft",
-    text: "Every role supports honest guidance—no shortcuts, no false promises.",
+    text: "Every role supports honest guidance, no shortcuts, no false promises.",
   },
   {
     title: "Grow with the brand",
@@ -58,7 +58,7 @@ export const jobVacancies: JobVacancy[] = [
     type: "Full-time",
     experience: "1–3 years",
     summary:
-      "Be the first premium touchpoint for enquiries—qualify leads, book consultations, and keep clients informed.",
+      "Be the first premium touchpoint for enquiries, qualify leads, book consultations, and keep clients informed.",
     responsibilities: [
       "Respond to calls, WhatsApp, and web leads within service SLAs",
       "Schedule consultations and prepare briefing notes for advisors",
@@ -81,7 +81,7 @@ export const jobVacancies: JobVacancy[] = [
     type: "Full-time",
     experience: "1+ years",
     summary:
-      "Own file completeness—verify documents, flag gaps early, and keep submissions embassy-ready.",
+      "Own file completeness, verify documents, flag gaps early, and keep submissions embassy-ready.",
     responsibilities: [
       "Audit passport, financial, and supporting documents against checklists",
       "Organize digital case files with clear naming and version control",

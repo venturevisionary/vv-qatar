@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Clean page title — no dark banner. */
+/** Clean page title, no dark banner. */
 export function AdminPageHeader({
   title,
   description,

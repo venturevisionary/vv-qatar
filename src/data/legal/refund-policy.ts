@@ -552,7 +552,7 @@ export const refundPolicy: LegalDocument = {
         },
         {
           type: "paragraph",
-          text: "Venture Visionary Visa Consultancy — Operated by Venture Visionary Trading, Contracting & Services W.L.L.",
+          text: "Venture Visionary Visa Consultancy, Operated by Venture Visionary Trading, Contracting & Services W.L.L.",
         },
         {
           type: "list",

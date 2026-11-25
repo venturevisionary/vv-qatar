@@ -55,7 +55,7 @@ function flagFromCode(code: string) {
 }
 
 /**
- * Sovereign countries people recognize — UN members / independent states.
+ * Sovereign countries people recognize, UN members / independent states.
  * Excludes territories (Aruba, Bermuda, Antarctica, etc.) from the full ~250 list.
  */
 const sovereignRaw = (rawCountries as RawCountry[]).filter(

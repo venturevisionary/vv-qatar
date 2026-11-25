@@ -5,11 +5,12 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { LegalDocumentPage } from "@/components/sections/legal-document-page";
 import { PageShell } from "@/components/shared/page-shell";
 import { refundPolicy } from "@/data/legal";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = withCanonical("/refund-policy", {
+export const metadata: Metadata = pageMetadata({
   title: refundPolicy.title,
   description: refundPolicy.description,
+  path: "/refund-policy",
 });
 
 export default function RefundPolicyPage() {
@@ -22,6 +23,7 @@ export default function RefundPolicyPage() {
         description={refundPolicy.description}
         heroImage={refundPolicy.heroImage}
         heroImageAlt={refundPolicy.heroAlt}
+        path="/refund-policy"
       >
         <LegalDocumentPage document={refundPolicy} />
       </PageShell>

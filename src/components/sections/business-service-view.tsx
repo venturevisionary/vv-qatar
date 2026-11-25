@@ -283,7 +283,7 @@ export function BusinessServiceView({
             Why clients choose this service
           </h2>
           <p className="mt-2.5 text-[0.94rem] leading-7 text-slate-600 sm:mt-4 sm:text-base sm:leading-8">
-            Clear outcomes, premium handling, and Qatar-ready execution — organised for
+            Clear outcomes, premium handling, and Qatar-ready execution, organised for
             speed and confidence.
           </p>
         </Reveal>
@@ -402,7 +402,7 @@ export function BusinessServiceView({
               A clear process from first call to final delivery
             </h2>
             <p className="mt-2.5 text-[0.94rem] leading-7 text-slate-300 sm:mt-4 sm:text-base sm:leading-8">
-              We simplify complex procedures into a guided, fully managed journey — with
+              We simplify complex procedures into a guided, fully managed journey, with
               premium communication at every stage.
             </p>
           </Reveal>

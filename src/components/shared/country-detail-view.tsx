@@ -276,7 +276,7 @@ export function CountryDetailView({
               <QuickIntakeForm
                 sourcePage={`/countries/${country.slug}`}
                 interest={`${country.name} visa consultation`}
-                subject={`Country Quick Intake — ${country.name}`}
+                subject={`Country Quick Intake, ${country.name}`}
                 eyebrow="Quick Intake"
                 title={`Apply for ${country.name} Visa`}
                 description="Start your application in under a minute"
@@ -483,7 +483,7 @@ export function CountryDetailView({
               stories={successStories}
               eyebrow={`${country.name} Success Stories`}
               title={`Clients who moved forward with ${country.name}.`}
-              description={`Real journeys tied to ${country.name} from our admin desk — the same stories you publish for this destination.`}
+              description={`Real journeys tied to ${country.name} from our admin desk, the same stories you publish for this destination.`}
               ctaHref="/contact"
               ctaLabel="Start your story"
             />
@@ -547,7 +547,7 @@ export function CountryDetailView({
             </h2>
             <p className="mt-4 max-w-2xl leading-8 text-slate-200">
               Let Venture Visionary guide your {country.name} visa file from checklist
-              to submission — with clear timelines and WhatsApp support.
+              to submission, with clear timelines and WhatsApp support.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link

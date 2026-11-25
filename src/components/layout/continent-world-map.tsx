@@ -34,7 +34,7 @@ export type MapMarkerCountry = Pick<
 type ContinentWorldMapProps = {
   active: ContinentId;
   onSelect?: (continent: ContinentId) => void;
-  /** Hover-select for mega menus only — page maps should stay click-only. */
+  /** Hover-select for mega menus only, page maps should stay click-only. */
   selectOnHover?: boolean;
   markers?: MapMarkerCountry[];
   ambientMarkers?: MapMarkerCountry[];
@@ -154,7 +154,7 @@ export function ContinentWorldMap({
         transition={{ type: "spring", stiffness: 130, damping: 26, mass: 0.9 }}
         style={{ transformOrigin: `${camera.x}% ${camera.y}%` }}
       >
-        {/* Explicit size — avoids Next/Image fill collapsing in overlay sheets */}
+        {/* Explicit size, avoids Next/Image fill collapsing in overlay sheets */}
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

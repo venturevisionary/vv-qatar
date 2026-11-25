@@ -79,7 +79,7 @@ export const CONTINENT_META: Record<
   },
   Antarctica: {
     label: "Antarctica",
-    blurb: "Polar research stations — no residential visa pathways.",
+    blurb: "Polar research stations, no residential visa pathways.",
     mapImage:
       "https://images.unsplash.com/photo-1516715094487-88a9a1c5f04c?auto=format&fit=crop&w=1200&q=80",
   },
@@ -119,7 +119,7 @@ export function projectLatLng(
 
 /**
  * Map a directory country onto the classic 7-continent model.
- * world-countries uses "Americas" — we split North / South by subregion.
+ * world-countries uses "Americas", we split North / South by subregion.
  */
 export function getContinentId(country: Pick<DirectoryCountry, "region" | "subregion">): ContinentId | null {
   const region = country.region;

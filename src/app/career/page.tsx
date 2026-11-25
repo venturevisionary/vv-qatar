@@ -6,23 +6,29 @@ import { CareerPageContent } from "@/components/sections/career-page";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent } from "@/lib/content";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = withCanonical("/career", {
-  title: "Career",
+const careerFallback = {
+  eyebrow: "Career",
+  title: "Build a career that guides people worldwide.",
   description:
-    "Join Venture Visionary in Doha. Explore open job vacancies in visa advisory, client relations, compliance, and growth.",
-});
+    "Join our Qatar-based team. Browse open roles, review responsibilities, and apply in minutes via WhatsApp or email.",
+  heroImage: pageHeroes.career.image,
+  heroAlt: pageHeroes.career.alt,
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPageContent("career", careerFallback);
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: "/career",
+    image: page.heroImage,
+  });
+}
 
 export default async function CareerPage() {
-  const page = await getPageContent("career", {
-    eyebrow: "Career",
-    title: "Build a career that guides people worldwide.",
-    description:
-      "Join our Qatar-based team. Browse open roles, review responsibilities, and apply in minutes via WhatsApp or email.",
-    heroImage: pageHeroes.career.image,
-    heroAlt: pageHeroes.career.alt,
-  });
+  const page = await getPageContent("career", careerFallback);
 
   return (
     <>
@@ -33,6 +39,7 @@ export default async function CareerPage() {
         description={page.description}
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
+        path="/career"
       >
         <CareerPageContent />
       </PageShell>

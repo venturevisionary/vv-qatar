@@ -150,8 +150,8 @@ export default async function AdminSuccessStoriesPage() {
                     {story.pillar === "business"
                       ? (story.serviceSlug &&
                           getBusinessService(story.serviceSlug)?.title) ||
-                        "—"
-                      : story.country?.name || "—"}
+                        ", "
+                      : story.country?.name || ", "}
                   </td>
                   <td className="px-4 py-3">{story.visaType}</td>
                   <td className="px-4 py-3">

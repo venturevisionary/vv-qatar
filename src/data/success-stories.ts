@@ -3,9 +3,9 @@ export type SuccessStoryPillar = "visa" | "business";
 export type SuccessStory = {
   name: string;
   destination: string;
-  /** Visa stories — links the card to /countries/[slug] */
+  /** Visa stories, links the card to /countries/[slug] */
   countrySlug?: string;
-  /** Business stories — links the card to /services/[slug] */
+  /** Business stories, links the card to /services/[slug] */
   serviceSlug?: string;
   flag: string;
   /** Optional CDN flag image for richer UI */
@@ -15,7 +15,7 @@ export type SuccessStory = {
   story: string;
   image: string;
   pillar?: SuccessStoryPillar;
-  /** Top badge text — admin customizable */
+  /** Top badge text, admin customizable */
   badgeLabel?: string;
 };
 

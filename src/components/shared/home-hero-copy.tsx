@@ -19,7 +19,7 @@ type HomeHeroCopyProps = {
   trustStats: TrustStat[];
 };
 
-/** Shared gold outline — no filled/selected CTA. */
+/** Shared gold outline, no filled/selected CTA. */
 const pillClass =
   "inline-flex items-center gap-2 rounded-full border border-[#d4af37]/55 bg-transparent px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#f5dfa1] transition hover:bg-[#d4af37]/15";
 
@@ -83,7 +83,7 @@ export function HomeHeroCopy({
         </HoverLift>
       </StaggerItem>
 
-      {/* Stats: desktop only — keep mobile clear for background */}
+      {/* Stats: desktop only, keep mobile clear for background */}
       <StaggerItem className="hidden min-w-0 w-full sm:block">
         <div className="grid w-full min-w-0 grid-cols-2 gap-3 xl:grid-cols-4">
           {trustStats.map((stat, index) => (

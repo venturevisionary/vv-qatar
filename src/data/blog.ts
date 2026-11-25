@@ -7,17 +7,17 @@ export type BlogArticle = {
   slug: string;
   category: string;
   excerpt: string;
-  /** Optional cover — null/empty means UI must not show a default image */
+  /** Optional cover, null/empty means UI must not show a default image */
   image: string | null;
   region: string;
   publishedAt: string;
   /** Byline chosen in admin, e.g. "Manager" */
   publishedBy?: string;
-  /** SEO title from admin — falls back to `title` in page metadata */
+  /** SEO title from admin. Falls back to `title` in page metadata */
   metaTitle?: string | null;
-  /** SEO / social description from admin — falls back to `excerpt` */
+  /** SEO / social description from admin. Falls back to `excerpt` */
   metaDesc?: string | null;
-  /** Full briefing body — HTML from CMS or bundled copy */
+  /** Full briefing body, HTML from CMS or bundled copy */
   content: string;
   takeaways?: string[];
   links?: BlogLink[];
@@ -40,19 +40,19 @@ export const blogArticles: BlogArticle[] = [
       "Document order is part of how officers read your file",
     ],
     content: `
-      <p>From Doha, a UK student visa is rarely lost on one missing form. It is usually lost on a file that looks busy but does not tell a clean story. Officers need to see why this course, why this university, and why now — then they need to see that the money and documents line up with that story.</p>
+      <p>From Doha, a UK student visa is rarely lost on one missing form. It is usually lost on a file that looks busy but does not tell a clean story. Officers need to see why this course, why this university, and why now, then they need to see that the money and documents line up with that story.</p>
       <h2>Start with course fit, not a pile of PDFs</h2>
       <p>Your CAS, transcripts, and SOP should point in the same direction. If you studied commerce and suddenly apply for a highly technical programme with no bridge, the file feels opportunistic. A short, honest explanation of the academic jump is stronger than extra certificates that do not relate to the course.</p>
-      <p>We also check that the university, campus, and intake dates on every letter match. Small mismatches — a different campus name, an old intake, a sponsor letter that predates a job change — are common reasons Qatar-based files get extra questions.</p>
+      <p>We also check that the university, campus, and intake dates on every letter match. Small mismatches, a different campus name, an old intake, a sponsor letter that predates a job change, are common reasons Qatar-based files get extra questions.</p>
       <h2>Make the financial plan readable</h2>
       <p>Bank statements should cover the required period, show a stable pattern, and match the sponsor’s identity documents. Sudden large deposits need a paper trail. If a parent is sponsoring, the relationship, income, and source of funds should be obvious without a follow-up email.</p>
       <ul>
-        <li>Keep statements complete — no missing months in the required window.</li>
+        <li>Keep statements complete, no missing months in the required window.</li>
         <li>Label sponsorship clearly: who pays, from which account, and why.</li>
         <li>Align tuition, living cost, and travel with the university’s published figures.</li>
       </ul>
       <h2>Submit in embassy-ready order</h2>
-      <p>A strong file is easy to audit. Passport bio page, CAS, financials, academic chain, and English evidence should appear in a sequence an officer can follow in minutes. That discipline is what makes Qatar-origin student files look professional — not extra volume.</p>
+      <p>A strong file is easy to audit. Passport bio page, CAS, financials, academic chain, and English evidence should appear in a sequence an officer can follow in minutes. That discipline is what makes Qatar-origin student files look professional, not extra volume.</p>
       <p>If you are preparing an autumn or January intake, book a document review early. Course offers move fast; bank evidence and translations often take longer than expected.</p>
     `,
   },
@@ -72,18 +72,18 @@ export const blogArticles: BlogArticle[] = [
       "Bank evidence should match trip length and travel style",
     ],
     content: `
-      <p>Visit visas stall when the trip on paper does not look like a real trip. Officers are not looking for a perfect holiday — they are looking for a coherent purpose, a believable itinerary, and a reason you will return to Qatar.</p>
+      <p>Visit visas stall when the trip on paper does not look like a real trip. Officers are not looking for a perfect holiday, they are looking for a coherent purpose, a believable itinerary, and a reason you will return to Qatar.</p>
       <h2>Intent that is too vague</h2>
       <p>“Tourism” without cities, dates, or a reason to travel now is a weak file. A family wedding, a short city break, or a conference should be named, dated, and supported. Invitation letters help only when they match passport names, addresses, and the travel window.</p>
       <h2>Itineraries that do not add up</h2>
-      <p>Hotel bookings that skip nights, flights that leave before the last hotel night, or a 12-day trip with no day plan all raise the same question: is this itinerary real? Keep reservations consistent. If you are still flexible, say so — but keep a logical route.</p>
+      <p>Hotel bookings that skip nights, flights that leave before the last hotel night, or a 12-day trip with no day plan all raise the same question: is this itinerary real? Keep reservations consistent. If you are still flexible, say so, but keep a logical route.</p>
       <ul>
         <li>Match flight dates to hotel check-in and check-out.</li>
         <li>Avoid copying generic city lists that ignore your actual route.</li>
         <li>If visiting family, include host details and your own accommodation plan.</li>
       </ul>
       <h2>Bank evidence that fights the story</h2>
-      <p>A luxury two-week itinerary with thin account activity looks risky. A modest trip with sudden unexplained cash also looks risky. Show a pattern that can fund the trip you described, plus enough stability in Qatar — employment, business, or family responsibilities — to explain why you return.</p>
+      <p>A luxury two-week itinerary with thin account activity looks risky. A modest trip with sudden unexplained cash also looks risky. Show a pattern that can fund the trip you described, plus enough stability in Qatar, employment, business, or family responsibilities, to explain why you return.</p>
       <p>Most delays we see are avoidable: one inconsistent date, one missing page of a statement, or a cover letter that over-promises. A quiet review before submission still saves more time than a rushed file.</p>
     `,
   },
@@ -107,15 +107,15 @@ export const blogArticles: BlogArticle[] = [
       <h2>Map the occupation before you collect paper</h2>
       <p>Your nominated occupation has to match real work, not a preferred job title. We compare contracts, reference letters, and day-to-day duties against the assessing authority’s description. If the match is thin, it is better to know that in month one than after a refused assessment.</p>
       <h2>Employment evidence that can be verified</h2>
-      <p>Letters should be on letterhead, signed by someone who can confirm your role, and specific about dates, hours, and duties. Payslips, tax records, and organisational charts help when the role is senior or the company is small. Gaps need a short, factual explanation — not a rewrite of history.</p>
+      <p>Letters should be on letterhead, signed by someone who can confirm your role, and specific about dates, hours, and duties. Payslips, tax records, and organisational charts help when the role is senior or the company is small. Gaps need a short, factual explanation, not a rewrite of history.</p>
       <ul>
         <li>Collect references while you still have access to HR and managers.</li>
         <li>Keep contracts, amendments, and promotion letters in one timeline.</li>
         <li>Scan colour copies that are complete, including stamps and signatures.</li>
       </ul>
       <h2>English and points are a calendar, not a guess</h2>
-      <p>Test dates fill up. Results expire. If your strategy depends on a points threshold, book the test with a buffer. The same is true for skills assessment queues — they move slower during peak periods.</p>
-      <p>A practical Qatar-based plan is a 90-day document sprint: occupation lock, evidence pack, English booking, then strategy for the visa subclass. That order prevents the most expensive mistake in migration — rushing the form while the file underneath is still incomplete.</p>
+      <p>Test dates fill up. Results expire. If your strategy depends on a points threshold, book the test with a buffer. The same is true for skills assessment queues, they move slower during peak periods.</p>
+      <p>A practical Qatar-based plan is a 90-day document sprint: occupation lock, evidence pack, English booking, then strategy for the visa subclass. That order prevents the most expensive mistake in migration, rushing the form while the file underneath is still incomplete.</p>
     `,
   },
   {
@@ -136,7 +136,7 @@ export const blogArticles: BlogArticle[] = [
     content: `
       <p>Schengen short-stay files from Qatar succeed when the trip is easy to understand. Officers want to know which country is the main destination, where you sleep each night, and why this is a visit rather than a relocation.</p>
       <h2>Choose the right consulate</h2>
-      <p>If you spend most nights in France, do not build a file that looks Italian. The main destination — or the longest stay — should drive where you apply. Mixed city-hopping is fine when the night count is honest and the first entry still makes sense with your flights.</p>
+      <p>If you spend most nights in France, do not build a file that looks Italian. The main destination, or the longest stay, should drive where you apply. Mixed city-hopping is fine when the night count is honest and the first entry still makes sense with your flights.</p>
       <h2>Keep the paper trail consistent</h2>
       <p>Flight reservations, hotels, and travel insurance should cover the same window. A one-day gap in cover, a hotel in a city you never fly to, or a return ticket that leaves before the last booking are the classic Schengen inconsistencies.</p>
       <ul>
@@ -146,7 +146,7 @@ export const blogArticles: BlogArticle[] = [
       </ul>
       <h2>Return ties should be specific</h2>
       <p>Employment letters, business licences, family responsibilities, and a travel history that shows you come back to Qatar are more useful than a long cover letter. Keep the tone factual. The file should feel like a short European trip from a stable base in Doha.</p>
-      <p>If your dates are peak season, start the file early. Appointment slots and document attestations are the usual bottlenecks — not the form itself.</p>
+      <p>If your dates are peak season, start the file early. Appointment slots and document attestations are the usual bottlenecks, not the form itself.</p>
     `,
   },
   {
@@ -171,13 +171,13 @@ export const blogArticles: BlogArticle[] = [
       <h2>Funds that match the plan</h2>
       <p>Officers look for enough money for the stay you described, plus a pattern that looks like your real life in Qatar. We prefer complete statements over selective screenshots, and we flag large last-minute transfers that have no explanation.</p>
       <ul>
-        <li>Show who pays — you, a spouse, or a host — and keep that story stable.</li>
+        <li>Show who pays, you, a spouse, or a host, and keep that story stable.</li>
         <li>Include employment or business proof that is current, not last year’s letter.</li>
         <li>Do not hide previous visas or refusals; unexplained history is worse than a past refusal with context.</li>
       </ul>
       <h2>Rhythm beats volume</h2>
-      <p>A good Canada visitor file has a cover letter, identity, purpose, funds, ties, and travel plan — in that order. Duplicate affidavits and untranslated extras slow the read. If a document is not in English or French, budget time for a proper translation.</p>
-      <p>Book a profile review if your purpose is mixed (tourism plus family, or a short course). Mixed files are common from Qatar and they can work — they just need one primary narrative.</p>
+      <p>A good Canada visitor file has a cover letter, identity, purpose, funds, ties, and travel plan, in that order. Duplicate affidavits and untranslated extras slow the read. If a document is not in English or French, budget time for a proper translation.</p>
+      <p>Book a profile review if your purpose is mixed (tourism plus family, or a short course). Mixed files are common from Qatar and they can work, they just need one primary narrative.</p>
     `,
   },
   {
@@ -196,7 +196,7 @@ export const blogArticles: BlogArticle[] = [
       "Practise a short interview answer that fits the paperwork",
     ],
     content: `
-      <p>US business travel from Qatar is smoother when the purpose is obviously temporary. The file should show meetings, conferences, or negotiations — not work that looks like a local job. The interview then becomes a short confirmation of what the documents already say.</p>
+      <p>US business travel from Qatar is smoother when the purpose is obviously temporary. The file should show meetings, conferences, or negotiations, not work that looks like a local job. The interview then becomes a short confirmation of what the documents already say.</p>
       <h2>Invitation and company papers that match</h2>
       <p>The US host letter should name you, your employer, the dates, and the agenda. Your Qatar company letter should confirm the same trip, who pays, and that you return to your role. If job titles differ between the two letters, fix that before the appointment.</p>
       <h2>Keep the trip looking like a trip</h2>
@@ -208,7 +208,7 @@ export const blogArticles: BlogArticle[] = [
       </ul>
       <h2>Interview narrative</h2>
       <p>Officers hear many rehearsed speeches. A better approach is three sentences: who you work for in Qatar, why this US visit is needed now, and when you return. That narrative should match the invitation. If you have travelled to the US before, mention the pattern of short visits.</p>
-      <p>Prepare DS-160 details carefully — names, employers, and travel history must match passports and letters. Most avoidable refusals we see are inconsistencies, not weak businesses. A quiet rehearsal the day before still helps more than extra brochures in the file.</p>
+      <p>Prepare DS-160 details carefully, names, employers, and travel history must match passports and letters. Most avoidable refusals we see are inconsistencies, not weak businesses. A quiet rehearsal the day before still helps more than extra brochures in the file.</p>
     `,
   },
   {
@@ -247,7 +247,7 @@ export const blogArticles: BlogArticle[] = [
     slug: "pro-licensing-rhythm-for-qatar-companies",
     category: "Business Consultancy",
     excerpt:
-      "Renewals, immigration cards, and municipality calendars should run on one shared checklist — not last-minute WhatsApp threads.",
+      "Renewals, immigration cards, and municipality calendars should run on one shared checklist, not last-minute WhatsApp threads.",
     image:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
     region: "Qatar",
@@ -255,12 +255,12 @@ export const blogArticles: BlogArticle[] = [
     takeaways: [
       "One calendar for CR, immigration, and municipality renewals",
       "Keep employee documents in a shared, audit-ready folder",
-      "Escalate blockers early — not the week a licence expires",
+      "Escalate blockers early, not the week a licence expires",
     ],
     content: `
       <p>Growing companies in Qatar lose days to fragmented PRO work. Immigration cards, CR renewals, and municipality licences each have their own clock. When those clocks are not on one list, founders only discover a problem when a portal rejects a submission.</p>
       <h2>One rhythm, one owner</h2>
-      <p>Assign a single checklist owner — internal admin or external PRO support — and review monthly. The goal is boring predictability: every renewal dated, every document versioned, every employee file complete.</p>
+      <p>Assign a single checklist owner, internal admin or external PRO support, and review monthly. The goal is boring predictability: every renewal dated, every document versioned, every employee file complete.</p>
       <h2>Licensing and immigration together</h2>
       <p>Hiring plans change licence needs. Adding activities or headcount without checking the commercial and immigration path creates avoidable freezes. Align HR, finance, and PRO before you promise a start date to a new hire.</p>
       <ul>
@@ -269,7 +269,7 @@ export const blogArticles: BlogArticle[] = [
         <li>Keep a short escalation path for rejected applications.</li>
       </ul>
       <h2>What “good PRO” looks like</h2>
-      <p>Good PRO support is not only queue visits. It is a clean status note after every submission, a clear next action, and no surprise fees. Venture Visionary structures business consultancy around that operating rhythm so founders can focus on sales — not portal archaeology.</p>
+      <p>Good PRO support is not only queue visits. It is a clean status note after every submission, a clear next action, and no surprise fees. Venture Visionary structures business consultancy around that operating rhythm so founders can focus on sales, not portal archaeology.</p>
     `,
   },
 ];

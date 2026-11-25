@@ -132,7 +132,7 @@ export function CountryDirectory({
     setContinent(next);
     setPage(1);
     setFeaturedSlug(null);
-    // Do NOT touch history/router here — Next.js intercepts replaceState and
+    // Do NOT touch history/router here, Next.js intercepts replaceState and
     // soft-refetches /countries in a loop.
   }
 
@@ -234,7 +234,7 @@ export function CountryDirectory({
 
   return (
     <div className="space-y-8">
-      {/* Sticky continent chips — services-page style */}
+      {/* Sticky continent chips, services-page style */}
       {mode === "countries" ? (
         <div className="sticky top-[calc(var(--site-header-height)+0.35rem)] z-30 -mx-4 border-b border-[#073646]/8 bg-[#edf4f6]/92 px-4 py-2.5 backdrop-blur-md sm:static sm:z-auto sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
           <div
@@ -332,13 +332,13 @@ export function CountryDirectory({
             {mode === "countries" ? (
               <>
                 Showing <strong className="text-[#073646]">{activeLabel}</strong>
-                {" — "}
+                {", "}
                 {pageItems.length} of {filteredCountries.length} on this page
               </>
             ) : (
               <>
                 Showing {pageItems.length} of {filteredCountries.length} results
-                {" — Hukoomi directory listings with contact details"}
+                {", Hukoomi directory listings with contact details"}
               </>
             )}
           </span>

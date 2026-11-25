@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/prisma";
 
 // Must exceed a cold connect (~2.5s) plus one round trip (~0.4s) to the Supabase pooler.
-const PROBE_TIMEOUT_MS = 6_000;
-const QUERY_TIMEOUT_MS = 12_000;
+const PROBE_TIMEOUT_MS = 3_500;
+const QUERY_TIMEOUT_MS = 4_500;
 const COOLDOWN_MS = 8_000;
 
 type DbState =
@@ -76,7 +76,7 @@ type DatabaseOrFallbackOptions = {
 
 /**
  * Runs a Prisma read against the DB, or returns bundled fallback quickly when
- * the database is down / saturated — without waiting on long connection queues.
+ * the database is down / saturated, without waiting on long connection queues.
  */
 export async function databaseOrFallback<T>(
   query: () => Promise<T>,

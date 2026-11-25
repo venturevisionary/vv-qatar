@@ -39,7 +39,7 @@ type Status = "idle" | "loading";
 export function QuickIntakeForm({
   sourcePage,
   interest = "General visa consultation",
-  subject = "Quick Intake — Free Consultation",
+  subject = "Quick Intake, Free Consultation",
   title,
   eyebrow,
   description,
@@ -111,7 +111,7 @@ export function QuickIntakeForm({
       setStatus("idle");
       await showSuccess(
         "Visa enquiry received",
-        "Thank you — saved as a Visa Consultancy lead. Our visa experts will contact you shortly."
+        "Thank you, saved as a Visa Consultancy lead. Our visa experts will contact you shortly."
       );
     } catch {
       setStatus("idle");

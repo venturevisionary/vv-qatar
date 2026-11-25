@@ -110,7 +110,7 @@ function baseDocuments(purpose: string) {
 /**
  * Professional rule-based eligibility analysis.
  * Feels like an AI briefing: score, pathway, strengths, gaps, docs, next steps.
- * Does not guarantee visa outcomes — embassy decisions remain final.
+ * Does not guarantee visa outcomes, embassy decisions remain final.
  */
 export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalysis {
   let score = 48;
@@ -148,7 +148,7 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
     strengths.push("GCC residence often helps with document access and regional travel planning.");
   } else {
     score += 2;
-    gaps.push("Confirm current residence documents early — they affect invitation, funds, and appointment logistics.");
+    gaps.push("Confirm current residence documents early, they affect invitation, funds, and appointment logistics.");
   }
 
   switch (input.timeline) {
@@ -174,13 +174,13 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
 
   if (input.documentReady === "ready") {
     score += 12;
-    strengths.push("You already have core documents organised — that improves application readiness.");
+    strengths.push("You already have core documents organised, that improves application readiness.");
   } else if (input.documentReady === "partial") {
     score += 4;
     gaps.push("Complete missing documents before filing to avoid avoidable delays.");
   } else {
     score -= 6;
-    gaps.push("Start a document checklist now — incomplete files are the most common slowdown.");
+    gaps.push("Start a document checklist now, incomplete files are the most common slowdown.");
   }
 
   if (input.fundsReady === "strong") {
@@ -191,7 +191,7 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
     gaps.push("Strengthen bank evidence / sponsor letters to match embassy expectations.");
   } else {
     score -= 8;
-    gaps.push("Funds evidence appears early-stage — build a clearer financial pack before applying.");
+    gaps.push("Funds evidence appears early-stage, build a clearer financial pack before applying.");
   }
 
   if (input.travelHistory === "strong") {
@@ -222,7 +222,7 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
   } else if (score >= 62) {
     tier = "promising";
     tierLabel = "Promising profile";
-    headline = "You have a workable base — a few focused upgrades can raise readiness.";
+    headline = "You have a workable base, a few focused upgrades can raise readiness.";
   } else if (score >= 45) {
     tier = "needs_prep";
     tierLabel = "Needs preparation";
@@ -233,7 +233,7 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
     headline = "This case needs careful scoping before any filing timeline is set.";
   }
 
-  const summary = `Readiness ${score}/100 · ${tierLabel}. Preparation briefing only — embassies decide final outcomes.`;
+  const summary = `Readiness ${score}/100 · ${tierLabel}. Preparation briefing only, embassies decide final outcomes.`;
 
   const nextSteps = [
     "Book a free consultation to validate pathway fit and missing evidence.",
@@ -245,7 +245,7 @@ export function analyzeEligibility(input: EligibilityAnswers): EligibilityAnalys
   if (tier === "strong" || tier === "promising") {
     nextSteps.unshift("Prioritise a short consultation to lock the exact visa category and timeline.");
   } else {
-    nextSteps.unshift("Start with a preparation consult — avoid rushing into applications.");
+    nextSteps.unshift("Start with a preparation consult, avoid rushing into applications.");
   }
 
   return {

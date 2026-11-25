@@ -52,7 +52,7 @@ export function AdminImageField({
       </span>
       {!required ? (
         <p className="mb-2 text-xs leading-5 text-slate-500">
-          Leave empty for a text-first post — the site will not show a default
+          Leave empty for a text-first post, the site will not show a default
           image.
         </p>
       ) : null}

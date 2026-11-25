@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Plane } from "lucide-react";
 
@@ -15,20 +16,30 @@ import {
 } from "@/data/business-services";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent, getSuccessStories } from "@/lib/content";
-import { withCanonical } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = withCanonical("/services");
+const servicesFallback = {
+  eyebrow: "Visa & Business Consultancy",
+  title: "Premium services for global mobility and Qatar business setup.",
+  description:
+    "From visa pathways to company formation, corporate PRO, HR, IP, and compliance, explore end-to-end consultancy built for entrepreneurs and families in Qatar.",
+  heroImage: pageHeroes.services.image,
+  heroAlt: pageHeroes.services.alt,
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPageContent("services", servicesFallback);
+  return pageMetadata({
+    title: page.title,
+    description: page.description,
+    path: "/services",
+    image: page.heroImage,
+  });
+}
 
 export default async function ServicesPage() {
   const [page, businessStories] = await Promise.all([
-    getPageContent("services", {
-      eyebrow: "Visa & Business Consultancy",
-      title: "Premium services for global mobility and Qatar business setup.",
-      description:
-        "From visa pathways to company formation, corporate PRO, HR, IP, and compliance — explore end-to-end consultancy built for entrepreneurs and families in Qatar.",
-      heroImage: pageHeroes.services.image,
-      heroAlt: pageHeroes.services.alt,
-    }),
+    getPageContent("services", servicesFallback),
     getSuccessStories("business"),
   ]);
 
@@ -43,6 +54,7 @@ export default async function ServicesPage() {
         description={page.description}
         heroImage={page.heroImage}
         heroImageAlt={page.heroAlt}
+        path="/services"
       >
         <div className="sticky top-[calc(var(--site-header-height)+0.35rem)] z-30 -mx-4 mb-6 border-b border-[#073646]/8 bg-[#edf4f6]/92 px-4 py-2.5 backdrop-blur-md sm:static sm:z-auto sm:mx-0 sm:mb-12 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
           <div className="flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
@@ -77,7 +89,7 @@ export default async function ServicesPage() {
             </h2>
             <p className="mt-3 leading-7 text-slate-600 sm:mt-4 sm:leading-8">
               Professional visa guidance for study, work, visit, business, family, and
-              long-term migration — with document strategy and consultation support.
+              long-term migration, with document strategy and consultation support.
             </p>
           </Reveal>
 
@@ -178,7 +190,7 @@ export default async function ServicesPage() {
         stories={businessStories}
         eyebrow="Business Success Stories"
         title="Founders who built with clarity in Qatar."
-        description="Company setup, PRO, and corporate journeys from admin — each story linked to a country and shown on that destination page too."
+        description="Company setup, PRO, and corporate journeys from admin, each story linked to a country and shown on that destination page too."
         ctaLabel="Start your setup"
       />
       <SiteFooter />

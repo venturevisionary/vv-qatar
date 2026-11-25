@@ -33,7 +33,7 @@ export function NewsInsightsSection({ articles }: NewsInsightsSectionProps) {
               Visa & business intelligence for modern travelers.
             </h2>
             <p className="type-copy mt-3 text-slate-600 sm:mt-4">
-              Briefings from our Visa Blog and Business Blog — written for
+              Briefings from our Visa Blog and Business Blog, written for
               clients moving between Qatar and the world.
             </p>
           </Reveal>

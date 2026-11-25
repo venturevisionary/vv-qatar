@@ -244,7 +244,7 @@ export function AdminBlogCategoryField({
             </select>
           </label>
           <p className="mt-2 text-[11px] leading-4 text-slate-500">
-            Grouped by category — pick the group or a specific service.
+            Grouped by category, pick the group or a specific service.
           </p>
         </div>
       ) : null}
@@ -270,7 +270,7 @@ export function AdminBlogCategoryField({
             />
           </label>
           <p className="mt-2 text-[11px] leading-4 text-slate-500">
-            Shows as its own Insights chip — separate from Visa / Business.
+            Shows as its own Insights chip, separate from Visa / Business.
           </p>
         </div>
       ) : null}

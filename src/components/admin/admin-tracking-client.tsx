@@ -52,7 +52,7 @@ const GTM_STEPS = [
   "In Tag Manager → Variables → New → Data Layer Variable, create one for each parameter you need (e.g. lead_source, page, interest).",
   "Triggers → New → Custom Event → Event name generate_lead (repeat for sign_up and, if you want SPA page views, virtual_page_view).",
   "Tags → New → attach your GA4 Event, Google Ads Conversion or Meta tag to those triggers and map the variables.",
-  "Click Preview, open the website, submit a form and confirm the event appears in Tag Assistant — then Submit → Publish.",
+  "Click Preview, open the website, submit a form and confirm the event appears in Tag Assistant, then Submit → Publish.",
 ];
 
 const LEAD_EVENTS = [
@@ -107,7 +107,7 @@ export function AdminTrackingClient({
       router.refresh();
       await showSuccess("Tracking saved", "Pixels are live on the public site after the next page load.");
     } catch {
-      await showError("Could not save", "Network error — please try again.");
+      await showError("Could not save", "Network error, please try again.");
     } finally {
       setSaving(false);
     }
@@ -117,7 +117,7 @@ export function AdminTrackingClient({
     <div className="space-y-6">
       <AdminPageHeader
         title="Tracking & Pixels"
-        description="Connect your ad and analytics accounts. Paste an ID, switch it on, and save — the code is added to every public page automatically (never to the admin area)."
+        description="Connect your ad and analytics accounts. Paste an ID, switch it on, and save, the code is added to every public page automatically (never to the admin area)."
         actions={
           <span
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${
@@ -134,7 +134,7 @@ export function AdminTrackingClient({
 
       {!canEdit ? (
         <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          View only — a SUPER_ADMIN account is required to change tracking settings.
+          View only, a SUPER_ADMIN account is required to change tracking settings.
         </p>
       ) : null}
 
@@ -143,7 +143,7 @@ export function AdminTrackingClient({
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             Google Analytics 4 and Tag Manager are both on. If your GTM container also has a GA4
-            tag, visits and leads will be counted twice — keep only one of them.
+            tag, visits and leads will be counted twice, keep only one of them.
           </span>
         </p>
       ) : null}
@@ -238,7 +238,7 @@ export function AdminTrackingClient({
                     Live on the website
                   </span>
                 ) : unsaved && (valid || !id) ? (
-                  <span className="font-semibold text-amber-700">Unsaved change — click Save</span>
+                  <span className="font-semibold text-amber-700">Unsaved change, click Save</span>
                 ) : valid ? (
                   <span className="text-slate-500">Saved but switched off</span>
                 ) : null}
@@ -280,7 +280,7 @@ export function AdminTrackingClient({
             <h2 className="font-heading text-xl text-[#073646]">Google Tag Manager setup</h2>
             <p className="text-sm text-slate-600">
               The website pushes these events into the <code className="font-mono text-xs">dataLayer</code>{" "}
-              — build your triggers on them.
+, build your triggers on them.
             </p>
           </div>
         </div>
@@ -322,7 +322,7 @@ export function AdminTrackingClient({
         <h2 className="font-heading text-xl text-[#073646]">Events sent automatically</h2>
         <p className="mt-1 text-sm text-slate-600">
           Every page view is tracked, and these conversions fire on each active pixel when a form
-          is submitted successfully — use them to optimise ad campaigns.
+          is submitted successfully, use them to optimise ad campaigns.
         </p>
         <div className="mt-4 overflow-x-auto rounded-2xl border border-[#073646]/8">
           <table className="min-w-full text-left text-sm">

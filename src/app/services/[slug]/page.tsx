@@ -9,8 +9,9 @@ import {
   getAllBusinessServiceSlugs,
   getBusinessService,
 } from "@/data/business-services";
+import { JsonLd } from "@/components/shared/json-ld";
 import { getSuccessStories } from "@/lib/content";
-import { withCanonical } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -27,10 +28,11 @@ export async function generateMetadata({
   const service = getBusinessService(slug);
   if (!service) return { title: "Service" };
 
-  return withCanonical(`/services/${slug}`, {
-    // Root layout appends `| Venture Visionary` — do not include the brand here.
+  return pageMetadata({
     title: service.seoTitle ?? service.title,
     description: service.shortDesc,
+    path: `/services/${service.slug}`,
+    image: service.image,
   });
 }
 
@@ -63,6 +65,13 @@ export default async function ServiceDetailPage({
   return (
     <>
       <SiteHeader />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path: `/services/${service.slug}` },
+        ])}
+      />
       <main className="brand-surface flex-1 text-[#073646]">
         <BusinessServiceView
           service={service}
