@@ -35,6 +35,7 @@ export function GET() {
     `- [Home](${origin}/): Visa consultancy and Qatar business setup overview`,
     `- [Visa types](${origin}/visa-types): Student, work, tourist, visit, business, family, and permanent residency pathways`,
     `- [Business services](${origin}/services): Company formation, corporate PRO, HR, IP, and compliance`,
+    `- [Business Launch](${origin}/business-launch): Brand, website, marketing, content, ads, search, and launch support for a new company in Doha`,
     `- [Countries](${origin}/countries): Destination-specific visa guidance`,
     `- [Embassies](${origin}/embassies): Foreign missions in Qatar`,
     `- [Eligibility check](${origin}/eligibility): Short readiness check before a consultation`,

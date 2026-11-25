@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async redirects() {
     const permanent = true;
-    const toVisaTypes = [
+    const toBusinessLaunch = [
       "/digital-marketing",
       "/digital-marketing-landing",
       "/digital-marketing-landing-page",
@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       "/marketing",
       "/marketing-landing",
       "/online-marketing",
+      "/digital-business",
+      "/start-digital-business",
     ];
     const aliases: { source: string; destination: string }[] = [
       { source: "/about-us", destination: "/about" },
@@ -57,9 +59,9 @@ const nextConfig: NextConfig = {
         destination: "https://www.vvqatar.com/:path+",
         permanent,
       },
-      ...toVisaTypes.map((source) => ({
+      ...toBusinessLaunch.map((source) => ({
         source,
-        destination: "/visa-types",
+        destination: "/business-launch",
         permanent,
       })),
       ...aliases.map((item) => ({ ...item, permanent })),

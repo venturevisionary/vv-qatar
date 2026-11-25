@@ -298,6 +298,24 @@ model PageContent {
   updatedAt   DateTime @updatedAt
 }
 
+/// Singleton (id "default") for the public digital marketing launch page.
+model DigitalMarketingPage {
+  id              String   @id @default("default")
+  heroTitle       String
+  heroIntro       String   @db.Text
+  metaTitle       String
+  metaDescription String   @db.Text
+  storyTitle      String
+  storyLead       String   @db.Text
+  steps           Json
+  categories      Json
+  pricingTitle    String
+  pricingLead     String   @db.Text
+  tiers           Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
 model MediaAsset {
   id           String     @id @default(cuid())
   url          String

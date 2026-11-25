@@ -8,6 +8,7 @@ import {
   Building2,
   ChevronDown,
   FileBadge2,
+  Megaphone,
   Plane,
   Scale,
   ShieldCheck,
@@ -183,6 +184,22 @@ export function ServicesNavMenu() {
                   Categories
                 </p>
                 <div className="space-y-1">
+                  <Link
+                    href="/business-launch"
+                    className="group flex w-full items-start gap-3 rounded-2xl px-3 py-2.5 text-left text-slate-200 transition duration-200 hover:bg-white/8 hover:text-white"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/8 text-[#d4af37]">
+                      <Megaphone className="h-4 w-4" strokeWidth={2} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[13px] font-semibold leading-snug">
+                        Business Launch
+                      </span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-slate-400">
+                        Brand, website, and launch marketing for a new company.
+                      </span>
+                    </span>
+                  </Link>
                   {menuCategories.map((category) => {
                     const active = category.id === activeCategory;
                     const Icon = categoryIcons[category.id];

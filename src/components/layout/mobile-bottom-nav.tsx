@@ -106,7 +106,8 @@ export function MobileBottomNav({
   const servicesActive =
     isServicesOpen ||
     isActivePath(pathname, "/services") ||
-    pathname.startsWith("/visa-types");
+    pathname.startsWith("/visa-types") ||
+    pathname.startsWith("/business-launch");
   const newsActive = isNewsOpen || isActivePath(pathname, "/blog");
 
   const closeServices = useCallback(() => setIsServicesOpen(false), []);

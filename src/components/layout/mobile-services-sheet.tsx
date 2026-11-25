@@ -12,6 +12,7 @@ import {
   BriefcaseBusiness,
   Building2,
   FileBadge2,
+  Megaphone,
   Plane,
   Scale,
   ShieldCheck,
@@ -228,6 +229,23 @@ export function MobileServicesSheet({ open, onClose }: MobileServicesSheetProps)
                   <X className="h-4 w-4" />
                 </motion.button>
               </div>
+
+              <Link
+                href="/business-launch"
+                onClick={onClose}
+                className="mb-3 flex items-center gap-3 rounded-2xl border border-[#d4af37]/40 bg-[#d4af37] px-3.5 py-3 text-[#073646]"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#073646]/10">
+                  <Megaphone className="h-4 w-4" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold">Business Launch</span>
+                  <span className="mt-0.5 block text-xs leading-4 text-[#073646]/75">
+                    Brand, website, and launch, from the name to the first month.
+                  </span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
 
               <LayoutGroup id="mobile-services-cats">
                 <motion.div

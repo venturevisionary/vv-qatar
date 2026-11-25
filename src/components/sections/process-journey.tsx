@@ -191,14 +191,20 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
           place(playedRef.current ? 1 : progressRef.current);
         };
         window.addEventListener("resize", onResize);
-        const fontsReady = document.fonts?.ready.then(() => {
-          if (!alive) return;
-          place(playedRef.current ? 1 : progressRef.current);
-        });
+        let cancelled = false;
+        void document.fonts?.ready
+          ?.then(() => {
+            if (!alive || cancelled) return;
+            place(playedRef.current ? 1 : progressRef.current);
+          })
+          ?.catch(() => {});
 
         if (reduceMotion || playedRef.current) {
           showFinal();
-          return () => window.removeEventListener("resize", onResize);
+          return () => {
+            cancelled = true;
+            window.removeEventListener("resize", onResize);
+          };
         }
 
         gsap.set(cards, { opacity: 0 });
@@ -281,6 +287,7 @@ export function ProcessJourney({ steps, children }: ProcessJourneyProps) {
         }, 900);
 
         return () => {
+          cancelled = true;
           window.clearTimeout(failSafe);
           observer?.disconnect();
           window.removeEventListener("resize", onResize);

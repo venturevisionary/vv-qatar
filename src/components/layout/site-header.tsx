@@ -9,6 +9,7 @@ import { getBlogPosts, getPopularCountries } from "@/lib/content";
 
 const leftNav = [{ href: "/about", label: "About" }];
 const rightNav = [
+  { href: "/business-launch", label: "Business Launch" },
   { href: "/visa-types", label: "Visa Types" },
   { href: "/contact", label: "Contact" },
 ];
@@ -40,7 +41,7 @@ export async function SiteHeader() {
             ))}
             <ServicesNavMenu />
             <CountriesNavMenu countries={menuCountries} />
-            {rightNav.slice(0, 1).map((item) => (
+            {rightNav.slice(0, 2).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -50,7 +51,7 @@ export async function SiteHeader() {
               </Link>
             ))}
             <NewsNavMenu articles={blogPosts} />
-            {rightNav.slice(1).map((item) => (
+            {rightNav.slice(2).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

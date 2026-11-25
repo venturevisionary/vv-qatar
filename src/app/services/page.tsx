@@ -64,6 +64,12 @@ export default async function ServicesPage() {
             >
               Visa Consultancy
             </a>
+            <Link
+              href="/business-launch"
+              className="shrink-0 rounded-full border border-[#073646]/15 bg-white px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-[#073646] hover:border-[#d4af37] sm:px-4"
+            >
+              Business Launch
+            </Link>
             {businessServiceCategories.map((category) => (
               <a
                 key={category.id}

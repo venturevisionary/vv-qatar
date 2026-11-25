@@ -5,6 +5,7 @@ import { PrismaClient, type Prisma } from "@prisma/client";
 import { hash } from "bcryptjs";
 import { Pool } from "pg";
 
+import { digitalMarketingFallback } from "../src/data/digital-marketing";
 import { pageHeroes } from "../src/data/page-heroes";
 import { blogArticles } from "../src/data/blog";
 import { successStories } from "../src/data/success-stories";
@@ -597,6 +598,29 @@ async function main() {
       })
     )
   );
+
+  const digitalPage = digitalMarketingFallback;
+  const existingDigital = await prisma.digitalMarketingPage.findUnique({
+    where: { id: "default" },
+  });
+  if (!existingDigital) {
+    await prisma.digitalMarketingPage.create({
+      data: {
+        id: "default",
+        heroTitle: digitalPage.heroTitle,
+        heroIntro: digitalPage.heroIntro,
+        metaTitle: digitalPage.metaTitle,
+        metaDescription: digitalPage.metaDescription,
+        storyTitle: digitalPage.storyTitle,
+        storyLead: digitalPage.storyLead,
+        steps: json(digitalPage.steps),
+        categories: json(digitalPage.categories),
+        pricingTitle: digitalPage.pricingTitle,
+        pricingLead: digitalPage.pricingLead,
+        tiers: json(digitalPage.tiers),
+      },
+    });
+  }
 }
 main()
   .then(async () => {
