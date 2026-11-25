@@ -1,9 +1,56 @@
 import { businessServices } from "@/data/business-services";
+import { digitalMarketingFallback } from "@/data/digital-marketing";
 import { siteConfig, socialLinks } from "@/data/site";
 import { visaCategories } from "@/data/visa-types";
 import { softenCopy } from "@/lib/seo";
 
 export const revalidate = 3600;
+
+/** Plain facts from the seeded Business Launch page, for answer engines. */
+function businessLaunchDetail(origin: string) {
+  const page = digitalMarketingFallback;
+  const lines: string[] = [
+    "",
+    "### Business Launch, in detail",
+    "",
+    `Page: ${origin}/business-launch`,
+    `Offer: ${softenCopy(page.heroIntro)}`,
+    "Who it is for: A new company in Doha, Qatar.",
+    `Work order: ${softenCopy(page.storyLead)}`,
+    "",
+    "Steps, in order:",
+  ];
+
+  page.steps.forEach((step, index) => {
+    lines.push(`${index + 1}. ${softenCopy(step.title)}: ${softenCopy(step.text)}`);
+  });
+
+  lines.push("", "Categories and what is included:");
+
+  for (const category of page.categories) {
+    lines.push("", `${softenCopy(category.title)}: ${softenCopy(category.description)}`);
+    for (const card of category.cards) {
+      const included = card.included.map((item) => softenCopy(item)).join("; ");
+      lines.push(`- ${softenCopy(card.title)}: ${softenCopy(card.summary)}`);
+      lines.push(`  Included: ${included}.`);
+    }
+  }
+
+  lines.push(
+    "",
+    `Pricing: Published on ${origin}/business-launch. Section title: ${softenCopy(page.pricingTitle)}. ${softenCopy(page.pricingLead)} Each tier links to ${origin}/contact to book a consultation.`,
+  );
+
+  for (const tier of page.tiers) {
+    const included = tier.features.map((item) => softenCopy(item)).join("; ");
+    lines.push(
+      `- ${softenCopy(tier.name)}: ${softenCopy(tier.price)} ${softenCopy(tier.period)}. Included: ${included}.`,
+    );
+  }
+
+  lines.push("");
+  return lines;
+}
 
 /**
  * llmstxt.org brief so ChatGPT, Perplexity, Claude, and other answer engines
@@ -36,6 +83,7 @@ export function GET() {
     `- [Visa types](${origin}/visa-types): Student, work, tourist, visit, business, family, and permanent residency pathways`,
     `- [Business services](${origin}/services): Company formation, corporate PRO, HR, IP, and compliance`,
     `- [Business Launch](${origin}/business-launch): Brand, website, marketing, content, ads, search, and launch support for a new company in Doha`,
+    ...businessLaunchDetail(origin),
     `- [Countries](${origin}/countries): Destination-specific visa guidance`,
     `- [Embassies](${origin}/embassies): Foreign missions in Qatar`,
     `- [Eligibility check](${origin}/eligibility): Short readiness check before a consultation`,

@@ -49,7 +49,10 @@ export function DigitalMarketingPricing({
       : "md:grid-cols-3";
 
   return (
-    <section id="pricing" className="overflow-x-clip bg-[#073646] text-white">
+    <section
+      id="pricing"
+      className="scroll-mt-[var(--launch-scroll-offset)] overflow-x-clip bg-[#073646] text-white"
+    >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <h2 className="max-w-xl break-words font-heading text-4xl text-[#f5dfa1] sm:text-5xl">
           {softenCopy(title)}

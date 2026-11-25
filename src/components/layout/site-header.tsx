@@ -8,11 +8,10 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { getBlogPosts, getPopularCountries } from "@/lib/content";
 
 const leftNav = [{ href: "/about", label: "About" }];
-const rightNav = [
+const beforeInsights = [
   { href: "/business-launch", label: "Business Launch" },
-  { href: "/visa-types", label: "Visa Types" },
-  { href: "/contact", label: "Contact" },
 ];
+const afterInsights = [{ href: "/contact", label: "Contact" }];
 
 export async function SiteHeader() {
   const [menuCountries, blogPosts] = await Promise.all([
@@ -41,7 +40,7 @@ export async function SiteHeader() {
             ))}
             <ServicesNavMenu />
             <CountriesNavMenu countries={menuCountries} />
-            {rightNav.slice(0, 2).map((item) => (
+            {beforeInsights.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -51,7 +50,7 @@ export async function SiteHeader() {
               </Link>
             ))}
             <NewsNavMenu articles={blogPosts} />
-            {rightNav.slice(2).map((item) => (
+            {afterInsights.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

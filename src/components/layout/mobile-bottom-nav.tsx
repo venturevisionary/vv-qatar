@@ -12,7 +12,6 @@ import {
 import {
   BriefcaseBusiness,
   CircleEllipsis,
-  FileCheck2,
   Globe2,
   Home,
   Info,
@@ -29,7 +28,6 @@ import { easeSoft } from "@/lib/motion";
 
 const moreItems = [
   { href: "/about", label: "About Us", icon: Info },
-  { href: "/visa-types", label: "Visa Types", icon: FileCheck2 },
   { href: "/career", label: "Career", icon: Sparkles },
   { href: "/contact", label: "Contact", icon: Mail },
 ] as const;

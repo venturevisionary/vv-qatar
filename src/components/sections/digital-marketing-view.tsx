@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { DigitalMarketingPricing } from "@/components/sections/digital-marketing-pricing";
@@ -18,12 +19,135 @@ function clean(value: string) {
   return softenCopy(value);
 }
 
+function pillClass(active: boolean) {
+  return [
+    "shrink-0 rounded-full border bg-white px-3.5 py-2 text-sm font-semibold whitespace-nowrap",
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37]",
+    active
+      ? "border-[#d4af37] text-[#087d8c]"
+      : "border-[#073646]/15 text-[#073646] hover:border-[#d4af37]",
+  ].join(" ");
+}
+
 export function DigitalMarketingView({ content }: { content: DigitalMarketingContent }) {
   const reduce = useReducedMotion();
   const initial = reduce ? false : "hidden";
+  const navRef = useRef<HTMLElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [headerHeight, setHeaderHeight] = useState<number | null>(null);
+  const [navHeight, setNavHeight] = useState<number | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  const links = [
+    ...content.categories.map((category) => ({
+      id: `category-${category.id}`,
+      label: clean(category.title),
+    })),
+    { id: "pricing", label: "Pricing" },
+  ];
+
+  useLayoutEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header-chrome");
+    const nav = navRef.current;
+    if (!header && !nav) return;
+
+    const measure = () => {
+      if (header) {
+        const next = header.getBoundingClientRect().height;
+        setHeaderHeight((prev) =>
+          prev !== null && Math.abs(prev - next) < 0.5 ? prev : next,
+        );
+      }
+      if (nav) {
+        const next = nav.getBoundingClientRect().height;
+        setNavHeight((prev) =>
+          prev !== null && Math.abs(prev - next) < 0.5 ? prev : next,
+        );
+      }
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (header) observer.observe(header);
+    if (nav) observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (headerHeight === null || navHeight === null) return;
+    const ids = [
+      ...content.categories.map((category) => `category-${category.id}`),
+      "pricing",
+    ];
+    const marker = headerHeight + navHeight + 1;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      let current: string | null = null;
+      for (const id of ids) {
+        const section = document.getElementById(id);
+        if (!section) continue;
+        if (section.getBoundingClientRect().top <= marker) current = id;
+      }
+      setActiveId(current);
+    };
+
+    const requestUpdate = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    requestUpdate();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("hashchange", requestUpdate);
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("hashchange", requestUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [content.categories, headerHeight, navHeight]);
+
+  useEffect(() => {
+    if (!activeId || !scrollerRef.current) return;
+    const scroller = scrollerRef.current;
+    const pill = scroller.querySelector<HTMLElement>(`a[href="#${activeId}"]`);
+    if (!pill) return;
+    const pad = 12;
+    const scrollerRect = scroller.getBoundingClientRect();
+    const pillRect = pill.getBoundingClientRect();
+    if (
+      pillRect.left >= scrollerRect.left + pad &&
+      pillRect.right <= scrollerRect.right - pad
+    ) {
+      return;
+    }
+    const delta =
+      pillRect.left < scrollerRect.left + pad
+        ? pillRect.left - scrollerRect.left - pad
+        : pillRect.right - scrollerRect.right + pad;
+    scroller.scrollTo({
+      left: scroller.scrollLeft + delta,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [activeId, reduce]);
 
   return (
-    <main className="brand-surface min-w-0 flex-1 overflow-x-clip text-[#073646]">
+    <main
+      className="brand-surface min-w-0 flex-1 overflow-x-clip text-[#073646]"
+      style={
+        {
+          "--launch-stick-top":
+            headerHeight === null ? "var(--site-header-height)" : `${headerHeight}px`,
+          "--launch-scroll-offset":
+            headerHeight === null || navHeight === null
+              ? "calc(var(--site-header-height) + 4.5rem)"
+              : `${headerHeight + navHeight}px`,
+        } as React.CSSProperties
+      }
+    >
       <section className="hero-grid relative -mt-[var(--site-header-height)] overflow-x-clip pt-[calc(var(--site-header-height)+2.5rem)] text-white">
         <motion.div
           className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20"
@@ -118,23 +242,28 @@ export function DigitalMarketingView({ content }: { content: DigitalMarketingCon
         </div>
       </section>
 
-      <nav aria-label="Launch categories" className="border-y border-[#073646]/10 bg-white">
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:flex-wrap sm:overflow-visible sm:px-6 lg:px-8">
-          {content.categories.map((category) => (
-            <a
-              key={category.id}
-              href={`#category-${category.id}`}
-              className="shrink-0 rounded-full border border-[#073646]/15 bg-white px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-[#073646] hover:border-[#d4af37]"
-            >
-              {clean(category.title)}
-            </a>
-          ))}
-          <a
-            href="#pricing"
-            className="shrink-0 rounded-full border border-[#073646]/15 bg-white px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-[#073646] hover:border-[#d4af37]"
-          >
-            Pricing
-          </a>
+      <nav
+        ref={navRef}
+        aria-label="Launch categories"
+        className="sticky top-[var(--launch-stick-top)] z-40 border-y border-[#073646]/10 bg-[#edf4f6]"
+      >
+        <div
+          ref={scrollerRef}
+          className="mx-auto flex max-w-7xl min-w-0 gap-2 overflow-x-auto overscroll-x-contain px-4 py-3 sm:px-6 lg:px-8 [scrollbar-color:rgba(7,54,70,0.28)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#073646]/25 [&::-webkit-scrollbar-track]:bg-transparent"
+        >
+          {links.map((link) => {
+            const active = activeId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                aria-current={active ? "true" : undefined}
+                className={pillClass(active)}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </div>
       </nav>
 
@@ -142,7 +271,7 @@ export function DigitalMarketingView({ content }: { content: DigitalMarketingCon
         <section
           key={category.id}
           id={`category-${category.id}`}
-          className={`scroll-mt-28 overflow-x-clip ${index % 2 === 0 ? "bg-white" : "bg-transparent"}`}
+          className={`scroll-mt-[var(--launch-scroll-offset)] overflow-x-clip ${index % 2 === 0 ? "bg-white" : "bg-transparent"}`}
         >
           <motion.div
             className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-16"
@@ -151,7 +280,7 @@ export function DigitalMarketingView({ content }: { content: DigitalMarketingCon
             viewport={viewportOnce}
             variants={reduce ? undefined : staggerContainer}
           >
-            <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+            <div className="min-w-0 lg:sticky lg:top-[calc(var(--launch-scroll-offset)+1rem)] lg:self-start">
               <motion.div variants={reduce ? undefined : fadeUp}>
                 <p className="font-heading text-4xl text-[#087d8c]">
                   {String(index + 1).padStart(2, "0")}

@@ -265,12 +265,6 @@ export async function SiteFooter({ hideCalBooking = false }: SiteFooterProps = {
                 Business Launch
               </Link>
               <Link
-                href="/visa-types"
-                className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
-              >
-                Visa Types
-              </Link>
-              <Link
                 href="/career"
                 className="rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300 hover:border-[#d4af37]/50 hover:text-[#f5dfa1]"
               >
