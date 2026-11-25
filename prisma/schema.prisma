@@ -130,6 +130,8 @@ model BlogCategory {
 model BlogPost {
   id          String        @id @default(cuid())
   title       String
+  /** On-page H1 — separate from SEO title and article body */
+  h1          String?
   slug        String        @unique
   categoryId  String?
   authorId    String?

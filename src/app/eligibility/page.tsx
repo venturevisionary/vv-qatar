@@ -11,6 +11,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getCountries, getGlobalContent, getPageContent } from "@/lib/content";
 import { MENU_COUNTRY_SLUGS } from "@/lib/countries";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/eligibility");
 
 export default async function EligibilityPage() {
   const [page, countries, global] = await Promise.all([

@@ -32,11 +32,11 @@ import {
   aboutTeamIntro,
   aboutTrust,
   aboutWhy,
-  defaultAboutPageContent,
 } from "@/data/about";
+import type { AboutPagePayload } from "@/lib/about-team";
 import { siteConfig } from "@/data/site";
 
-type AboutContent = typeof defaultAboutPageContent;
+type AboutContent = AboutPagePayload;
 
 type AboutPageProps = {
   mapsEmbedUrl: string;

@@ -1,12 +1,16 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ConsultationBookingSection } from "@/components/sections/consultation-booking-section";
+import { ContactEnquirySwitcher } from "@/components/shared/contact-enquiry-switcher";
 import { Reveal } from "@/components/shared/reveal";
 import { PageShell } from "@/components/shared/page-shell";
 import { SocialLink } from "@/components/shared/social-link";
 import { pageHeroes } from "@/data/page-heroes";
 import { getGlobalContent, getPageContent } from "@/lib/content";
 import { getCalComBooking } from "@/lib/env";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/contact");
 
 export default async function ContactPage() {
   const [globalContent, page] = await Promise.all([
@@ -147,6 +151,10 @@ export default async function ContactPage() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal className="mt-8">
+          <ContactEnquirySwitcher />
+        </Reveal>
 
         <div className="mt-8">
           <ConsultationBookingSection

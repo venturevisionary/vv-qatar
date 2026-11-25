@@ -15,6 +15,9 @@ import {
 } from "@/data/business-services";
 import { pageHeroes } from "@/data/page-heroes";
 import { getPageContent, getSuccessStories } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/services");
 
 export default async function ServicesPage() {
   const [page, businessStories] = await Promise.all([

@@ -31,6 +31,8 @@ export type AdminField = {
     | "blog-category"
     | "country";
   placeholder?: string;
+  /** Short helper under the label (SEO format notes, etc.) */
+  hint?: string;
   required?: boolean;
   defaultValue?: string;
   /** Only render (and validate) this field when another field has the given value. */
@@ -240,6 +242,9 @@ function AdminResourceFormInner({
               <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                 {field.label}
               </span>
+              {field.hint ? (
+                <p className="mb-2 text-xs leading-5 text-slate-500">{field.hint}</p>
+              ) : null}
               <AdminRichTextEditor
                 value={String(values[field.name] ?? "")}
                 placeholder={field.placeholder}
@@ -251,11 +256,21 @@ function AdminResourceFormInner({
           ) : (
             <label
               key={field.name}
-              className={`block ${field.type === "textarea" ? "sm:col-span-2" : ""}`}
+              className={`block ${
+                field.type === "textarea" ||
+                field.name === "metaTitle" ||
+                field.name === "metaDesc" ||
+                field.name === "h1"
+                  ? "sm:col-span-2"
+                  : ""
+              }`}
             >
               <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#087d8c]">
                 {field.label}
               </span>
+              {field.hint ? (
+                <p className="mb-2 text-xs leading-5 text-slate-500">{field.hint}</p>
+              ) : null}
               {field.type === "textarea" ? (
                 <textarea
                   required={field.required}
@@ -383,9 +398,12 @@ export function AdminEditButton({
       const post = data.post as
         | {
             title?: string;
+            h1?: string | null;
             coverImage?: string | null;
             content?: string;
             links?: unknown;
+            metaTitle?: string | null;
+            metaDesc?: string | null;
             publishedBy?: string | null;
             isPublished?: boolean;
             category?: { name?: string | null } | null;
@@ -394,10 +412,13 @@ export function AdminEditButton({
       if (res.ok && post) {
         setValues({
           title: post.title ?? "",
+          h1: post.h1 ?? "",
           coverImage: post.coverImage ?? "",
           content: post.content ?? "",
           category: post.category?.name ?? "Student Visa",
           links: JSON.stringify(post.links ?? []),
+          metaTitle: post.metaTitle ?? "",
+          metaDesc: post.metaDesc ?? "",
           publishedBy: post.publishedBy ?? "",
           isPublished: Boolean(post.isPublished),
         });

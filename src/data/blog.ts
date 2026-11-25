@@ -2,6 +2,8 @@ import type { BlogLink } from "@/lib/blog-links";
 
 export type BlogArticle = {
   title: string;
+  /** On-page H1 — falls back to `title` when empty */
+  h1?: string | null;
   slug: string;
   category: string;
   excerpt: string;
@@ -11,6 +13,10 @@ export type BlogArticle = {
   publishedAt: string;
   /** Byline chosen in admin, e.g. "Manager" */
   publishedBy?: string;
+  /** SEO title from admin — falls back to `title` in page metadata */
+  metaTitle?: string | null;
+  /** SEO / social description from admin — falls back to `excerpt` */
+  metaDesc?: string | null;
   /** Full briefing body — HTML from CMS or bundled copy */
   content: string;
   takeaways?: string[];

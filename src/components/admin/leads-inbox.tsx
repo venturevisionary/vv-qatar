@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDownUp,
   BellRing,
+  Building2,
   CalendarClock,
   ChevronRight,
   CircleCheck,
@@ -70,6 +71,14 @@ const SOURCES: Record<LeadSource, SourceMeta> = {
     color: "#2563eb",
     tint: "#e7effe",
   },
+  business: {
+    label: "Business enquiry",
+    short: "Business",
+    description: "Business consultancy service forms",
+    icon: Building2,
+    color: "#0f766e",
+    tint: "#ccfbf1",
+  },
   eligibility: {
     label: "Eligibility check",
     short: "Eligibility",
@@ -100,6 +109,7 @@ const SOURCE_ORDER: LeadSource[] = [
   "contact",
   "popup",
   "intake",
+  "business",
   "eligibility",
   "callback",
   "newsletter",

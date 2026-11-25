@@ -4,6 +4,9 @@ import { CountryDirectory } from "@/components/shared/country-directory";
 import { PageShell } from "@/components/shared/page-shell";
 import { pageHeroes } from "@/data/page-heroes";
 import { getEmbassyDirectory, getPageContent } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/embassies");
 
 export default async function EmbassiesPage() {
   const [embassies, page] = await Promise.all([

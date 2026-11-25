@@ -5,11 +5,12 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { LegalDocumentPage } from "@/components/sections/legal-document-page";
 import { PageShell } from "@/components/shared/page-shell";
 import { refundPolicy } from "@/data/legal";
+import { withCanonical } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `${refundPolicy.title} | Venture Visionary`,
+export const metadata: Metadata = withCanonical("/refund-policy", {
+  title: refundPolicy.title,
   description: refundPolicy.description,
-};
+});
 
 export default function RefundPolicyPage() {
   return (

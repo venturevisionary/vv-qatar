@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { BlogArticleView } from "@/components/sections/blog-article-view";
 import { PageShell } from "@/components/shared/page-shell";
 import { getBlogPost, getBlogPosts, getGlobalContent } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -45,10 +46,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <SiteHeader />
       <PageShell
         eyebrow={article.category}
-        title={article.title}
-        description={article.excerpt}
+        title={article.h1?.trim() || article.title}
+        description={article.metaDesc?.trim() || article.excerpt}
         heroImage={article.image ?? undefined}
-        heroImageAlt={article.title}
+        heroImageAlt={article.h1?.trim() || article.title}
         heroVariant="article"
       >
         <BlogArticleView
@@ -77,8 +78,13 @@ export async function generateMetadata({
     return { title: "Briefing not found" };
   }
 
-  return {
-    title: article.title,
-    description: article.excerpt,
-  };
+  return withCanonical(`/blog/${slug}`, {
+    title: article.metaTitle?.trim() || article.title,
+    description: article.metaDesc?.trim() || article.excerpt,
+    openGraph: {
+      title: article.metaTitle?.trim() || article.title,
+      description: article.metaDesc?.trim() || article.excerpt,
+      images: article.image ? [{ url: article.image }] : undefined,
+    },
+  });
 }

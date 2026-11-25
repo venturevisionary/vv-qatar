@@ -2,13 +2,18 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AboutPageView } from "@/components/sections/about-page";
 import { defaultAboutPageContent } from "@/data/about";
+import { parseAboutPage } from "@/lib/about-team";
 import { getGlobalContent, getSiteSetting } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
+
+export const metadata = withCanonical("/about");
 
 export default async function AboutPage() {
-  const [{ officeLocations, siteConfig }, aboutContent] = await Promise.all([
+  const [{ officeLocations, siteConfig }, aboutRaw] = await Promise.all([
     getGlobalContent(),
     getSiteSetting("aboutPage", defaultAboutPageContent),
   ]);
+  const aboutContent = parseAboutPage(aboutRaw);
   const office = officeLocations[0];
   const mapsEmbedUrl =
     office?.mapsEmbedUrl ||

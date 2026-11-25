@@ -16,6 +16,7 @@ declare global {
 export type LeadEventSource =
   | "welcome_popup"
   | "quick_intake"
+  | "business_intake"
   | "eligibility_check"
   | "newsletter";
 

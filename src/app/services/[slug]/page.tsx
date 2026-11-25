@@ -10,6 +10,7 @@ import {
   getBusinessService,
 } from "@/data/business-services";
 import { getSuccessStories } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
 
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -26,10 +27,11 @@ export async function generateMetadata({
   const service = getBusinessService(slug);
   if (!service) return { title: "Service" };
 
-  return {
-    title: service.seoTitle ?? `${service.title} | Venture Visionary`,
+  return withCanonical(`/services/${slug}`, {
+    // Root layout appends `| Venture Visionary` — do not include the brand here.
+    title: service.seoTitle ?? service.title,
     description: service.shortDesc,
-  };
+  });
 }
 
 export default async function ServiceDetailPage({

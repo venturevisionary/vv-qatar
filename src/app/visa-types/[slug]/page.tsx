@@ -19,6 +19,7 @@ import {
   getVisaType,
   getVisaTypes,
 } from "@/lib/content";
+import { withCanonical } from "@/lib/seo";
 
 type VisaTypeDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -197,8 +198,8 @@ export async function generateMetadata({
     return { title: "Visa category not found" };
   }
 
-  return {
+  return withCanonical(`/visa-types/${slug}`, {
     title: `${category.title} from Qatar`,
     description: category.description,
-  };
+  });
 }

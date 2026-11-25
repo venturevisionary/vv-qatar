@@ -295,6 +295,17 @@ export async function SiteFooter({ hideCalBooking = false }: SiteFooterProps = {
               <p className="mt-2 text-sm text-slate-300">
                 © 2026 {siteConfig.name}. All rights reserved.
               </p>
+              <p className="mt-2 text-sm tracking-wide text-slate-300">
+                Developed by{" "}
+                <a
+                  href="https://www.neoncode.co/ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#f5dfa1] underline decoration-[#f5dfa1]/40 underline-offset-2 transition hover:decoration-[#f5dfa1]"
+                >
+                  neoncode
+                </a>
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
